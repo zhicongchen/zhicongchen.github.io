@@ -803,7 +803,9 @@
         margin-top: 22px;
         padding: 28px;
         border: 1px solid var(--line);
-        background: var(--panel);
+        /* A step darker than the strand headers' --sunken grey. */
+        --on-panel: var(--ink);
+        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
         color: var(--on-panel);
       }
 
@@ -880,7 +882,7 @@
         margin-bottom: 6px;
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.7rem;
+        font-size: 0.875rem;
         line-height: 1.45;
       }
 
@@ -892,7 +894,7 @@
       .pub-title {
         display: block;
         margin-bottom: 5px;
-        font-size: 1.02rem;
+        font-size: 1.125rem;
         font-weight: 700;
         line-height: 1.4;
       }
@@ -906,7 +908,7 @@
       .pub-authors {
         display: block;
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: 1rem;
         line-height: 1.5;
       }
 
@@ -938,7 +940,11 @@
         display: flex;
         flex-direction: column;
         padding: 26px 26px 24px;
-        background: var(--panel);
+        /* Light header: re-point the panel colours at the page palette. */
+        --on-panel: var(--ink);
+        --panel-line: var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--sunken);
         color: var(--on-panel);
       }
 
@@ -1125,8 +1131,9 @@
       }
 
       .status-review {
-        background: var(--ink);
-        color: var(--on-dark);
+        /* Same grey as the methods block. */
+        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+        color: var(--ink);
       }
 
       .status-revision {
@@ -1812,7 +1819,7 @@
                 My work connects communication theory with computational methods
                 to study how emerging technologies enable participation,
                 constrain visibility, reorganize social relationships, and shape
-                collective understandings over time. It runs in three strands,
+                collective understandings over time. It runs in three themes,
                 each pairing published foundations with current projects. Drafts
                 of work in progress are available on request.
               </p>
@@ -1821,7 +1828,7 @@
           <div class="strand-grid">
             <article class="strand reveal">
               <header class="strand-head">
-                <div class="strand-kicker">Strand A</div>
+                <div class="strand-kicker">Theme A</div>
                 <h3>Emerging technologies and AI: use and reception</h3>
                 <p class="strand-q">How do people use, talk to, and make sense of emerging technologies such as AI, and how do cultural and political contexts shape whether they accept them?</p>
                 <div class="strand-found">
@@ -1879,7 +1886,7 @@
             </article>
             <article class="strand reveal">
               <header class="strand-head">
-                <div class="strand-kicker">Strand B</div>
+                <div class="strand-kicker">Theme B</div>
                 <h3>Platform harms and their governance</h3>
                 <p class="strand-q">How do deception, hate, and inauthentic activity spread online, and how do moderation and regulation respond, with what side effects?</p>
                 <div class="strand-found">
@@ -1937,7 +1944,7 @@
             </article>
             <article class="strand reveal">
               <header class="strand-head">
-                <div class="strand-kicker">Strand C</div>
+                <div class="strand-kicker">Theme C</div>
                 <h3>Political communication and legitimacy</h3>
                 <p class="strand-q">How do political actors and state media use communication to signal intent, contest elections, and build legitimacy over time?</p>
                 <div class="strand-found">
