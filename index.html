@@ -796,13 +796,17 @@
         background: var(--surface);
       }
 
+      /* Same three columns and 18px gutter as the theme cards: the heading
+         takes the first column, the methods fill the other two. The border
+         is an inset shadow so it takes no width, and the 27px insets match
+         the cards' 1px border + 26px padding, so all text lines up. */
       .method-strip {
         display: grid;
-        grid-template-columns: 0.9fr 2.1fr;
-        gap: 34px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
         margin-top: 22px;
-        padding: 28px;
-        border: 1px solid var(--line);
+        padding: 28px 0;
+        box-shadow: inset 0 0 0 1px var(--line);
         /* A step darker than the strand headers' --sunken grey. */
         --on-panel: var(--ink);
         background: color-mix(in srgb, var(--ink) 11%, var(--surface));
@@ -811,18 +815,24 @@
 
       .method-strip h3 {
         margin: 0;
+        padding-inline: 27px;
         color: var(--on-panel);
       }
 
       .method-list {
         display: grid;
+        grid-column: 2 / span 2;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px 28px;
+        gap: 9px 18px;
         margin: 0;
         padding: 0;
         font-family: var(--mono);
-        font-size: 0.78rem;
+        font-size: 0.95rem;
         list-style: none;
+      }
+
+      .method-list li {
+        padding-inline: 27px;
       }
 
       .method-list li::before {
@@ -930,8 +940,6 @@
          paper lists start at the same height. */
       .strand {
         display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
         border: 1px solid var(--line);
         background: var(--surface);
       }
@@ -943,7 +951,7 @@
         /* Light header: re-point the panel colours at the page palette. */
         --on-panel: var(--ink);
         --panel-line: var(--line);
-        border-bottom: 1px solid var(--line);
+        height: 100%;
         background: var(--sunken);
         color: var(--on-panel);
       }
@@ -1066,6 +1074,10 @@
         color: var(--muted);
       }
 
+      .strand-more {
+        text-decoration: none;
+      }
+
       .strand-body .strand-label:hover {
         color: var(--ink);
       }
@@ -1153,6 +1165,15 @@
           gap: 18px;
         }
 
+        .method-strip,
+        .method-list {
+          grid-template-columns: 1fr;
+        }
+
+        .method-list {
+          grid-column: auto;
+        }
+
         .strand {
           display: block;
         }
@@ -1162,6 +1183,11 @@
         .strand-head,
         .strand-body {
           padding-inline: 20px;
+        }
+
+        .method-strip h3,
+        .method-list li {
+          padding-inline: 21px;
         }
       }
 
@@ -1685,7 +1711,7 @@
               <li>Political communication</li>
             </ul>
             <p class="hero-lede">
-              I use computational methods to study the diffusion, use, and societal impacts of emerging technologies, from anonymity networks to AI systems, to inform their governance.
+              I use computational methods to study the <a href="research/">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to AI systems, to inform their governance.
             </p>
             <div class="hero-bio">
               <p>
@@ -1813,16 +1839,17 @@
             <div class="section-kicker">01 / Research</div>
             <div>
               <h2>
-                A research program on emerging technologies and their governance.
+                Three themes on emerging technologies and society.
               </h2>
               <p class="section-intro">
-                My work connects communication theory with computational methods
-                to study how emerging technologies enable participation,
-                constrain visibility, reorganize social relationships, and shape
-                collective understandings over time. It runs in three themes,
-                each pairing published foundations with current projects. Drafts
-                of work in progress are available on request.
+                My work connects communication theory with computational methods to study 
+                how emerging technologies constrain visibility, enable participation, 
+                reorganize social relationships, and shape collective understandings over time. 
+                The full framework, all current projects, and where the agenda goes next are on the DUSIET project page.
               </p>
+              <div style="margin-top: 26px">
+                <a class="button primary" href="research/">Explore the DUSIET project →</a>
+              </div>
             </div>
           </div>
           <div class="strand-grid">
@@ -1831,173 +1858,25 @@
                 <div class="strand-kicker">Theme A</div>
                 <h3>Emerging technologies and AI: use and reception</h3>
                 <p class="strand-q">How do people use, talk to, and make sense of emerging technologies such as AI, and how do cultural and political contexts shape whether they accept them?</p>
-                <div class="strand-found">
-                  <p class="strand-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">ICT use and daily behavior <span>Communications, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Tor adoption and global use <span>New Media &amp; Society, 2024 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Fifty years of cultural change in China <span>American Psychologist, 2021 ↗</span></a></li>
-                    <li><a href="https://arxiv.org/abs/2007.10083" rel="noreferrer" target="_blank">Information cocoons in cultural space <span>arXiv preprint, 2020 ↗</span></a></li>
-                  </ul>
-                </div>
               </header>
-              <details class="strand-body">
-                <summary class="strand-label">Current projects · 7</summary>
-                <ol class="strand-list">
-                <li>
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Talking to machines: How cultural values shape self-disclosure in human–AI conversations</p>
-                  <p class="wip-authors">with Liang Z. and Jiang X.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Technological accessibility and techno-nationalism: How online discourse shapes barriers and acceptance of large language models in China</p>
-                  <p class="wip-authors">with Wang H., Zhou T., Shi X., and Xu Z.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">The consensus trap: Limited opinion movement and premature convergence in LLM multi-agent deliberation</p>
-                  <p class="wip-authors">with Wang Y., Zhang W., Zhuang K., and Thomas N.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">A human-grounded persona construction framework</p>
-                  <p class="wip-authors">with Zhuang K., Wang Y., Perrault S., and Zhang W.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
-                  <p class="wip-title">Same technology, different innovations: Usage patterns between early ChatGPT users in mainland China and the United States</p>
-                  <p class="wip-authors">with Liang Z.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Legitimizing AI: How tech giants frame technological progress and environmental trade-offs</p>
-                  <p class="wip-authors">with Fong I. W. Y.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
-                  <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
-                </li>
-
-
-                </ol>
-              </details>
             </article>
             <article class="strand reveal">
               <header class="strand-head">
                 <div class="strand-kicker">Theme B</div>
-                <h3>Platform harms and their governance</h3>
+                <h3>Platform harms and digital governance</h3>
                 <p class="strand-q">How do deception, hate, and inauthentic activity spread online, and how do moderation and regulation respond, with what side effects?</p>
-                <div class="strand-found">
-                  <p class="strand-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Dark- and surface-web twin forums <span>EPJ Data Science, 2026 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">Dark web and misinformation <span>Communication and the Public, 2026 ↗</span></a></li>
-                    <li><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">Hate speech and societal violence <span>International Journal of Communication, 2026 ↗</span></a></li>
-                    <li><a href="https://arxiv.org/abs/1710.07761" rel="noreferrer" target="_blank">Collective attention flow in online communities <span>arXiv preprint, 2017 ↗</span></a></li>
-                  </ul>
-                </div>
               </header>
-              <details class="strand-body">
-                <summary class="strand-label">Current projects · 7</summary>
-                <ol class="strand-list">
-                <li>
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
-                  <p class="wip-authors">with Jiang X. and Liang Z.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">The redistributive paradox of content moderation: Substance-use communication across public and hidden online spaces</p>
-                  <p class="wip-authors">with Pu J., Jiang C. L., and Liu X. F.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Mediatized deception: A theoretical framework for understanding online scams on digital platforms</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Public voices or surrogate censors? Uncovering community members’ participatory censorship practices on social media</p>
-                  <p class="wip-authors">with Wang H. and Zhou T.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
-                  <p class="wip-title">Dark web: The regulated and self-regulated</p>
-                  <p class="wip-authors">with Liu X. F.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">A latent profile analysis of bot vs. human discourse on X during the 2024 U.S. presidential election</p>
-                  <p class="wip-authors">with Ng L. H. X., Singh S., Ferrara E., and Jaidka K.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">The weaponization of reputation: Strategic deception and online trust in anonymous digital markets</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-
-
-                </ol>
-              </details>
             </article>
             <article class="strand reveal">
               <header class="strand-head">
                 <div class="strand-kicker">Theme C</div>
                 <h3>Political communication and legitimacy</h3>
                 <p class="strand-q">How do political actors and state media use communication to signal intent, contest elections, and build legitimacy over time?</p>
-                <div class="strand-found">
-                  <p class="strand-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Strategic narratives in China’s state media <span>PLOS ONE, 2026 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language <span>Journal of Social Issues, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Partisan media and gun-control attitudes <span>J. Information Technology &amp; Politics, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Military conflict and advertising in 1930s China <span>Chinese Journal of Communication, 2024 ↗</span></a></li>
-                  </ul>
-                </div>
               </header>
-              <details class="strand-body">
-                <summary class="strand-label">Current projects · 6</summary>
-                <ol class="strand-list">
-                <li>
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">The ideological space within books: Political ideology and the consumption of science in China</p>
-                  <p class="wip-authors">with Liang Z., Jiang X., and Chao N.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">On message, on the floor? Hashtag alignment and roll-call vote agreement in the U.S. Congress, 2017–2022</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Science as a legitimation resource in China: Evidence from the <em>People’s Daily</em> across four leadership periods (1979–2019)</p>
-                  <p class="wip-authors">with Chen J. and Pan Y.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Volume from the many, attention from the few: Election-fraud discourse on Twitter/X across the 2020 and 2024 U.S. presidential elections</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Governing through the press: Political signaling and central–local relations in China</p>
-                  <p class="wip-authors">with Zhang X., Yan X. F., and Qu F.</p>
-                </li>
-                <li>
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span><span class="wip-type">Invited book chapter</span></div>
-                  <p class="wip-title">Tracing meaning in modern China: Diachronic word embeddings for communication research</p>
-                  <p class="wip-authors">with Xu W. W.</p>
-                </li>
-
-
-                </ol>
-              </details>
             </article>
           </div>
           <div class="method-strip reveal">
-            <h3>Computational Methods</h3>
+            <h3>Computational Foundations</h3>
             <ul class="method-list">
               <li>Natural language processing</li>
               <li>Network and cascade analysis</li>
@@ -2014,7 +1893,7 @@
           <div class="section-heading reveal">
             <div class="section-kicker">02 / Publications</div>
             <div>
-              <h2>Research across platforms, decades, and cultures.</h2>
+              <h2>Research across platforms, cultures, and decades.</h2>
               <p class="section-intro">
                 Publications on privacy technologies, online harms, and long-run cultural and narrative change — the empirical and methodological foundations for my current work on AI and its governance.<br>
                 (* corresponding author; <sup>†</sup> equal contribution)
@@ -2466,21 +2345,6 @@
         anchor.addEventListener("click", () => {
           navLinks.classList.remove("open");
           menuButton.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // On desktop the three strand cards sit side by side and share row
-      // heights, so open or close the same part of every card together.
-      const sideBySide = window.matchMedia("(min-width: 1081px)");
-      ["strand-body"].forEach((cls) => {
-        const group = [...document.querySelectorAll(`details.${cls}`)];
-        group.forEach((el) => {
-          el.addEventListener("toggle", () => {
-            if (!sideBySide.matches) return;
-            group.forEach((other) => {
-              if (other !== el && other.open !== el.open) other.open = el.open;
-            });
-          });
         });
       });
 

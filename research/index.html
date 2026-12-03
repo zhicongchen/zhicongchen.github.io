@@ -1,0 +1,2435 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      content="DUSIET — Diffusion, Use, and Societal Impacts of Emerging Technologies."
+      name="description"
+    />
+    <meta content="Zhicong Chen" name="author" />
+    <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#0e0e10" media="(prefers-color-scheme: dark)" name="theme-color" />
+    <meta content="The DUSIET Project" property="og:title" />
+    <meta
+      content="Diffusion, use, and societal impacts of emerging technologies: a research agenda, from anonymity networks to AI systems."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://zhicongchen.github.io/research/" property="og:url" />
+    <meta content="https://avatars.githubusercontent.com/u/13479560?v=4" property="og:image" />
+    <script>
+      // Apply a saved theme choice before the page paints (shared with the main site).
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>The DUSIET Project</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------------------------------------------------------------
+         Design tokens — identical to zhicongchen.github.io/index.html
+         --------------------------------------------------------------- */
+      :root {
+        --paper: #ffffff;
+        --surface: #ffffff;
+        --ink: #111111;
+        --accent: #111111;
+        --on-dark: #ffffff;
+
+        --ink-soft: #333333;
+        --muted: #666666;
+        --line: rgba(0, 0, 0, 0.13);
+        --sunken: #f5f5f5;
+        --accent-text: #111111;
+        --accent-dark: #555555;
+        --accent-tint: rgba(0, 0, 0, 0.3);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.07);
+
+        --panel: #111111;
+        --on-panel: #ffffff;
+        --on-panel-muted: rgba(255, 255, 255, 0.68);
+        --panel-line: rgba(255, 255, 255, 0.22);
+        --header-bg: rgba(255, 255, 255, 0.85);
+        color-scheme: light;
+
+        --sans: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+        --mono: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+
+        --max-width: 1180px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #0e0e10;
+          --surface: #151518;
+          --ink: #ececec;
+          --accent: #ececec;
+          --on-dark: #111111;
+          --ink-soft: #cfcfcf;
+          --muted: #9b9b9b;
+          --line: rgba(255, 255, 255, 0.14);
+          --sunken: #1c1c20;
+          --accent-text: #f2f2f2;
+          --accent-dark: #b5b5b5;
+          --accent-tint: rgba(255, 255, 255, 0.3);
+          --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+          --panel: #1e1e22;
+          --on-panel: #f0f0f0;
+          --on-panel-muted: rgba(240, 240, 240, 0.68);
+          --panel-line: rgba(255, 255, 255, 0.16);
+          --header-bg: rgba(14, 14, 16, 0.85);
+          color-scheme: dark;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --paper: #0e0e10;
+        --surface: #151518;
+        --ink: #ececec;
+        --accent: #ececec;
+        --on-dark: #111111;
+        --ink-soft: #cfcfcf;
+        --muted: #9b9b9b;
+        --line: rgba(255, 255, 255, 0.14);
+        --sunken: #1c1c20;
+        --accent-text: #f2f2f2;
+        --accent-dark: #b5b5b5;
+        --accent-tint: rgba(255, 255, 255, 0.3);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        --panel: #1e1e22;
+        --on-panel: #f0f0f0;
+        --on-panel-muted: rgba(240, 240, 240, 0.68);
+        --panel-line: rgba(255, 255, 255, 0.16);
+        --header-bg: rgba(14, 14, 16, 0.85);
+        color-scheme: dark;
+      }
+
+      /* ---------------------------------------------------------------
+         Base
+         --------------------------------------------------------------- */
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 82px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+      }
+
+      a:hover {
+        color: var(--accent-text);
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 14px;
+        font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+        font-weight: 300;
+        /* Same tracking and leading as the name on the main page. */
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+      }
+
+      h1 b {
+        font-weight: 500;
+      }
+
+      h2 {
+        max-width: 850px;
+        margin-bottom: 18px;
+        font-size: clamp(2.05rem, 4.25vw, 3.9rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.02;
+      }
+
+      h3 {
+        font-size: 1.7rem;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+      }
+
+      .container {
+        width: min(calc(100% - 40px), var(--max-width));
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 1000;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        transform: translateY(-160%);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* ---------------------------------------------------------------
+         Header / navigation (same as main site)
+         --------------------------------------------------------------- */
+      .site-header {
+        position: sticky;
+        z-index: 100;
+        top: 0;
+        border-bottom: 1px solid transparent;
+        background: var(--header-bg);
+        backdrop-filter: blur(18px);
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .site-header.scrolled {
+        border-color: var(--line);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 70px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--ink);
+      }
+
+      .nav-end {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .theme-toggle {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color 150ms ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--ink);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .theme-toggle svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .theme-toggle .icon-sun {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .icon-sun {
+        display: block;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+          display: block;
+        }
+
+        :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+          display: none;
+        }
+      }
+
+      .menu-button {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* ---------------------------------------------------------------
+         Buttons
+         --------------------------------------------------------------- */
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 10px 17px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          background 150ms ease,
+          color 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        color: inherit;
+      }
+
+      .button.primary {
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .button.primary:hover {
+        color: var(--on-dark);
+      }
+
+      .button.secondary {
+        background: var(--surface);
+      }
+
+      /* ---------------------------------------------------------------
+         Stage glyphs: the lifecycle in monochrome.
+         Diffusion = open circle, Use = half-filled, Impacts = filled.
+         --------------------------------------------------------------- */
+      .glyph {
+        display: inline-block;
+        flex: none;
+        width: 0.72em;
+        height: 0.72em;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+        vertical-align: -0.04em;
+      }
+
+      .glyph-u {
+        background: linear-gradient(90deg, transparent 50%, currentColor 50%);
+      }
+
+      .glyph-si {
+        background: currentColor;
+      }
+
+      /* ---------------------------------------------------------------
+         Hero
+         --------------------------------------------------------------- */
+      .hero {
+        padding: 96px 0 88px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: clamp(56px, 8vw, 128px);
+      }
+
+      .hero-kicker,
+      .section-kicker {
+        color: var(--accent-text);
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .hero-kicker {
+        margin-bottom: 22px;
+        color: var(--muted);
+      }
+
+      .hero-kicker a {
+        color: var(--ink);
+      }
+
+      .acronym {
+        margin: 0 0 28px;
+        color: var(--muted);
+        /* Scales with the hero's left column so the full name fits on one line. */
+        font-size: clamp(1rem, 0.22rem + 1.3vw, 1.27rem);
+        line-height: 1.45;
+      }
+
+      .acronym b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .hero-lede {
+        max-width: 640px;
+        margin-bottom: 30px;
+        font-size: clamp(1.18rem, 1.55vw, 1.35rem);
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .hero-pi {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 12px;
+        padding: 12px 18px;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        background: var(--sunken);
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+
+      .hero-pi-label {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        opacity: 0.75;
+        text-transform: uppercase;
+      }
+
+      .hero-pi a {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .lifecycle {
+        width: 100%;
+        max-width: 500px;
+        justify-self: end;
+        color: var(--ink);
+      }
+
+      .lifecycle svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .lifecycle .lc-label {
+        fill: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .lifecycle .lc-q {
+        fill: var(--muted);
+        font-family: var(--sans);
+        font-size: 12.5px;
+      }
+
+      .lifecycle .lc-loop {
+        fill: var(--muted);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 72px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--ink);
+        list-style: none;
+      }
+
+      .stat-row li {
+        padding: 18px 18px 0 0;
+      }
+
+      .stat-row li + li {
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+
+      .stat-row strong {
+        display: block;
+        font-size: clamp(2rem, 3.4vw, 2.8rem);
+        font-weight: 300;
+        line-height: 1.1;
+      }
+
+      .stat-row span {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------
+         Section scaffolding
+         --------------------------------------------------------------- */
+      .section {
+        padding: 112px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: minmax(190px, 0.42fr) minmax(0, 1fr);
+        gap: clamp(30px, 7vw, 100px);
+        margin-bottom: 58px;
+      }
+
+      .section-intro {
+        max-width: 760px;
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .section-intro + .section-intro {
+        margin-top: 14px;
+      }
+
+      /* ---------------------------------------------------------------
+         Vision: premises
+         --------------------------------------------------------------- */
+      .premise-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .premise {
+        padding: 27px;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--ink);
+        background: var(--surface);
+      }
+
+      .premise .number {
+        display: block;
+        margin-bottom: 18px;
+        font-size: 3.1rem;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      .premise h3 {
+        margin-bottom: 12px;
+        font-size: 1.34rem;
+        line-height: 1.25;
+      }
+
+      .premise p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      /* ---------------------------------------------------------------
+         Framework: stage cards
+         --------------------------------------------------------------- */
+      .stage-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 18px;
+      }
+
+      .stage {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .stage-head {
+        padding: 26px 26px 22px;
+        border-bottom: 1px solid var(--line);
+        background: var(--sunken);
+      }
+
+      .stage-letter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stage-letter .glyph {
+        width: 22px;
+        height: 22px;
+        color: var(--ink);
+      }
+
+      .stage-head h3 {
+        margin-bottom: 10px;
+        font-size: 1.6rem;
+      }
+
+      .stage-q {
+        margin: 0;
+        font-size: 0.98rem;
+        font-style: italic;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .stage-body {
+        padding: 22px 26px 6px;
+      }
+
+      .mini-label {
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .stage-body ul,
+      .stage-foot ul {
+        display: grid;
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .stage-body li {
+        position: relative;
+        padding-left: 22px;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .stage-body li::before {
+        position: absolute;
+        left: 0;
+        content: "↳";
+        color: var(--muted);
+      }
+
+      .stage-foot {
+        padding: 18px 26px 10px;
+        border-top: 1px solid var(--line);
+      }
+
+      .stage-foot a {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+
+      .stage-foot a span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 400;
+      }
+
+      .stage-foot a:hover {
+        text-decoration: underline;
+      }
+
+      .lens-strip {
+        display: grid;
+        grid-template-columns: 0.9fr 2.1fr;
+        gap: 34px;
+        margin-top: 22px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+      }
+
+      .lens-strip h3 {
+        margin: 0 0 8px;
+      }
+
+      .lens-strip > div > p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+
+      .lens-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .lens-list strong {
+        display: block;
+        margin-bottom: 4px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .lens-list span {
+        display: block;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+
+      /* ---------------------------------------------------------------
+         Portfolio map (themes × stages)
+         --------------------------------------------------------------- */
+      .map {
+        width: 100%;
+        margin-bottom: 44px;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .map th,
+      .map td {
+        padding: 0;
+        border: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .map thead th {
+        padding: 14px 16px;
+        border-top: 1px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .map thead th:first-child {
+        width: 34%;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .map thead .glyph {
+        margin-right: 6px;
+      }
+
+      .map tbody th {
+        padding: 16px;
+        background: var(--sunken);
+        font-weight: 700;
+        font-size: 0.98rem;
+        line-height: 1.35;
+      }
+
+      .map tbody th small {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .cell-btn {
+        display: flex;
+        width: 100%;
+        min-height: 92px;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 14px 16px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+
+      .cell-btn:hover {
+        background: var(--sunken);
+      }
+
+      .cell-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: -3px;
+      }
+
+      .cell-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .cell-count {
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      .cell-dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .cell-dots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.85;
+      }
+
+      .cell-btn[data-count="0"] {
+        color: var(--muted);
+      }
+
+      /* ---------------------------------------------------------------
+         Filters
+         --------------------------------------------------------------- */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 28px;
+        margin-bottom: 26px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-group > span {
+        margin-right: 4px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 34px;
+        padding: 5px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          border-color 150ms ease,
+          background 150ms ease;
+      }
+
+      .chip:hover {
+        border-color: var(--ink);
+      }
+
+      .chip:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .chip[aria-pressed="true"] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .result-count {
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------
+         Theme blocks with projects
+         --------------------------------------------------------------- */
+      .theme-block {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .theme-block + .theme-block {
+        margin-top: 18px;
+      }
+
+      .theme-block[hidden] {
+        display: none;
+      }
+
+      .theme-head {
+        padding: 28px 28px 24px;
+        border-right: 1px solid var(--line);
+        background: var(--sunken);
+      }
+
+      .theme-head-inner {
+        position: sticky;
+        top: 96px;
+      }
+
+      .theme-kicker {
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .theme-head h3 {
+        margin-bottom: 12px;
+        font-size: 1.5rem;
+        line-height: 1.25;
+      }
+
+      .theme-q {
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .theme-lens {
+        margin-bottom: 20px;
+        padding-left: 14px;
+        border-left: 2px solid var(--ink);
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .theme-lens b {
+        display: block;
+        margin-bottom: 2px;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .found {
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .found ul {
+        display: grid;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .found a {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+
+      .found a span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 400;
+      }
+
+      .found a:hover {
+        text-decoration: underline;
+      }
+
+      .theme-projects {
+        padding: 10px 28px 10px;
+      }
+
+      .project-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .project-list li {
+        padding: 20px 0;
+      }
+
+      .project-list li[hidden] {
+        display: none;
+      }
+
+      .project-list li.first-visible {
+        border-top: 0;
+      }
+
+      .project-list li + li {
+        border-top: 1px solid var(--line);
+      }
+
+      .wip-status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin-bottom: 9px;
+      }
+
+      .wip-type {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+      }
+
+      .wip-title {
+        margin-bottom: 6px;
+        font-size: 1.04rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .wip-authors {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .stage-tags {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: auto;
+      }
+
+      .stage-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--ink-soft);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .status-chip {
+        display: inline-block;
+        padding: 3px 8px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.06em;
+        line-height: 1.4;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .status-review {
+        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+        color: var(--ink);
+      }
+
+      .status-revision {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .status-prep {
+        border-style: dashed;
+        border-color: var(--muted);
+        color: var(--muted);
+      }
+
+      .empty-note {
+        margin: 0;
+        padding: 22px 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-style: italic;
+      }
+
+      .empty-note[hidden] {
+        display: none;
+      }
+
+      .drafts-note {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* ---------------------------------------------------------------
+         Methods by stage
+         --------------------------------------------------------------- */
+      .method-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--ink);
+      }
+
+      .method-col {
+        padding: 22px 24px 0 0;
+      }
+
+      .method-col + .method-col {
+        padding-left: 24px;
+        border-left: 1px solid var(--line);
+      }
+
+      .method-col h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        font-size: 1.3rem;
+      }
+
+      .method-col ul {
+        display: grid;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        font-size: 0.95rem;
+        list-style: none;
+        color: var(--ink-soft);
+      }
+
+      .method-col li::before {
+        content: "↳ ";
+        color: var(--muted);
+      }
+
+      /* ---------------------------------------------------------------
+         Agenda
+         --------------------------------------------------------------- */
+      .agenda-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--ink);
+      }
+
+      .agenda-list li {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 0.9fr) minmax(0, 1.3fr);
+        gap: 28px;
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .agenda-num {
+        font-size: 2.6rem;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      .agenda-list h3 {
+        margin: 0;
+        font-size: 1.45rem;
+        line-height: 1.25;
+      }
+
+      .agenda-list p {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      .agenda-list .builds-on {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+      }
+
+      /* ---------------------------------------------------------------
+         Contact / footer (same as main site)
+         --------------------------------------------------------------- */
+      .contact-panel {
+        padding: clamp(42px, 8vw, 88px);
+        background: var(--panel);
+        color: var(--on-panel);
+      }
+
+      .contact-panel h2 {
+        max-width: 820px;
+        color: var(--on-panel);
+      }
+
+      .contact-panel p {
+        max-width: 680px;
+        color: var(--on-panel-muted);
+      }
+
+      .contact-panel .section-kicker {
+        margin-bottom: 18px;
+        color: var(--on-panel);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .contact-links .button {
+        border-color: rgba(255, 255, 255, 0.35);
+        color: var(--on-panel);
+      }
+
+      .contact-links .button:hover {
+        border-color: var(--on-panel);
+        background: var(--on-panel);
+        color: var(--panel);
+      }
+
+      footer {
+        padding: 28px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--panel);
+        color: rgba(255, 255, 255, 0.58);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 25px;
+      }
+
+      footer a {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      /* ---------------------------------------------------------------
+         Scroll reveal
+         --------------------------------------------------------------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 600ms ease,
+          transform 600ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Responsive
+         --------------------------------------------------------------- */
+      @media (max-width: 1080px) {
+        .stage-grid,
+        .premise-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .stage {
+          display: block;
+        }
+
+        .lens-strip {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .theme-block {
+          grid-template-columns: 1fr;
+        }
+
+        .theme-head {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .theme-head-inner {
+          position: static;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .menu-button {
+          display: block;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          right: 20px;
+          left: 20px;
+          display: none;
+          padding: 18px;
+          border: 1px solid var(--line);
+          background: var(--surface);
+          box-shadow: var(--shadow);
+        }
+
+        .nav-links.open {
+          display: grid;
+        }
+
+        .hero {
+          padding-top: 64px;
+        }
+
+        .hero-grid,
+        .section-heading {
+          grid-template-columns: 1fr;
+        }
+
+        .lifecycle {
+          justify-self: center;
+        }
+
+        .stat-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 52px;
+        }
+
+        .stat-row li:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        .stat-row li:nth-child(n + 3) {
+          margin-top: 14px;
+          border-top: 1px solid var(--line);
+        }
+
+        .method-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .method-col,
+        .method-col + .method-col {
+          padding: 20px 0;
+          border-left: 0;
+        }
+
+        .method-col + .method-col {
+          border-top: 1px solid var(--line);
+        }
+
+        .lens-list {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .agenda-list li {
+          grid-template-columns: 56px minmax(0, 1fr);
+          gap: 10px 18px;
+        }
+
+        .agenda-list li > p {
+          grid-column: 2;
+        }
+
+        .agenda-num {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .container {
+          width: min(calc(100% - 32px), var(--max-width));
+        }
+
+        .brand {
+          gap: 10px;
+          font-size: 1.15rem;
+          white-space: nowrap;
+        }
+
+        .nav-end {
+          gap: 14px;
+        }
+
+        .section {
+          padding: 80px 0;
+        }
+
+        .contact-panel {
+          padding: 64px 0;
+        }
+
+        .map thead th,
+        .map tbody th,
+        .cell-btn {
+          padding: 10px;
+        }
+
+        .map thead th {
+          font-size: 0.6rem;
+          letter-spacing: 0.04em;
+        }
+
+        .map thead th:first-child {
+          width: 31%;
+        }
+
+        .map .stage-name {
+          display: none;
+        }
+
+        .map thead .glyph {
+          margin-right: 3px;
+        }
+
+        .map tbody th {
+          font-size: 0.8rem;
+        }
+
+        .cell-btn {
+          min-height: 76px;
+        }
+
+        .cell-count {
+          font-size: 1.6rem;
+        }
+
+        .stage-head,
+        .stage-body,
+        .stage-foot,
+        .theme-head,
+        .theme-projects {
+          padding-inline: 20px;
+        }
+
+        .stage-tags {
+          margin-left: 0;
+        }
+
+        .filters {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (min-width: 651px) {
+        .map .stage-abbr {
+          display: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .filters,
+        .map-note {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <nav aria-label="Main navigation" class="nav container">
+        <a aria-label="Zhicong Chen, main site" class="brand" href="/">
+          <span class="brand-mark">ZC</span>
+          <span>Zhicong Chen, Ph.D.</span>
+        </a>
+        <div class="nav-end">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#framework">Agenda</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#methods">Methods</a></li>
+            <li><a href="#agenda">Next</a></li>
+          </ul>
+          <button aria-label="Switch to dark theme" class="theme-toggle" id="theme-toggle" type="button">
+            <svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+            <svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.3 4.3l1.4 1.4M18.3 18.3l1.4 1.4M2.5 12h2M19.5 12h2M4.3 19.7l1.4-1.4M18.3 5.7l1.4-1.4"/></svg>
+          </button>
+          <button aria-controls="nav-links" aria-expanded="false" class="menu-button" id="menu-button">Menu</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- =========================================================
+           Hero
+           ========================================================= -->
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="reveal">
+              <!-- <p class="hero-kicker">Research agenda · <a href="https://zhicongchen.github.io/">Zhicong Chen</a></p> -->
+              <h1>The <b>DUSIET</b> Project</h1>
+              <p class="acronym">
+                <b>D</b>iffusion, <b>U</b>se, and <b>S</b>ocietal <b>I</b>mpacts
+                of <b>E</b>merging <b>T</b>echnologies
+              </p>
+              <p class="hero-lede">
+                New technologies, from anonymity networks to large language models,
+                spread faster than we understand them. The DUSIET project follows a technology
+                across its whole life in society: who takes it up, what people
+                actually do with it, and what it changes, so that governance can
+                act on evidence rather than hype or panic.
+              </p>
+              <p class="hero-pi">
+                <span class="hero-pi-label">Principal Investigator</span>
+                <a href="/">Dr. Zhicong Chen</a>
+              </p>
+              <!-- <div class="hero-actions">
+                <a class="button primary" href="#vision">Motivations</a>
+                <a class="button secondary" href="#projects">Explore current projects</a>
+              </div> -->
+            </div>
+
+            <figure class="lifecycle reveal" aria-labelledby="lc-caption">
+              <svg viewBox="0 0 440 300" role="img" aria-labelledby="lc-title lc-desc">
+                <title id="lc-title">The DUSIET lifecycle</title>
+                <desc id="lc-desc">Three stages in sequence, diffusion, use, and societal impacts, with a loop from impacts back to diffusion labelled governance.</desc>
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+                <!-- connectors -->
+                <line x1="112" y1="96" x2="172" y2="96" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrow)"/>
+                <line x1="268" y1="96" x2="328" y2="96" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrow)"/>
+                <!-- D: open -->
+                <circle cx="70" cy="96" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+                <!-- U: half -->
+                <circle cx="220" cy="96" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M220 60 A36 36 0 0 1 220 132 Z" fill="currentColor"/>
+                <!-- SI: filled -->
+                <circle cx="370" cy="96" r="36" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+                <!-- labels -->
+                <text class="lc-label" x="70" y="160" text-anchor="middle">Diffusion</text>
+                <text class="lc-q" x="70" y="180" text-anchor="middle"><tspan x="70">Who adopts the technology,</tspan><tspan x="70" dy="16">through what channel, and why?</tspan></text>
+                <text class="lc-label" x="220" y="160" text-anchor="middle">Use</text>
+                <text class="lc-q" x="220" y="180" text-anchor="middle"><tspan x="220">What do people</tspan><tspan x="220" dy="16">do with it, and how?</tspan></text>
+                <text class="lc-label" x="370" y="160" text-anchor="middle">Societal impacts</text>
+                <text class="lc-q" x="370" y="180" text-anchor="middle"><tspan x="370">What change does it</tspan><tspan x="370" dy="16">bring to societies?</tspan></text>
+                <!-- governance loop -->
+                <path d="M370 212 C370 266, 300 272, 220 272 C140 272, 70 266, 70 216" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+                <rect x="160" y="261" width="120" height="22" fill="var(--paper)"/>
+                <text class="lc-loop" x="220" y="276" text-anchor="middle">Governance</text>
+              </svg>
+              <figcaption id="lc-caption" hidden>DUSIET lifecycle diagram</figcaption>
+            </figure>
+          </div>
+
+          <!-- <ul class="stat-row reveal" aria-label="Portfolio at a glance">
+            <li><strong>3</strong><span>Lifecycle stages</span></li>
+            <li><strong>3</strong><span>Research themes</span></li>
+            <li><strong>20</strong><span>Current projects</span></li>
+            <li><strong>1932–2024</strong><span>Span of data studied</span></li>
+          </ul> -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           01 Vision
+           ========================================================= -->
+      <section class="section" id="vision">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">01 / Vision</div>
+            <div>
+              <h2>Technologies arrive faster than our understanding of them.</h2>
+              <p class="section-intro">
+                Public debate about a new technology tends to fix on one moment: the
+                launch, the moral panic, the scandal, the regulation. Research often
+                does the same, studying adoption, everyday use, or social harm in
+                isolation. But these are stages of one process. Who adopts a technology
+                shapes how it is used; how it is used decides what it does to society;
+                and what it does provokes governance that, in turn, reshapes who adopts it next.
+              </p>
+              <p class="section-intro">
+                DUSIET is my name for studying that process whole. It connects
+                communication theory with computational methods to follow emerging
+                technologies across platforms, cultures, and decades, and it treats
+                governance not as an afterthought but as the point of the evidence.
+              </p>
+            </div>
+          </div>
+
+          <ol class="premise-grid">
+            <li class="premise reveal">
+              <span class="number">01</span>
+              <h3>Impact begins with diffusion.</h3>
+              <p>
+                Who adopts first, and where, determines who benefits and who is exposed.
+                Uneven diffusion is already a societal impact.
+              </p>
+            </li>
+            <li class="premise reveal">
+              <span class="number">02</span>
+              <h3>Use is not design.</h3>
+              <p>
+                People appropriate, repurpose, and misuse technologies in ways their
+                designers never planned. Effects follow from practice, not from features.
+              </p>
+            </li>
+            <li class="premise reveal">
+              <span class="number">03</span>
+              <h3>Context is a variable, not a backdrop.</h3>
+              <p>
+                The same technology diffuses, is used, and lands differently across
+                cultures and political systems, so comparison is built into the design.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           02 Framework
+           ========================================================= -->
+      <section class="section" id="framework">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">02 / Agenda</div>
+            <div>
+              <h2>One lifecycle, three questions.</h2>
+              <p class="section-intro">
+                Each stage asks its own question and calls for its own evidence. Published
+                work already anchors every stage; current projects extend them to AI.
+              </p>
+            </div>
+          </div>
+
+          <div class="stage-grid">
+            <article class="stage reveal">
+              <header class="stage-head">
+                <div class="stage-letter"><span class="glyph"></span>Stage D</div>
+                <h3>Diffusion</h3>
+                <p class="stage-q">Who takes up an emerging technology, where, how fast, and why do others resist it?</p>
+              </header>
+              <div class="stage-body">
+                <p class="mini-label">What I look at</p>
+                <ul>
+                  <li>Adoption and knowledge accumulation across countries</li>
+                  <li>Public expectations, hype, and techno-nationalism</li>
+                  <li>Accessibility barriers and who is left out</li>
+                </ul>
+              </div>
+              <div class="stage-foot">
+                <p class="mini-label">Published evidence</p>
+                <ul>
+                  <li><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Tor adoption and global use <span>New Media &amp; Society, 2024 ↗</span></a></li>
+                  <li><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">User sustainability on dark- and surface-web twin forums <span>EPJ Data Science, 2026 ↗</span></a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="stage reveal">
+              <header class="stage-head">
+                <div class="stage-letter"><span class="glyph glyph-u"></span>Stage U</div>
+                <h3>Use</h3>
+                <p class="stage-q">What do people actually do with the technology: how do they talk to it, through it, and around its rules?</p>
+              </header>
+              <div class="stage-body">
+                <p class="mini-label">What I look at</p>
+                <ul>
+                  <li>Everyday practices and conversations with AI</li>
+                  <li>Misuse: scams, bots, deception, and evasion</li>
+                  <li>Political and strategic uses of media platforms</li>
+                </ul>
+              </div>
+              <div class="stage-foot">
+                <p class="mini-label">Published evidence</p>
+                <ul>
+                  <li><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">ICT use and daily behavior <span>Communications, 2025 ↗</span></a></li>
+                  <li><a href="https://doi.org/10.1057/s41599-023-02424-0" rel="noreferrer" target="_blank">The dark web privacy dilemma <span>Humanities &amp; Social Sciences Communications, 2023 ↗</span></a></li>
+                  <li><a href="https://arxiv.org/abs/1710.07761" rel="noreferrer" target="_blank">Collective attention flow in online communities <span>arXiv preprint, 2017 ↗</span></a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="stage reveal">
+              <header class="stage-head">
+                <div class="stage-letter"><span class="glyph glyph-si"></span>Stage SI</div>
+                <h3>Societal impacts</h3>
+                <p class="stage-q">What does the technology change in public discourse, trust, culture, and legitimacy, and how do institutions respond?</p>
+              </header>
+              <div class="stage-body">
+                <p class="mini-label">What I look at</p>
+                <ul>
+                  <li>Misinformation, hate, and offline harm</li>
+                  <li>Moderation and regulation, and their side effects</li>
+                  <li>Long-run shifts in culture, narratives, and legitimacy</li>
+                </ul>
+              </div>
+              <div class="stage-foot">
+                <p class="mini-label">Published evidence</p>
+                <ul>
+                  <li><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">Dark web and misinformation <span>Communication and the Public, 2026 ↗</span></a></li>
+                  <li><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">Hate speech and societal violence <span>International Journal of Communication, 2026 ↗</span></a></li>
+                  <li><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Fifty years of cultural change in China <span>American Psychologist, 2021 ↗</span></a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="lens-strip reveal">
+            <div>
+              <h3>Three lenses across every stage</h3>
+              <p>What keeps DUSIET one agenda rather than three literatures.</p>
+            </div>
+            <ul class="lens-list">
+              <li>
+                <strong>Context</strong>
+                <span>Systematic comparison across cultures and political systems, especially China and the United States.</span>
+              </li>
+              <li>
+                <strong>Time</strong>
+                <span>Long-run digital traces and archives, from 1930s advertising to the 2024 elections.</span>
+              </li>
+              <li>
+                <strong>Governance</strong>
+                <span>Every study ends in a question about rules: platform moderation, regulation, or state communication.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           03 Projects
+           ========================================================= -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">03 / Current projects</div>
+            <div>
+              <h2>Three themes, mapped onto the lifecycle.</h2>
+              <p class="section-intro">
+                The portfolio runs in three themes. Each pairs published foundations with
+                current projects, and each project is tagged by the DUSIET stages it
+                addresses. <span class="map-note">Select a cell to filter the list below.</span>
+              </p>
+            </div>
+          </div>
+
+          <table class="map reveal" aria-label="Current projects by theme and DUSIET stage">
+            <thead>
+              <tr>
+                <th scope="col">Theme × stage</th>
+                <th scope="col"><span class="glyph"></span><span class="stage-name">Diffusion</span><span class="stage-abbr">D</span></th>
+                <th scope="col"><span class="glyph glyph-u"></span><span class="stage-name">Use</span><span class="stage-abbr">U</span></th>
+                <th scope="col"><span class="glyph glyph-si"></span><span class="stage-name">Societal impacts</span><span class="stage-abbr">SI</span></th>
+              </tr>
+            </thead>
+            <tbody id="map-body"></tbody>
+          </table>
+
+          <div class="filters" id="filters">
+            <div class="filter-group" role="group" aria-label="Filter by stage">
+              <span>Stage</span>
+              <button class="chip" data-filter="stage" data-value="all" aria-pressed="true" type="button">All</button>
+              <button class="chip" data-filter="stage" data-value="d" aria-pressed="false" type="button"><span class="glyph"></span>Diffusion</button>
+              <button class="chip" data-filter="stage" data-value="u" aria-pressed="false" type="button"><span class="glyph glyph-u"></span>Use</button>
+              <button class="chip" data-filter="stage" data-value="si" aria-pressed="false" type="button"><span class="glyph glyph-si"></span>Impacts</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter by theme">
+              <span>Theme</span>
+              <button class="chip" data-filter="theme" data-value="all" aria-pressed="true" type="button">All</button>
+              <button class="chip" data-filter="theme" data-value="a" aria-pressed="false" type="button">A</button>
+              <button class="chip" data-filter="theme" data-value="b" aria-pressed="false" type="button">B</button>
+              <button class="chip" data-filter="theme" data-value="c" aria-pressed="false" type="button">C</button>
+            </div>
+            <p class="result-count" id="result-count" aria-live="polite">Showing all 20 projects</p>
+          </div>
+
+          <!-- Theme A -->
+          <article class="theme-block" data-theme-block="a" id="theme-a">
+            <header class="theme-head">
+              <div class="theme-head-inner">
+                <div class="theme-kicker">Theme A</div>
+                <h3 data-theme-title>Emerging technologies and AI: use and reception</h3>
+                <p class="theme-q">How do people use, talk to, and make sense of emerging technologies such as AI, and how do cultural and political contexts shape whether they accept them?</p>
+                <p class="theme-lens"><b>DUSIET lens</b>The full arc for AI: who accepts it, how people converse with it, and what it does to deliberation and public debate.</p>
+                <div class="found">
+                  <p class="mini-label">Published foundations (selected)</p>
+                  <ul>
+                    <li><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">ICT use and daily behavior <span>Communications, 2025 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Tor adoption and global use <span>New Media &amp; Society, 2024 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Fifty years of cultural change in China <span>American Psychologist, 2021 ↗</span></a></li>
+                    <li><a href="https://arxiv.org/abs/2007.10083" rel="noreferrer" target="_blank">Information cocoons in cultural space <span>arXiv preprint, 2020 ↗</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </header>
+            <div class="theme-projects">
+              <ol class="project-list">
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                  <p class="wip-title">Talking to machines: How cultural values shape self-disclosure in human–AI conversations</p>
+                  <p class="wip-authors">with Liang Z. and Jiang X.</p>
+                </li>
+                <li data-stages="d">
+                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                  <p class="wip-title">Technological accessibility and techno-nationalism: How online discourse shapes barriers and acceptance of large language models in China</p>
+                  <p class="wip-authors">with Wang H., Zhou T., Shi X., and Xu Z.</p>
+                </li>
+                <li data-stages="u si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">The consensus trap: Limited opinion movement and premature convergence in LLM multi-agent deliberation</p>
+                  <p class="wip-authors">with Wang Y., Zhang W., Zhuang K., and Thomas N.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">A human-grounded persona construction framework</p>
+                  <p class="wip-authors">with Zhuang K., Wang Y., Perrault S., and Zhang W.</p>
+                </li>
+                <li data-stages="d u">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
+                  <p class="wip-title">Same technology, different innovations: Usage patterns between early ChatGPT users in mainland China and the United States</p>
+                  <p class="wip-authors">with Liang Z.</p>
+                </li>
+                <li data-stages="d si">
+                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                  <p class="wip-title">Legitimizing AI: How tech giants frame technological progress and environmental trade-offs</p>
+                  <p class="wip-authors">with Fong I. W. Y.</p>
+                </li>
+                <li data-stages="d">
+                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                  <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
+                  <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
+                </li>
+              </ol>
+              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+            </div>
+          </article>
+
+          <!-- Theme B -->
+          <article class="theme-block" data-theme-block="b" id="theme-b">
+            <header class="theme-head">
+              <div class="theme-head-inner">
+                <div class="theme-kicker">Theme B</div>
+                <h3 data-theme-title>Platform harms and their governance</h3>
+                <p class="theme-q">How do deception, hate, and inauthentic activity spread online, and how do moderation and regulation respond, with what side effects?</p>
+                <p class="theme-lens"><b>DUSIET lens</b>Where use turns into misuse, what harm follows, and how governance responds, often displacing harm rather than removing it.</p>
+                <div class="found">
+                  <p class="mini-label">Published foundations (selected)</p>
+                  <ul>
+                    <li><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Dark- and surface-web twin forums <span>EPJ Data Science, 2026 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">Dark web and misinformation <span>Communication and the Public, 2026 ↗</span></a></li>
+                    <li><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">Hate speech and societal violence <span>International Journal of Communication, 2026 ↗</span></a></li>
+                    <li><a href="https://arxiv.org/abs/1710.07761" rel="noreferrer" target="_blank">Collective attention flow in online communities <span>arXiv preprint, 2017 ↗</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </header>
+            <div class="theme-projects">
+              <ol class="project-list">
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                  <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
+                  <p class="wip-authors">with Jiang X. and Liang Z.</p>
+                </li>
+                <li data-stages="d u si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">The redistributive paradox of content moderation: Substance-use communication across public and hidden online spaces</p>
+                  <p class="wip-authors">with Pu J., Jiang C. L., and Liu X. F.</p>
+                </li>
+                <li data-stages="u si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">Mediatized deception: A theoretical framework for understanding online scams on digital platforms</p>
+                  <p class="wip-authors">Sole author</p>
+                </li>
+                <li data-stages="u si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">Public voices or surrogate censors? Uncovering community members’ participatory censorship practices on social media</p>
+                  <p class="wip-authors">with Wang H. and Zhou T.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
+                  <p class="wip-title">Dark web: The regulated and self-regulated</p>
+                  <p class="wip-authors">with Liu X. F.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">A latent profile analysis of bot vs. human discourse on X during the 2024 U.S. presidential election</p>
+                  <p class="wip-authors">with Ng L. H. X., Singh S., Ferrara E., and Jaidka K.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                  <p class="wip-title">The weaponization of reputation: Strategic deception and online trust in anonymous digital markets</p>
+                  <p class="wip-authors">Sole author</p>
+                </li>
+              </ol>
+              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+            </div>
+          </article>
+
+          <!-- Theme C -->
+          <article class="theme-block" data-theme-block="c" id="theme-c">
+            <header class="theme-head">
+              <div class="theme-head-inner">
+                <div class="theme-kicker">Theme C</div>
+                <h3 data-theme-title>Political communication and legitimacy</h3>
+                <p class="theme-q">How do political actors and state media use communication to signal intent, contest elections, and build legitimacy over time?</p>
+                <p class="theme-lens"><b>DUSIET lens</b>Communication technologies as instruments of power, from the press to platforms, traced over decades to see what they do to legitimacy.</p>
+                <div class="found">
+                  <p class="mini-label">Published foundations (selected)</p>
+                  <ul>
+                    <li><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Strategic narratives in China’s state media <span>PLOS ONE, 2026 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language <span>Journal of Social Issues, 2025 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Partisan media and gun-control attitudes <span>J. Information Technology &amp; Politics, 2025 ↗</span></a></li>
+                    <li><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Military conflict and advertising in 1930s China <span>Chinese Journal of Communication, 2024 ↗</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </header>
+            <div class="theme-projects">
+              <ol class="project-list">
+                <li data-stages="d u">
+                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                  <p class="wip-title">The ideological space within books: Political ideology and the consumption of science in China</p>
+                  <p class="wip-authors">with Liang Z., Jiang X., and Chao N.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">On message, on the floor? Hashtag alignment and roll-call vote agreement in the U.S. Congress, 2017–2022</p>
+                  <p class="wip-authors">Sole author</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">Science as a legitimation resource in China: Evidence from the <em>People’s Daily</em> across four leadership periods (1979–2019)</p>
+                  <p class="wip-authors">with Chen J. and Pan Y.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                  <p class="wip-title">Volume from the many, attention from the few: Election-fraud discourse on Twitter/X across the 2020 and 2024 U.S. presidential elections</p>
+                  <p class="wip-authors">Sole author</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                  <p class="wip-title">Governing through the press: Political signaling and central–local relations in China</p>
+                  <p class="wip-authors">with Zhang X., Yan X. F., and Qu F.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span><span class="wip-type">Invited book chapter</span></div>
+                  <p class="wip-title">Tracing meaning in modern China: Diachronic word embeddings for communication research</p>
+                  <p class="wip-authors">with Xu W. W.</p>
+                </li>
+              </ol>
+              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+            </div>
+          </article>
+
+          <p class="drafts-note">Drafts of work in progress are available on request.</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           04 Methods
+           ========================================================= -->
+      <section class="section" id="methods">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">04 / Methods</div>
+            <div>
+              <h2>A computational toolkit matched to each stage.</h2>
+              <p class="section-intro">
+                Each stage leaves different traces, so each calls for different tools.
+                The common thread is large-scale digital and archival data read through
+                communication theory.
+              </p>
+            </div>
+          </div>
+          <div class="method-grid reveal">
+            <div class="method-col">
+              <h3><span class="glyph"></span>Diffusion</h3>
+              <ul>
+                <li>Survival and panel models</li>
+                <li>Network and cascade analysis</li>
+                <li>Cross-national usage data</li>
+                <li>Discourse analysis of public expectations</li>
+              </ul>
+            </div>
+            <div class="method-col">
+              <h3><span class="glyph glyph-u"></span>Use</h3>
+              <ul>
+                <li>Natural language processing</li>
+                <li>Digital traces and big data analytics</li>
+                <li>Latent profile analysis of users and bots</li>
+                <li>LLM agents and human-grounded personas</li>
+              </ul>
+            </div>
+            <div class="method-col">
+              <h3><span class="glyph glyph-si"></span>Societal impacts</h3>
+              <ul>
+                <li>Multilevel analysis</li>
+                <li>Machine learning on decades of text</li>
+                <li>Diachronic word embeddings</li>
+                <li>Networked framing analysis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           05 Agenda
+           ========================================================= -->
+      <section class="section" id="agenda">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">05 / Next</div>
+            <div>
+              <h2>Where DUSIET goes next.</h2>
+              <p class="section-intro">
+                Three directions for the coming years, each growing out of projects
+                already under way.
+              </p>
+            </div>
+          </div>
+          <ol class="agenda-list">
+            <li class="reveal">
+              <span class="agenda-num">01</span>
+              <h3>AI as both object and instrument</h3>
+              <p>
+                Study how people adopt and converse with AI while also using LLM agents
+                and personas as research instruments, and test where those instruments
+                fail before trusting them to stand in for people.
+                <span class="builds-on">Builds on: Talking to machines · The consensus trap · Persona construction</span>
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="agenda-num">02</span>
+              <h3>Same technology, different societies</h3>
+              <p>
+                Compare how one technology diffuses and is received across cultural and
+                political systems, so that "acceptance" is explained rather than assumed.
+                <span class="builds-on">Builds on: ChatGPT users in China and the U.S. · Techno-nationalism and LLMs · Hyping novel food</span>
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="agenda-num">03</span>
+              <h3>From evidence to governance design</h3>
+              <p>
+                Measure what governance actually does once harm is detected: where
+                moderation displaces activity, who ends up enforcing rules, and how
+                legitimacy is claimed for new technologies.
+                <span class="builds-on">Builds on: The redistributive paradox · Surrogate censors · Legitimizing AI</span>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="contact-panel" id="contact">
+        <div class="container reveal">
+          <div class="section-kicker">Collaborate</div>
+          <h2>Working on an emerging technology and its consequences?</h2>
+          <p>
+            I welcome conversations about collaboration, data, and comparative work
+            on AI, platforms, and governance. Drafts of work in progress are available on request.
+          </p>
+          <div class="contact-links">
+            <a class="button" href="https://zhicongchen.github.io/">Main site</a>
+            <a class="button" href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&amp;st=krshp72y&amp;e=3&amp;dl=0" rel="noreferrer" target="_blank">CV ↗</a>
+            <a class="button" href="https://scholar.google.com/citations?user=mt_TyjoAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Google Scholar ↗</a>
+            <a class="button" href="https://github.com/zhicongchen" rel="noreferrer" target="_blank">GitHub ↗</a>
+            <a class="button" href="https://www.linkedin.com/in/jssyczc" rel="noreferrer" target="_blank">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Zhicong Chen · The DUSIET Project</span>
+        <a href="https://zhicongchen.github.io/">← Back to zhicongchen.github.io</a>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("site-header");
+      const menuButton = document.getElementById("menu-button");
+      const navLinks = document.getElementById("nav-links");
+      const navAnchors = [...document.querySelectorAll(".nav-links a")];
+      const sections = [...document.querySelectorAll("main section[id]")];
+
+      window.addEventListener(
+        "scroll",
+        () => header.classList.toggle("scrolled", window.scrollY > 12),
+        { passive: true },
+      );
+
+      menuButton.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+
+      navAnchors.forEach((anchor) =>
+        anchor.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+        }),
+      );
+
+      /* -------------------------------------------------------------
+         Stage tags, portfolio map, and filters.
+         Each project's stages live in its data-stages attribute
+         (d = diffusion, u = use, si = societal impacts); everything
+         else on this page is derived from those tags.
+         ------------------------------------------------------------- */
+      const STAGES = [
+        { id: "d", name: "Diffusion", glyph: "glyph" },
+        { id: "u", name: "Use", glyph: "glyph glyph-u" },
+        { id: "si", name: "Impacts", glyph: "glyph glyph-si" },
+      ];
+      const blocks = [...document.querySelectorAll(".theme-block")];
+      const projects = blocks.flatMap((block) =>
+        [...block.querySelectorAll(".project-list li")].map((li) => ({
+          li,
+          theme: block.dataset.themeBlock,
+          stages: li.dataset.stages.split(/\s+/),
+        })),
+      );
+
+      // Stage tags on every project.
+      projects.forEach(({ li, stages }) => {
+        const wrap = document.createElement("span");
+        wrap.className = "stage-tags";
+        wrap.setAttribute("aria-label", "DUSIET stages");
+        STAGES.filter((s) => stages.includes(s.id)).forEach((s) => {
+          const tag = document.createElement("span");
+          tag.className = "stage-tag";
+          tag.innerHTML = `<span class="${s.glyph}" aria-hidden="true"></span>${s.name}`;
+          wrap.appendChild(tag);
+        });
+        li.querySelector(".wip-status").appendChild(wrap);
+      });
+
+      // Theme × stage map.
+      const state = { stage: "all", theme: "all" };
+      const mapBody = document.getElementById("map-body");
+      blocks.forEach((block) => {
+        const theme = block.dataset.themeBlock;
+        const row = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.innerHTML = `<small>Theme ${theme.toUpperCase()}</small>${block.querySelector("[data-theme-title]").textContent}`;
+        row.appendChild(th);
+        STAGES.forEach((s) => {
+          const n = projects.filter((p) => p.theme === theme && p.stages.includes(s.id)).length;
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell-btn";
+          btn.dataset.theme = theme;
+          btn.dataset.stage = s.id;
+          btn.dataset.count = n;
+          btn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-label", `Theme ${theme.toUpperCase()}, ${s.name}: ${n} project${n === 1 ? "" : "s"}`);
+          btn.innerHTML = `<span class="cell-count">${n}</span><span class="cell-dots" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
+          btn.addEventListener("click", () => {
+            const same = state.theme === theme && state.stage === s.id;
+            state.theme = same ? "all" : theme;
+            state.stage = same ? "all" : s.id;
+            apply();
+          });
+          td.appendChild(btn);
+          row.appendChild(td);
+        });
+        mapBody.appendChild(row);
+      });
+
+      document.querySelectorAll("#filters .chip").forEach((chip) =>
+        chip.addEventListener("click", () => {
+          state[chip.dataset.filter] = chip.dataset.value;
+          apply();
+        }),
+      );
+
+      const resultCount = document.getElementById("result-count");
+      function apply() {
+        let shown = 0;
+        blocks.forEach((block) => {
+          const theme = block.dataset.themeBlock;
+          const themeOn = state.theme === "all" || state.theme === theme;
+          block.hidden = !themeOn;
+          let visibleInBlock = 0;
+          projects
+            .filter((p) => p.theme === theme)
+            .forEach((p) => {
+              const on = themeOn && (state.stage === "all" || p.stages.includes(state.stage));
+              p.li.hidden = !on;
+              p.li.classList.remove("first-visible");
+              if (on) {
+                if (visibleInBlock === 0) p.li.classList.add("first-visible");
+                visibleInBlock++;
+              }
+            });
+          block.querySelector(".empty-note").hidden = !themeOn || visibleInBlock > 0;
+          shown += visibleInBlock;
+        });
+
+        document.querySelectorAll("#filters .chip").forEach((chip) =>
+          chip.setAttribute("aria-pressed", String(state[chip.dataset.filter] === chip.dataset.value)),
+        );
+        document.querySelectorAll(".cell-btn").forEach((btn) =>
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.dataset.theme === state.theme && btn.dataset.stage === state.stage),
+          ),
+        );
+        resultCount.textContent =
+          shown === projects.length
+            ? `Showing all ${shown} projects`
+            : `Showing ${shown} of ${projects.length} projects`;
+      }
+      apply();
+
+      // Links such as research/#theme-b: the map above the list is built
+      // after the browser's own jump, so jump again once layout settles.
+      window.addEventListener("load", () => {
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) {
+          target.classList.add("visible");
+          target.scrollIntoView({ behavior: "instant" });
+        }
+      });
+
+      // Keep the hero's project count in step with the list.
+      const heroProjects = document.querySelector('.hero-actions a[href="#projects"]');
+      if (heroProjects) heroProjects.textContent = `Explore ${projects.length} current projects`;
+
+      /* -------------------------------------------------------------
+         Theme switch (same behaviour as the main site, shared storage)
+         ------------------------------------------------------------- */
+      const themeToggle = document.getElementById("theme-toggle");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      const root = document.documentElement;
+      const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+      const syncThemeUI = () => {
+        const theme = currentTheme();
+        const next = theme === "dark" ? "light" : "dark";
+        themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+        themeToggle.title = `Switch to ${next} theme`;
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          if (root.dataset.theme) {
+            meta.content = theme === "dark" ? "#0e0e10" : "#ffffff";
+          } else {
+            meta.content = meta.media.includes("dark") ? "#0e0e10" : "#ffffff";
+          }
+        });
+      };
+      themeToggle.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        const systemTheme = systemDark.matches ? "dark" : "light";
+        try {
+          if (next === systemTheme) {
+            delete root.dataset.theme;
+            localStorage.removeItem("theme");
+          } else {
+            root.dataset.theme = next;
+            localStorage.setItem("theme", next);
+          }
+        } catch (e) {
+          if (next === systemTheme) delete root.dataset.theme;
+          else root.dataset.theme = next;
+        }
+        syncThemeUI();
+      });
+      systemDark.addEventListener("change", syncThemeUI);
+      syncThemeUI();
+
+      /* -------------------------------------------------------------
+         Scroll reveal and active nav link
+         ------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if ("IntersectionObserver" in window) revealObserver.observe(el);
+        else el.classList.add("visible");
+      });
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navAnchors.forEach((a) =>
+                a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`),
+              );
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -58% 0px", threshold: 0 },
+      );
+      sections.forEach((s) => sectionObserver.observe(s));
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
