@@ -13,7 +13,7 @@
     <meta content="#0e0e10" media="(prefers-color-scheme: dark)" name="theme-color" />
     <meta content="The DUSIET Project" property="og:title" />
     <meta
-      content="Diffusion, use, and societal impacts of emerging technologies: a research agenda, from anonymity networks to AI systems."
+      content="Diffusion, use, and societal impacts of emerging technologies: from anonymity networks to AI systems."
       property="og:description"
     />
     <meta content="website" property="og:type" />
@@ -1041,40 +1041,6 @@
         text-transform: uppercase;
       }
 
-      .found {
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-      }
-
-      .found ul {
-        display: grid;
-        gap: 9px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .found a {
-        display: block;
-        font-size: 0.88rem;
-        font-weight: 700;
-        line-height: 1.4;
-        text-decoration: none;
-      }
-
-      .found a span {
-        display: block;
-        margin-top: 2px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        font-weight: 400;
-      }
-
-      .found a:hover {
-        text-decoration: underline;
-      }
-
       .theme-projects {
         padding: 10px 28px 10px;
       }
@@ -1158,6 +1124,25 @@
         line-height: 1.4;
         text-transform: uppercase;
         white-space: nowrap;
+      }
+
+      .status-published {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .wip-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wip-title a:hover {
+        text-decoration: underline;
+      }
+
+      .wip-authors strong {
+        color: var(--ink);
+        font-weight: 600;
       }
 
       .status-review {
@@ -1858,18 +1843,18 @@
       <section class="section" id="projects">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">03 / Current projects</div>
+            <div class="section-kicker">03 / Projects</div>
             <div>
               <h2>Three themes, mapped onto the lifecycle.</h2>
               <p class="section-intro">
-                The portfolio runs in three themes. Each pairs published foundations with
-                current projects, and each project is tagged by the DUSIET stages it
+                The portfolio runs in three themes. Each brings together published papers
+                and current projects, and every paper is tagged by the DUSIET stages it
                 addresses. <span class="map-note">Select a cell to filter the list below.</span>
               </p>
             </div>
           </div>
 
-          <table class="map reveal" aria-label="Current projects by theme and DUSIET stage">
+          <table class="map reveal" aria-label="Published and current papers by theme and DUSIET stage">
             <thead>
               <tr>
                 <th scope="col">Theme × stage</th>
@@ -1896,7 +1881,7 @@
               <button class="chip" data-filter="theme" data-value="b" aria-pressed="false" type="button">B</button>
               <button class="chip" data-filter="theme" data-value="c" aria-pressed="false" type="button">C</button>
             </div>
-            <p class="result-count" id="result-count" aria-live="polite">Showing all 20 projects</p>
+            <p class="result-count" id="result-count" aria-live="polite">Showing all 35 papers</p>
           </div>
 
           <!-- Theme A -->
@@ -1907,19 +1892,35 @@
                 <h3 data-theme-title>Emerging technologies and AI: use and reception</h3>
                 <p class="theme-q">How do people use, talk to, and make sense of emerging technologies such as AI, and how do cultural and political contexts shape whether they accept them?</p>
                 <p class="theme-lens"><b>DUSIET lens</b>The full arc for AI: who accepts it, how people converse with it, and what it does to deliberation and public debate.</p>
-                <div class="found">
-                  <p class="mini-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">ICT use and daily behavior <span>Communications, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Tor adoption and global use <span>New Media &amp; Society, 2024 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Fifty years of cultural change in China <span>American Psychologist, 2021 ↗</span></a></li>
-                    <li><a href="https://arxiv.org/abs/2007.10083" rel="noreferrer" target="_blank">Information cocoons in cultural space <span>arXiv preprint, 2020 ↗</span></a></li>
-                  </ul>
-                </div>
               </div>
             </header>
             <div class="theme-projects">
               <ol class="project-list">
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications Earth &amp; Environment · In press</span></div>
+                  <p class="wip-title"><a href="https://arxiv.org/abs/2610.37418" rel="noreferrer" target="_blank">Beyond socioeconomic status: Divergent post-flood mobility patterns in South and Southeast Asian cities using mobile phone data <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Yang S. X., Weng G., Cui S., <strong>Chen Z.</strong>, and Chen C.</p>
+                </li>
+                <li data-stages="u si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications: The European Journal of Communication Research · 2025</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">Who weaved my behavior cocoon? The impact of ICT use on daily behaviors in an accelerated society <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Yan X. F., <strong>Chen Z.</strong>, Lu L., and Wang C. J.</p>
+                </li>
+                <li data-stages="d u">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">New Media &amp; Society · 2024</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Seeking anonymity on the Internet: The knowledge accumulation process and global usage of the Tor network <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors"><strong>Chen Z.</strong>, Jardine E., Liu X. F., and Zhu J. J. H.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2022</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1037/amp0001032" rel="noreferrer" target="_blank">Toward a better understanding of cultural change: Reply to Bao et al. (2022) <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Hamamura T., Chan C. S., Chen S. X., <strong>Chen Z.</strong>, Kobayashi T., and Ng J. C. K.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2021</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Individualism with Chinese characteristics? Discerning cultural shifts in China using 50 years of printed texts <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Hamamura T., <strong>Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T.</p>
+                </li>
                 <li data-stages="u">
                   <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
                   <p class="wip-title">Talking to machines: How cultural values shape self-disclosure in human–AI conversations</p>
@@ -1956,7 +1957,7 @@
                   <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
                 </li>
               </ol>
-              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
             </div>
           </article>
 
@@ -1968,19 +1969,40 @@
                 <h3 data-theme-title>Platform harms and their governance</h3>
                 <p class="theme-q">How do deception, hate, and inauthentic activity spread online, and how do moderation and regulation respond, with what side effects?</p>
                 <p class="theme-lens"><b>DUSIET lens</b>Where use turns into misuse, what harm follows, and how governance responds, often displacing harm rather than removing it.</p>
-                <div class="found">
-                  <p class="mini-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Dark- and surface-web twin forums <span>EPJ Data Science, 2026 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">Dark web and misinformation <span>Communication and the Public, 2026 ↗</span></a></li>
-                    <li><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">Hate speech and societal violence <span>International Journal of Communication, 2026 ↗</span></a></li>
-                    <li><a href="https://arxiv.org/abs/1710.07761" rel="noreferrer" target="_blank">Collective attention flow in online communities <span>arXiv preprint, 2017 ↗</span></a></li>
-                  </ul>
-                </div>
               </div>
             </header>
             <div class="theme-projects">
               <ol class="project-list">
+                <li data-stages="d u">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">EPJ Data Science · 2026</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Tales of twin forums on the dark and surface web: Social interactions and user sustainability in anonymous online communities <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors"><strong>Chen Z.</strong> and Liu X. F.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communication and the Public · 2026</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">The dark side of the Internet: Fueling misinformation in the COVID-19 pandemic and the 2020 US Presidential Election <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors"><strong>Chen Z.</strong>, Yu W., Sun Y., Wang C. J., and Liu X. F.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Communication · 2026</span></div>
+                  <p class="wip-title"><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">From words to harm: Hate speech and societal violence in US presidential campaigns <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Liang Z., Sandoval-Valdez J., Cho J., Jiang X., and <strong>Chen Z.</strong></p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Business Communication · 2025</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Zhang Y., Lu G., Sun Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Sage Open · 2024</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1177/21582440241258026" rel="noreferrer" target="_blank">Propagating COVID-19 conspiracy theories: The influence of right-wing sources <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Yu W., <strong>Chen Z.</strong>, Meng X., and Yan Q.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Humanities and Social Sciences Communications · 2023</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1057/s41599-023-02424-0" rel="noreferrer" target="_blank">The dark web privacy dilemma: Linguistic diversity, talkativeness, and user engagement on the cryptomarket forums <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors"><strong>Chen Z.</strong>, Meng X., and Wang C. J.</p>
+                </li>
                 <li data-stages="si">
                   <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
                   <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
@@ -2017,7 +2039,7 @@
                   <p class="wip-authors">Sole author</p>
                 </li>
               </ol>
-              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
             </div>
           </article>
 
@@ -2029,19 +2051,30 @@
                 <h3 data-theme-title>Political communication and legitimacy</h3>
                 <p class="theme-q">How do political actors and state media use communication to signal intent, contest elections, and build legitimacy over time?</p>
                 <p class="theme-lens"><b>DUSIET lens</b>Communication technologies as instruments of power, from the press to platforms, traced over decades to see what they do to legitimacy.</p>
-                <div class="found">
-                  <p class="mini-label">Published foundations (selected)</p>
-                  <ul>
-                    <li><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Strategic narratives in China’s state media <span>PLOS ONE, 2026 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language <span>Journal of Social Issues, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Partisan media and gun-control attitudes <span>J. Information Technology &amp; Politics, 2025 ↗</span></a></li>
-                    <li><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Military conflict and advertising in 1930s China <span>Chinese Journal of Communication, 2024 ↗</span></a></li>
-                  </ul>
-                </div>
               </div>
             </header>
             <div class="theme-projects">
               <ol class="project-list">
+                <li data-stages="u si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">PLOS ONE · 2026</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Framing the world: Strategic narratives of foreign states in China’s mainstream media (1950–2019) <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors"><strong>Chen Z.</strong>, Liang Z., Wang Z., Jiang X., and Wang C. J.</p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Social Issues · 2025</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language: A psychological view of Sino-Japanese relations over time <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Hamamura T., Kobayashi T., <strong>Chen Z.</strong>, Chen S. X., and Chan C. S.</p>
+                </li>
+                <li data-stages="u">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Information Technology &amp; Politics · 2025</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Exploring the mediating role of selective exposure to partisan media between the authoritarian personality and gun control attitudes <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Jiang X., Miao H., and <strong>Chen Z.</strong></p>
+                </li>
+                <li data-stages="si">
+                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Chinese Journal of Communication · 2024</span></div>
+                  <p class="wip-title"><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Globalization in international tensions: The impact of military conflicts on cultural orientations of multinational corporations’ advertising in modern China (1932–1937) <span aria-hidden="true">↗</span></a></p>
+                  <p class="wip-authors">Sun Y., Yan X. F., Zhang Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
+                </li>
                 <li data-stages="d u">
                   <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
                   <p class="wip-title">The ideological space within books: Political ideology and the consumption of science in China</p>
@@ -2073,7 +2106,7 @@
                   <p class="wip-authors">with Xu W. W.</p>
                 </li>
               </ol>
-              <p class="empty-note" hidden>No projects in this theme match the selected stage.</p>
+              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
             </div>
           </article>
 
@@ -2283,7 +2316,7 @@
           btn.dataset.stage = s.id;
           btn.dataset.count = n;
           btn.setAttribute("aria-pressed", "false");
-          btn.setAttribute("aria-label", `Theme ${theme.toUpperCase()}, ${s.name}: ${n} project${n === 1 ? "" : "s"}`);
+          btn.setAttribute("aria-label", `Theme ${theme.toUpperCase()}, ${s.name}: ${n} paper${n === 1 ? "" : "s"}`);
           btn.innerHTML = `<span class="cell-count">${n}</span><span class="cell-dots" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
           btn.addEventListener("click", () => {
             const same = state.theme === theme && state.stage === s.id;
@@ -2338,8 +2371,8 @@
         );
         resultCount.textContent =
           shown === projects.length
-            ? `Showing all ${shown} projects`
-            : `Showing ${shown} of ${projects.length} projects`;
+            ? `Showing all ${shown} papers`
+            : `Showing ${shown} of ${projects.length} papers`;
       }
       apply();
 
