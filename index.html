@@ -877,6 +877,8 @@
       }
 
       .pub-grid li {
+        display: flex;
+        flex-direction: column;
         border-bottom: 1px solid var(--line);
       }
 
@@ -920,6 +922,21 @@
         color: var(--muted);
         font-size: 1rem;
         line-height: 1.5;
+      }
+
+      /* Extra link (e.g. project site) that follows a publication card. */
+      .pub:has(+ .pub-extra) {
+        height: auto;
+        padding-bottom: 10px;
+      }
+
+      .pub-extra {
+        align-self: flex-start;
+        margin-bottom: 18px;
+        color: var(--accent-text);
+        font-family: var(--mono);
+        font-size: 0.875rem;
+        line-height: 1.45;
       }
 
       .author-self {
@@ -1971,6 +1988,7 @@
                   <span class="pub-title">Geopolitics in language: A psychological view of Sino-Japanese relations over time</span>
                   <span class="pub-authors">Hamamura T.*, Kobayashi T., <strong class="author-self">Chen Z.</strong>, Chen S. X., and Chan C. S.</span>
                 </a>
+                <a class="pub-extra" href="https://zhicongchen.github.io/geopolitics-in-language/" rel="noreferrer" target="_blank">Project site ↗</a>
               </li>
               <li>
                 <a class="pub reveal" href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">
@@ -2013,6 +2031,7 @@
                   <span class="pub-title">Individualism with Chinese characteristics? Discerning cultural shifts in China using 50 years of printed texts</span>
                   <span class="pub-authors">Hamamura T.*, <strong class="author-self">Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T.</span>
                 </a>
+                <a class="pub-extra" href="https://zhicongchen.github.io/histwords-chinese/" rel="noreferrer" target="_blank">Project site ↗</a>
               </li>
               </ol>
             </div>
@@ -2188,6 +2207,7 @@
                   text, and visual data, with computational methods and
                   predictive modeling. 
                 </p>
+                <p><a href="https://zhicongchen.github.io/media-data-analytics-tutorials/" rel="noreferrer" target="_blank">Tutorials ↗</a></p>
               </article>
             </div>
           </div>
