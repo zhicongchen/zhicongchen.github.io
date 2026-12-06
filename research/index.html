@@ -626,122 +626,8 @@
       }
 
       /* ---------------------------------------------------------------
-         Framework: stage cards
+         Lens strip: what joins the three themes
          --------------------------------------------------------------- */
-      .stage-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0 18px;
-      }
-
-      .stage {
-        display: grid;
-        grid-row: span 3;
-        grid-template-rows: subgrid;
-        border: 1px solid var(--line);
-        background: var(--surface);
-      }
-
-      .stage-head {
-        padding: 26px 26px 22px;
-        border-bottom: 1px solid var(--line);
-        background: var(--sunken);
-      }
-
-      .stage-letter {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 20px;
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .stage-letter .glyph {
-        width: 22px;
-        height: 22px;
-        color: var(--ink);
-      }
-
-      .stage-head h3 {
-        margin-bottom: 10px;
-        font-size: 1.6rem;
-      }
-
-      .stage-q {
-        margin: 0;
-        font-size: 0.98rem;
-        font-style: italic;
-        line-height: 1.55;
-        color: var(--ink-soft);
-      }
-
-      .stage-body {
-        padding: 22px 26px 6px;
-      }
-
-      .mini-label {
-        margin-bottom: 10px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.66rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .stage-body ul,
-      .stage-foot ul {
-        display: grid;
-        gap: 8px;
-        margin: 0 0 16px;
-        padding: 0;
-        list-style: none;
-      }
-
-      .stage-body li {
-        position: relative;
-        padding-left: 22px;
-        color: var(--ink-soft);
-        font-size: 0.95rem;
-        line-height: 1.5;
-      }
-
-      .stage-body li::before {
-        position: absolute;
-        left: 0;
-        content: "↳";
-        color: var(--muted);
-      }
-
-      .stage-foot {
-        padding: 18px 26px 10px;
-        border-top: 1px solid var(--line);
-      }
-
-      .stage-foot a {
-        display: block;
-        font-size: 0.88rem;
-        font-weight: 700;
-        line-height: 1.4;
-        text-decoration: none;
-      }
-
-      .stage-foot a span {
-        display: block;
-        margin-top: 2px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        font-weight: 400;
-      }
-
-      .stage-foot a:hover {
-        text-decoration: underline;
-      }
-
       .lens-strip {
         display: grid;
         grid-template-columns: 0.9fr 2.1fr;
@@ -788,221 +674,36 @@
       }
 
       /* ---------------------------------------------------------------
-         Portfolio map (themes × stages)
+         Theme columns: each theme's tile with its papers listed below.
+         The columns share two grid rows (tile, papers) so the three
+         paper lists start at the same height.
          --------------------------------------------------------------- */
-      .map {
-        width: 100%;
-        margin-bottom: 44px;
-        border-collapse: collapse;
-        table-layout: fixed;
-      }
-
-      .map th,
-      .map td {
-        padding: 0;
-        border: 1px solid var(--line);
-        text-align: left;
-        vertical-align: top;
-      }
-
-      .map thead th {
-        padding: 14px 16px;
-        border-top: 1px solid var(--ink);
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .map thead th:first-child {
-        width: 34%;
-        color: var(--muted);
-        font-weight: 400;
-      }
-
-      .map thead .glyph {
-        margin-right: 6px;
-      }
-
-      .map tbody th {
-        padding: 16px;
-        background: var(--sunken);
-        font-weight: 700;
-        font-size: 0.98rem;
-        line-height: 1.35;
-      }
-
-      .map tbody th small {
-        display: block;
-        margin-bottom: 3px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.66rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .cell-btn {
-        display: flex;
-        width: 100%;
-        min-height: 92px;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 14px 16px;
-        border: 0;
-        background: transparent;
-        color: var(--ink);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        transition: background 150ms ease;
-      }
-
-      .cell-btn:hover {
-        background: var(--sunken);
-      }
-
-      .cell-btn:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: -3px;
-      }
-
-      .cell-btn[aria-pressed="true"] {
-        background: var(--ink);
-        color: var(--on-dark);
-      }
-
-      .cell-count {
-        font-size: 2rem;
-        font-weight: 300;
-        line-height: 1;
-      }
-
-      .cell-dots {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-
-      .cell-dots i {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: currentColor;
-        opacity: 0.85;
-      }
-
-      .cell-btn[data-count="0"] {
-        color: var(--muted);
-      }
-
-      /* ---------------------------------------------------------------
-         Filters
-         --------------------------------------------------------------- */
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px 28px;
-        margin-bottom: 26px;
-        padding-bottom: 18px;
-        border-bottom: 1px solid var(--ink);
-      }
-
-      .filter-group {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .filter-group > span {
-        margin-right: 4px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        min-height: 34px;
-        padding: 5px 13px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink);
-        font: inherit;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition:
-          border-color 150ms ease,
-          background 150ms ease;
-      }
-
-      .chip:hover {
-        border-color: var(--ink);
-      }
-
-      .chip:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
-      }
-
-      .chip[aria-pressed="true"] {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: var(--on-dark);
-      }
-
-      .result-count {
-        margin: 0;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      /* ---------------------------------------------------------------
-         Theme blocks with projects
-         --------------------------------------------------------------- */
-      .theme-block {
+      .theme-columns {
         display: grid;
-        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+        gap: 0 18px;
+      }
+
+      .theme-col {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
         border: 1px solid var(--line);
         background: var(--surface);
+        scroll-margin-top: 90px;
       }
 
-      .theme-block + .theme-block {
-        margin-top: 18px;
-      }
-
-      .theme-block[hidden] {
-        display: none;
-      }
-
-      .theme-head {
-        padding: 28px 28px 24px;
-        border-right: 1px solid var(--line);
+      .theme-col-head {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 24px 20px;
+        border-bottom: 1px solid var(--line);
         background: var(--sunken);
-      }
-
-      .theme-head-inner {
-        position: sticky;
-        top: 96px;
       }
 
       .theme-kicker {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
         color: var(--muted);
         font-family: var(--mono);
         font-size: 0.7rem;
@@ -1010,39 +711,65 @@
         text-transform: uppercase;
       }
 
-      .theme-head h3 {
+      .theme-col-head h3 {
         margin-bottom: 12px;
-        font-size: 1.5rem;
+        font-size: 1.3rem;
         line-height: 1.25;
       }
 
       .theme-q {
-        margin-bottom: 16px;
-        font-size: 0.95rem;
+        margin-bottom: 18px;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
         font-style: italic;
         line-height: 1.55;
-        color: var(--ink-soft);
       }
 
-      .theme-lens {
-        margin-bottom: 20px;
+      .theme-count {
+        margin: auto 0 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+      }
+
+      .theme-count:empty {
+        display: none;
+      }
+
+      .theme-col-body {
+        padding: 4px 24px 12px;
+      }
+
+      /* Flagship series: the first group in a theme, marked by a rule.
+         The rule sits in the column's gutter, so series papers line up
+         with the papers listed after the series. */
+      .series {
+        margin: 20px 0 4px -16px;
         padding-left: 14px;
         border-left: 2px solid var(--ink);
-        font-size: 0.92rem;
-        line-height: 1.55;
       }
 
-      .theme-lens b {
-        display: block;
-        margin-bottom: 2px;
+      .series-label {
+        margin-bottom: 6px;
         font-family: var(--mono);
         font-size: 0.66rem;
+        font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
       }
 
-      .theme-projects {
-        padding: 10px 28px 10px;
+      .series-intro {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+
+      /* The rest of the theme's papers follow the series after a rule. */
+      .series + .project-list {
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
       }
 
       .project-list {
@@ -1052,15 +779,7 @@
       }
 
       .project-list li {
-        padding: 20px 0;
-      }
-
-      .project-list li[hidden] {
-        display: none;
-      }
-
-      .project-list li.first-visible {
-        border-top: 0;
+        padding: 16px 0;
       }
 
       .project-list li + li {
@@ -1093,24 +812,6 @@
         color: var(--muted);
         font-size: 0.85rem;
         line-height: 1.5;
-      }
-
-      .stage-tags {
-        display: inline-flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-left: auto;
-      }
-
-      .stage-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        color: var(--ink-soft);
-        font-family: var(--mono);
-        font-size: 0.68rem;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
       }
 
       .status-chip {
@@ -1159,18 +860,6 @@
         border-style: dashed;
         border-color: var(--muted);
         color: var(--muted);
-      }
-
-      .empty-note {
-        margin: 0;
-        padding: 22px 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-        font-style: italic;
-      }
-
-      .empty-note[hidden] {
-        display: none;
       }
 
       .drafts-note {
@@ -1232,16 +921,10 @@
 
       .agenda-list li {
         display: grid;
-        grid-template-columns: 90px minmax(0, 0.9fr) minmax(0, 1.3fr);
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
         gap: 28px;
         padding: 30px 0;
         border-bottom: 1px solid var(--line);
-      }
-
-      .agenda-num {
-        font-size: 2.6rem;
-        font-weight: 300;
-        line-height: 1;
       }
 
       .agenda-list h3 {
@@ -1255,13 +938,20 @@
         color: var(--ink-soft);
       }
 
-      .agenda-list .builds-on {
+      .agenda-theme {
         display: block;
-        margin-top: 10px;
+        margin-bottom: 10px;
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .agenda-theme:hover {
+        color: var(--ink);
       }
 
       /* ---------------------------------------------------------------
@@ -1364,14 +1054,9 @@
          Responsive
          --------------------------------------------------------------- */
       @media (max-width: 1080px) {
-        .stage-grid,
         .premise-grid {
           grid-template-columns: 1fr;
           gap: 18px;
-        }
-
-        .stage {
-          display: block;
         }
 
         .lens-strip {
@@ -1379,17 +1064,15 @@
           gap: 20px;
         }
 
-        .theme-block {
+        /* One theme per row: the tile on top, its papers below. */
+        .theme-columns {
           grid-template-columns: 1fr;
+          grid-template-rows: none;
+          gap: 18px;
         }
 
-        .theme-head {
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-        }
-
-        .theme-head-inner {
-          position: static;
+        .theme-col {
+          display: block;
         }
       }
 
@@ -1462,16 +1145,8 @@
         }
 
         .agenda-list li {
-          grid-template-columns: 56px minmax(0, 1fr);
-          gap: 10px 18px;
-        }
-
-        .agenda-list li > p {
-          grid-column: 2;
-        }
-
-        .agenda-num {
-          font-size: 2rem;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
         }
       }
 
@@ -1498,62 +1173,9 @@
           padding: 64px 0;
         }
 
-        .map thead th,
-        .map tbody th,
-        .cell-btn {
-          padding: 10px;
-        }
-
-        .map thead th {
-          font-size: 0.6rem;
-          letter-spacing: 0.04em;
-        }
-
-        .map thead th:first-child {
-          width: 31%;
-        }
-
-        .map .stage-name {
-          display: none;
-        }
-
-        .map thead .glyph {
-          margin-right: 3px;
-        }
-
-        .map tbody th {
-          font-size: 0.8rem;
-        }
-
-        .cell-btn {
-          min-height: 76px;
-        }
-
-        .cell-count {
-          font-size: 1.6rem;
-        }
-
-        .stage-head,
-        .stage-body,
-        .stage-foot,
-        .theme-head,
-        .theme-projects {
+        .theme-col-head,
+        .theme-col-body {
           padding-inline: 20px;
-        }
-
-        .stage-tags {
-          margin-left: 0;
-        }
-
-        .filters {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-
-      @media (min-width: 651px) {
-        .map .stage-abbr {
-          display: none;
         }
       }
     </style>
@@ -1562,10 +1184,6 @@
         .reveal {
           opacity: 1;
           transform: none;
-        }
-        .filters,
-        .map-note {
-          display: none;
         }
       </style>
     </noscript>
@@ -1581,8 +1199,7 @@
         <div class="nav-end">
           <ul class="nav-links" id="nav-links">
             <li><a href="#vision">Vision</a></li>
-            <li><a href="#framework">Agenda</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#projects">Themes</a></li>
             <li><a href="#methods">Methods</a></li>
             <li><a href="#agenda">Next</a></li>
           </ul>
@@ -1707,7 +1324,7 @@
             </li>
             <li class="premise reveal">
               <span class="number">02</span>
-              <h3>Use is not design.</h3>
+              <h3>Use always outgrows design.</h3>
               <p>
                 People appropriate, repurpose, and misuse technologies in ways their
                 designers never planned. Effects follow from practice, not from features.
@@ -1715,7 +1332,7 @@
             </li>
             <li class="premise reveal">
               <span class="number">03</span>
-              <h3>Context is a variable, not a backdrop.</h3>
+              <h3>Context is a variable beyond backdrop.</h3>
               <p>
                 The same technology diffuses, is used, and lands differently across
                 cultures and political systems, so comparison is built into the design.
@@ -1726,97 +1343,271 @@
       </section>
 
       <!-- =========================================================
-           02 Framework
+           02 Themes (research agenda and projects)
            ========================================================= -->
-      <section class="section" id="framework">
+      <section class="section" id="projects">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">02 / Agenda</div>
+            <div class="section-kicker">02 / Themes</div>
             <div>
-              <h2>One lifecycle, three questions.</h2>
+              <h2>Three themes, one lifecycle.</h2>
               <p class="section-intro">
-                Each stage asks its own question and calls for its own evidence. Published
-                work already anchors every stage; current projects extend them to AI.
+                The work runs in three themes. Each follows emerging technologies
+                through the DUSIET lifecycle, from diffusion and use to societal
+                impacts, and each brings together published papers, flagship
+                series, and current projects.
               </p>
             </div>
           </div>
 
-          <div class="stage-grid">
-            <article class="stage reveal">
-              <header class="stage-head">
-                <div class="stage-letter"><span class="glyph"></span>Stage D</div>
-                <h3>Diffusion</h3>
-                <p class="stage-q">Who takes up an emerging technology, where, how fast, and why do others resist it?</p>
+          <div class="theme-columns">
+            <article class="theme-col reveal" id="theme-a">
+              <header class="theme-col-head">
+                <div class="theme-kicker">Theme A</div>
+                <h3>Emerging technologies and AI: reception and impacts</h3>
+                <p class="theme-q">How do people adopt, talk to, and make sense of emerging technologies such as AI, and what do these technologies change for individuals and public life, including when AI agents stand in for people?</p>
+                <p class="theme-count"></p>
               </header>
-              <div class="stage-body">
-                <p class="mini-label">What I look at</p>
-                <ul>
-                  <li>Adoption and knowledge accumulation across countries</li>
-                  <li>Public expectations, hype, and techno-nationalism</li>
-                  <li>Accessibility barriers and who is left out</li>
-                </ul>
-              </div>
-              <div class="stage-foot">
-                <p class="mini-label">Published evidence</p>
-                <ul>
-                  <li><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Tor adoption and global use <span>New Media &amp; Society, 2024 ↗</span></a></li>
-                  <li><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">User sustainability on dark- and surface-web twin forums <span>EPJ Data Science, 2026 ↗</span></a></li>
-                </ul>
+              <div class="theme-col-body">
+                <section class="series" aria-label="Flagship series: AI agents">
+                  <p class="series-label">Flagship series · AI agents</p>
+                  <p class="series-intro">Three studies of bots and AI agents in public discourse: how they differ from people, how they deliberate, and how to ground them in real people.</p>
+                  <ol class="project-list">
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                      <p class="wip-title">Policy Persona Bank (PPB): Human-Grounded and Expert-in-the-Loop Simulation Using LLMs</p>
+                      <p class="wip-authors">with Zhuang K., Wang Y., Thomas N., Perrault S., and Zhang W.</p>
+                    </li>
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                      <p class="wip-title">A latent profile analysis of bot vs. human discourse on X during the 2024 U.S. presidential election</p>
+                      <p class="wip-authors">with Ng L. H. X., Singh S., Ferrara E., and Jaidka K.</p>
+                    </li>
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                      <p class="wip-title">Silicon victims: Testing online scam scripts on LLM personas of Singapore and Hong Kong</p>
+                    </li>
+                  </ol>
+                </section>
+                <ol class="project-list">
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications: The European Journal of Communication Research · 2025</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">Who weaved my behavior cocoon? The impact of ICT use on daily behaviors in an accelerated society <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Yan X. F., <strong>Chen Z.</strong>, Lu L., and Wang C. J.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                    <p class="wip-title">Talking to machines: How cultural values shape self-disclosure in human–AI conversations</p>
+                    <p class="wip-authors">with Liang Z. and Jiang X.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                    <p class="wip-title">Technological accessibility and techno-nationalism: How online discourse shapes barriers and acceptance of large language models in China</p>
+                    <p class="wip-authors">with Wang H., Zhou T., Shi X., and Xu Z.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
+                    <p class="wip-title">Same technology, different innovations: Usage patterns between early ChatGPT users in mainland China and the United States</p>
+                    <p class="wip-authors">with Liang Z.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">ScamDrill: A platform for online scam-inoculation experiments with corpus-grounded LLM personas</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Legitimizing AI: How tech giants frame technological progress and environmental trade-offs</p>
+                    <p class="wip-authors">with Fong I. W. Y.</p>
+                  </li>
+                  <li>
+                      <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                      <p class="wip-title">The consensus trap: Limited opinion movement and premature convergence in LLM multi-agent deliberation</p>
+                      <p class="wip-authors">with Wang Y., Zhuang K., Thomas N., Zhang W.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
+                    <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Volume from the many, attention from the few: Election-fraud discourse on Twitter/X across the 2020 and 2024 U.S. presidential elections</p>
+                  </li>
+                </ol>
               </div>
             </article>
 
-            <article class="stage reveal">
-              <header class="stage-head">
-                <div class="stage-letter"><span class="glyph glyph-u"></span>Stage U</div>
-                <h3>Use</h3>
-                <p class="stage-q">What do people actually do with the technology: how do they talk to it, through it, and around its rules?</p>
+            <article class="theme-col reveal" id="theme-b">
+              <header class="theme-col-head">
+                <div class="theme-kicker">Theme B</div>
+                <h3>Hidden spaces, platform harms, and digital governance</h3>
+                <p class="theme-q">How do anonymity, deception, hate, and inauthentic activity take hold online, from the dark web to mainstream platforms, and how do moderation and regulation respond, with what side effects?</p>
+                <p class="theme-count"></p>
               </header>
-              <div class="stage-body">
-                <p class="mini-label">What I look at</p>
-                <ul>
-                  <li>Everyday practices and conversations with AI</li>
-                  <li>Misuse: scams, bots, deception, and evasion</li>
-                  <li>Political and strategic uses of media platforms</li>
-                </ul>
-              </div>
-              <div class="stage-foot">
-                <p class="mini-label">Published evidence</p>
-                <ul>
-                  <li><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">ICT use and daily behavior <span>Communications, 2025 ↗</span></a></li>
-                  <li><a href="https://doi.org/10.1057/s41599-023-02424-0" rel="noreferrer" target="_blank">The dark web privacy dilemma <span>Humanities &amp; Social Sciences Communications, 2023 ↗</span></a></li>
-                  <li><a href="https://arxiv.org/abs/1710.07761" rel="noreferrer" target="_blank">Collective attention flow in online communities <span>arXiv preprint, 2017 ↗</span></a></li>
-                </ul>
+              <div class="theme-col-body">
+                <section class="series" aria-label="Flagship series: Dark web">
+                  <p class="series-label">Flagship series · Dark web</p>
+                  <p class="series-intro">Three studies of how people reach, talk in, and stay in anonymous online communities.</p>
+                  <ol class="project-list">
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">EPJ Data Science · 2026</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Tales of twin forums on the dark and surface web: Social interactions and user sustainability in anonymous online communities <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors"><strong>Chen Z.</strong> and Liu X. F. · <a href="https://zhicongchen.github.io/tales-of-the-twin-forums/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">New Media &amp; Society · 2024</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Seeking anonymity on the Internet: The knowledge accumulation process and global usage of the Tor network <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors"><strong>Chen Z.</strong>, Jardine E., Liu X. F., and Zhu J. J. H. · <a href="https://zhicongchen.github.io/seeking-anonymity-on-the-internet/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Humanities and Social Sciences Communications · 2023</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1057/s41599-023-02424-0" rel="noreferrer" target="_blank">The dark web privacy dilemma: Linguistic diversity, talkativeness, and user engagement on the cryptomarket forums <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors"><strong>Chen Z.</strong>, Meng X., and Wang C. J. · <a href="https://zhicongchen.github.io/dark-web-privacy-dillemma/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                  </ol>
+                </section>
+                <ol class="project-list">
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communication and the Public · 2026</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">The dark side of the Internet: Fueling misinformation in the COVID-19 pandemic and the 2020 US Presidential Election <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors"><strong>Chen Z.</strong>, Yu W., Sun Y., Wang C. J., and Liu X. F.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Communication · 2026</span></div>
+                    <p class="wip-title"><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">From words to harm: Hate speech and societal violence in US presidential campaigns <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Liang Z., Sandoval-Valdez J., Cho J., Jiang X., and <strong>Chen Z.</strong></p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Business Communication · 2025</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Zhang Y., Lu G., Sun Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Sage Open · 2024</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1177/21582440241258026" rel="noreferrer" target="_blank">Propagating COVID-19 conspiracy theories: The influence of right-wing sources <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Yu W., <strong>Chen Z.</strong>, Meng X., and Yan Q.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span></div>
+                    <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
+                    <p class="wip-authors">with Jiang X. and Liang Z.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                    <p class="wip-title">The redistributive paradox of content moderation: Substance-use communication across public and hidden online spaces</p>
+                    <p class="wip-authors">with Pu J., Jiang C. L., and Liu X. F.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                    <p class="wip-title">Mediatized deception: A theoretical framework for understanding online scams on digital platforms</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                    <p class="wip-title">Public voices or surrogate censors? Uncovering community members’ participatory censorship practices on social media</p>
+                    <p class="wip-authors">with Wang H. and Zhou T.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
+                    <p class="wip-title">Dark web: The regulated and self-regulated</p>
+                    <p class="wip-authors">with Liu X. F.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">The weaponization of reputation: Strategic deception and online trust in anonymous digital markets</p>
+                  </li>
+                </ol>
               </div>
             </article>
 
-            <article class="stage reveal">
-              <header class="stage-head">
-                <div class="stage-letter"><span class="glyph glyph-si"></span>Stage SI</div>
-                <h3>Societal impacts</h3>
-                <p class="stage-q">What does the technology change in public discourse, trust, culture, and legitimacy, and how do institutions respond?</p>
+            <article class="theme-col reveal" id="theme-c">
+              <header class="theme-col-head">
+                <div class="theme-kicker">Theme C</div>
+                <h3>Cultural change, political communication, and legitimacy</h3>
+                <p class="theme-q">How do cultural values and political narratives shift over decades, and how do political actors and state media use communication to signal intent, contest elections, and build legitimacy?</p>
+                <p class="theme-count"></p>
               </header>
-              <div class="stage-body">
-                <p class="mini-label">What I look at</p>
-                <ul>
-                  <li>Misinformation, hate, and offline harm</li>
-                  <li>Moderation and regulation, and their side effects</li>
-                  <li>Long-run shifts in culture, narratives, and legitimacy</li>
-                </ul>
-              </div>
-              <div class="stage-foot">
-                <p class="mini-label">Published evidence</p>
-                <ul>
-                  <li><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">Dark web and misinformation <span>Communication and the Public, 2026 ↗</span></a></li>
-                  <li><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">Hate speech and societal violence <span>International Journal of Communication, 2026 ↗</span></a></li>
-                  <li><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Fifty years of cultural change in China <span>American Psychologist, 2021 ↗</span></a></li>
-                </ul>
+              <div class="theme-col-body">
+                <section class="series" aria-label="Flagship series: Cultural change">
+                  <p class="series-label">Flagship series · Cultural change</p>
+                  <p class="series-intro">Three studies that read cultural and geopolitical change from decades of text.</p>
+                  <ol class="project-list">
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">PLOS ONE · 2026</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Framing the world: Strategic narratives of foreign states in China’s mainstream media (1950–2019) <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors"><strong>Chen Z.</strong>, Liang Z., Wang Z., Jiang X., and Wang C. J. · <a href="https://zhicongchen.github.io/framing-the-world/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Social Issues · 2025</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language: A psychological view of Sino-Japanese relations over time <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors">Hamamura T., Kobayashi T., <strong>Chen Z.</strong>, Chen S. X., and Chan C. S. · <a href="https://zhicongchen.github.io/geopolitics-in-language/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                      <li>
+                        <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2021</span></div>
+                        <p class="wip-title"><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Individualism with Chinese characteristics? Discerning cultural shifts in China using 50 years of printed texts <span aria-hidden="true">↗</span></a></p>
+                        <p class="wip-authors">Hamamura T., <strong>Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T. · <a href="https://zhicongchen.github.io/histwords-chinese/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                      </li>
+                  </ol>
+                </section>
+                <ol class="project-list">
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications Earth &amp; Environment · In press</span></div>
+                    <p class="wip-title"><a href="https://arxiv.org/abs/2610.37418" rel="noreferrer" target="_blank">Beyond socioeconomic status: Divergent post-flood mobility patterns in South and Southeast Asian cities using mobile phone data <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Yang S. X., Weng G., Cui S., <strong>Chen Z.</strong>, and Chen C.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Information Technology &amp; Politics · 2025</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Exploring the mediating role of selective exposure to partisan media between the authoritarian personality and gun control attitudes <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Jiang X., Miao H., and <strong>Chen Z.</strong></p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Chinese Journal of Communication · 2024</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Globalization in international tensions: The impact of military conflicts on cultural orientations of multinational corporations’ advertising in modern China (1932–1937) <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Sun Y., Yan X. F., Zhang Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2022</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1037/amp0001032" rel="noreferrer" target="_blank">Toward a better understanding of cultural change: Reply to Bao et al. (2022) <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Hamamura T., Chan C. S., Chen S. X., <strong>Chen Z.</strong>, Kobayashi T., and Ng J. C. K.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                    <p class="wip-title">The ideological space within books: Political ideology and the consumption of science in China</p>
+                    <p class="wip-authors">with Liang Z., Jiang X., and Chao N.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
+                    <p class="wip-title">Socioeconomic status and fertility intentions: The moderating role of media engagement and social interactions in the digital age</p>
+                    <p class="wip-authors">with Lu Y. and Liang Z.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                    <p class="wip-title">On message, on the floor? Hashtag alignment and roll-call vote agreement in the U.S. Congress, 2017–2022</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Science as a legitimation resource in China: Evidence from the <em>People’s Daily</em> across four leadership periods (1979–2019)</p>
+                    <p class="wip-authors">with Chen J. and Pan Y.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Governing through the press: Political signaling and central–local relations in China</p>
+                    <p class="wip-authors">with Zhang X., Yan X. F., and Qu F.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span><span class="wip-type">Invited book chapter</span></div>
+                    <p class="wip-title">Tracing meaning in modern China: Diachronic word embeddings for communication research</p>
+                    <p class="wip-authors">with Xu W. W.</p>
+                  </li>
+                </ol>
               </div>
             </article>
           </div>
 
+          <!-- <p class="drafts-note">Drafts of work in progress are available on request.</p> -->
+
           <div class="lens-strip reveal">
             <div>
-              <h3>Three lenses across every stage</h3>
+              <h3>Three lenses across every theme</h3>
               <p>What keeps DUSIET one agenda rather than three literatures.</p>
             </div>
             <ul class="lens-list">
@@ -1838,289 +1629,12 @@
       </section>
 
       <!-- =========================================================
-           03 Projects
-           ========================================================= -->
-      <section class="section" id="projects">
-        <div class="container">
-          <div class="section-heading reveal">
-            <div class="section-kicker">03 / Projects</div>
-            <div>
-              <h2>Three themes, mapped onto the lifecycle.</h2>
-              <p class="section-intro">
-                The portfolio runs in three themes. Each brings together published papers
-                and current projects, and every paper is tagged by the DUSIET stages it
-                addresses. <span class="map-note">Select a cell to filter the list below.</span>
-              </p>
-            </div>
-          </div>
-
-          <table class="map reveal" aria-label="Published and current papers by theme and DUSIET stage">
-            <thead>
-              <tr>
-                <th scope="col">Theme × stage</th>
-                <th scope="col"><span class="glyph"></span><span class="stage-name">Diffusion</span><span class="stage-abbr">D</span></th>
-                <th scope="col"><span class="glyph glyph-u"></span><span class="stage-name">Use</span><span class="stage-abbr">U</span></th>
-                <th scope="col"><span class="glyph glyph-si"></span><span class="stage-name">Societal impacts</span><span class="stage-abbr">SI</span></th>
-              </tr>
-            </thead>
-            <tbody id="map-body"></tbody>
-          </table>
-
-          <div class="filters" id="filters">
-            <div class="filter-group" role="group" aria-label="Filter by stage">
-              <span>Stage</span>
-              <button class="chip" data-filter="stage" data-value="all" aria-pressed="true" type="button">All</button>
-              <button class="chip" data-filter="stage" data-value="d" aria-pressed="false" type="button"><span class="glyph"></span>Diffusion</button>
-              <button class="chip" data-filter="stage" data-value="u" aria-pressed="false" type="button"><span class="glyph glyph-u"></span>Use</button>
-              <button class="chip" data-filter="stage" data-value="si" aria-pressed="false" type="button"><span class="glyph glyph-si"></span>Impacts</button>
-            </div>
-            <div class="filter-group" role="group" aria-label="Filter by theme">
-              <span>Theme</span>
-              <button class="chip" data-filter="theme" data-value="all" aria-pressed="true" type="button">All</button>
-              <button class="chip" data-filter="theme" data-value="a" aria-pressed="false" type="button">A</button>
-              <button class="chip" data-filter="theme" data-value="b" aria-pressed="false" type="button">B</button>
-              <button class="chip" data-filter="theme" data-value="c" aria-pressed="false" type="button">C</button>
-            </div>
-            <p class="result-count" id="result-count" aria-live="polite">Showing all 35 papers</p>
-          </div>
-
-          <!-- Theme A -->
-          <article class="theme-block" data-theme-block="a" id="theme-a">
-            <header class="theme-head">
-              <div class="theme-head-inner">
-                <div class="theme-kicker">Theme A</div>
-                <h3 data-theme-title>Emerging technologies and AI: use and reception</h3>
-                <p class="theme-q">How do people use, talk to, and make sense of emerging technologies such as AI, and how do cultural and political contexts shape whether they accept them?</p>
-                <p class="theme-lens"><b>DUSIET lens</b>The full arc for AI: who accepts it, how people converse with it, and what it does to deliberation and public debate.</p>
-              </div>
-            </header>
-            <div class="theme-projects">
-              <ol class="project-list">
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications Earth &amp; Environment · In press</span></div>
-                  <p class="wip-title"><a href="https://arxiv.org/abs/2610.37418" rel="noreferrer" target="_blank">Beyond socioeconomic status: Divergent post-flood mobility patterns in South and Southeast Asian cities using mobile phone data <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Yang S. X., Weng G., Cui S., <strong>Chen Z.</strong>, and Chen C.</p>
-                </li>
-                <li data-stages="u si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications: The European Journal of Communication Research · 2025</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">Who weaved my behavior cocoon? The impact of ICT use on daily behaviors in an accelerated society <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Yan X. F., <strong>Chen Z.</strong>, Lu L., and Wang C. J.</p>
-                </li>
-                <li data-stages="d u">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">New Media &amp; Society · 2024</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1177/14614448211072201" rel="noreferrer" target="_blank">Seeking anonymity on the Internet: The knowledge accumulation process and global usage of the Tor network <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors"><strong>Chen Z.</strong>, Jardine E., Liu X. F., and Zhu J. J. H.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2022</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1037/amp0001032" rel="noreferrer" target="_blank">Toward a better understanding of cultural change: Reply to Bao et al. (2022) <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Hamamura T., Chan C. S., Chen S. X., <strong>Chen Z.</strong>, Kobayashi T., and Ng J. C. K.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2021</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Individualism with Chinese characteristics? Discerning cultural shifts in China using 50 years of printed texts <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Hamamura T., <strong>Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T. · <a href="https://zhicongchen.github.io/histwords-chinese/" rel="noreferrer" target="_blank">Project site ↗</a></p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Talking to machines: How cultural values shape self-disclosure in human–AI conversations</p>
-                  <p class="wip-authors">with Liang Z. and Jiang X.</p>
-                </li>
-                <li data-stages="d">
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Technological accessibility and techno-nationalism: How online discourse shapes barriers and acceptance of large language models in China</p>
-                  <p class="wip-authors">with Wang H., Zhou T., Shi X., and Xu Z.</p>
-                </li>
-                <li data-stages="u si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">The consensus trap: Limited opinion movement and premature convergence in LLM multi-agent deliberation</p>
-                  <p class="wip-authors">with Wang Y., Zhang W., Zhuang K., and Thomas N.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">A human-grounded persona construction framework</p>
-                  <p class="wip-authors">with Zhuang K., Wang Y., Perrault S., and Zhang W.</p>
-                </li>
-                <li data-stages="d u">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
-                  <p class="wip-title">Same technology, different innovations: Usage patterns between early ChatGPT users in mainland China and the United States</p>
-                  <p class="wip-authors">with Liang Z.</p>
-                </li>
-                <li data-stages="d si">
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Legitimizing AI: How tech giants frame technological progress and environmental trade-offs</p>
-                  <p class="wip-authors">with Fong I. W. Y.</p>
-                </li>
-                <li data-stages="d">
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
-                  <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
-                </li>
-              </ol>
-              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
-            </div>
-          </article>
-
-          <!-- Theme B -->
-          <article class="theme-block" data-theme-block="b" id="theme-b">
-            <header class="theme-head">
-              <div class="theme-head-inner">
-                <div class="theme-kicker">Theme B</div>
-                <h3 data-theme-title>Platform harms and their governance</h3>
-                <p class="theme-q">How do deception, hate, and inauthentic activity spread online, and how do moderation and regulation respond, with what side effects?</p>
-                <p class="theme-lens"><b>DUSIET lens</b>Where use turns into misuse, what harm follows, and how governance responds, often displacing harm rather than removing it.</p>
-              </div>
-            </header>
-            <div class="theme-projects">
-              <ol class="project-list">
-                <li data-stages="d u">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">EPJ Data Science · 2026</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1140/epjds/s13688-025-00614-1" rel="noreferrer" target="_blank">Tales of twin forums on the dark and surface web: Social interactions and user sustainability in anonymous online communities <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors"><strong>Chen Z.</strong> and Liu X. F.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communication and the Public · 2026</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">The dark side of the Internet: Fueling misinformation in the COVID-19 pandemic and the 2020 US Presidential Election <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors"><strong>Chen Z.</strong>, Yu W., Sun Y., Wang C. J., and Liu X. F.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Communication · 2026</span></div>
-                  <p class="wip-title"><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">From words to harm: Hate speech and societal violence in US presidential campaigns <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Liang Z., Sandoval-Valdez J., Cho J., Jiang X., and <strong>Chen Z.</strong></p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Business Communication · 2025</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Zhang Y., Lu G., Sun Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Sage Open · 2024</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1177/21582440241258026" rel="noreferrer" target="_blank">Propagating COVID-19 conspiracy theories: The influence of right-wing sources <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Yu W., <strong>Chen Z.</strong>, Meng X., and Yan Q.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Humanities and Social Sciences Communications · 2023</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1057/s41599-023-02424-0" rel="noreferrer" target="_blank">The dark web privacy dilemma: Linguistic diversity, talkativeness, and user engagement on the cryptomarket forums <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors"><strong>Chen Z.</strong>, Meng X., and Wang C. J.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
-                  <p class="wip-authors">with Jiang X. and Liang Z.</p>
-                </li>
-                <li data-stages="d u si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">The redistributive paradox of content moderation: Substance-use communication across public and hidden online spaces</p>
-                  <p class="wip-authors">with Pu J., Jiang C. L., and Liu X. F.</p>
-                </li>
-                <li data-stages="u si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Mediatized deception: A theoretical framework for understanding online scams on digital platforms</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li data-stages="u si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Public voices or surrogate censors? Uncovering community members’ participatory censorship practices on social media</p>
-                  <p class="wip-authors">with Wang H. and Zhou T.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span><span class="wip-type">Book chapter</span></div>
-                  <p class="wip-title">Dark web: The regulated and self-regulated</p>
-                  <p class="wip-authors">with Liu X. F.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">A latent profile analysis of bot vs. human discourse on X during the 2024 U.S. presidential election</p>
-                  <p class="wip-authors">with Ng L. H. X., Singh S., Ferrara E., and Jaidka K.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">The weaponization of reputation: Strategic deception and online trust in anonymous digital markets</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-              </ol>
-              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
-            </div>
-          </article>
-
-          <!-- Theme C -->
-          <article class="theme-block" data-theme-block="c" id="theme-c">
-            <header class="theme-head">
-              <div class="theme-head-inner">
-                <div class="theme-kicker">Theme C</div>
-                <h3 data-theme-title>Political communication and legitimacy</h3>
-                <p class="theme-q">How do political actors and state media use communication to signal intent, contest elections, and build legitimacy over time?</p>
-                <p class="theme-lens"><b>DUSIET lens</b>Communication technologies as instruments of power, from the press to platforms, traced over decades to see what they do to legitimacy.</p>
-              </div>
-            </header>
-            <div class="theme-projects">
-              <ol class="project-list">
-                <li data-stages="u si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">PLOS ONE · 2026</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1371/journal.pone.0351772" rel="noreferrer" target="_blank">Framing the world: Strategic narratives of foreign states in China’s mainstream media (1950–2019) <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors"><strong>Chen Z.</strong>, Liang Z., Wang Z., Jiang X., and Wang C. J.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Social Issues · 2025</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language: A psychological view of Sino-Japanese relations over time <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Hamamura T., Kobayashi T., <strong>Chen Z.</strong>, Chen S. X., and Chan C. S. · <a href="https://zhicongchen.github.io/geopolitics-in-language/" rel="noreferrer" target="_blank">Project site ↗</a></p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Information Technology &amp; Politics · 2025</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Exploring the mediating role of selective exposure to partisan media between the authoritarian personality and gun control attitudes <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Jiang X., Miao H., and <strong>Chen Z.</strong></p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Chinese Journal of Communication · 2024</span></div>
-                  <p class="wip-title"><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Globalization in international tensions: The impact of military conflicts on cultural orientations of multinational corporations’ advertising in modern China (1932–1937) <span aria-hidden="true">↗</span></a></p>
-                  <p class="wip-authors">Sun Y., Yan X. F., Zhang Y., <strong>Chen Z.</strong>, and Wang C. J.</p>
-                </li>
-                <li data-stages="d u">
-                  <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
-                  <p class="wip-title">The ideological space within books: Political ideology and the consumption of science in China</p>
-                  <p class="wip-authors">with Liang Z., Jiang X., and Chao N.</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">On message, on the floor? Hashtag alignment and roll-call vote agreement in the U.S. Congress, 2017–2022</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Science as a legitimation resource in China: Evidence from the <em>People’s Daily</em> across four leadership periods (1979–2019)</p>
-                  <p class="wip-authors">with Chen J. and Pan Y.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                  <p class="wip-title">Volume from the many, attention from the few: Election-fraud discourse on Twitter/X across the 2020 and 2024 U.S. presidential elections</p>
-                  <p class="wip-authors">Sole author</p>
-                </li>
-                <li data-stages="u">
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                  <p class="wip-title">Governing through the press: Political signaling and central–local relations in China</p>
-                  <p class="wip-authors">with Zhang X., Yan X. F., and Qu F.</p>
-                </li>
-                <li data-stages="si">
-                  <div class="wip-status"><span class="status-chip status-prep">Ongoing</span><span class="wip-type">Invited book chapter</span></div>
-                  <p class="wip-title">Tracing meaning in modern China: Diachronic word embeddings for communication research</p>
-                  <p class="wip-authors">with Xu W. W.</p>
-                </li>
-              </ol>
-              <p class="empty-note" hidden>No papers in this theme match the selected stage.</p>
-            </div>
-          </article>
-
-          <p class="drafts-note">Drafts of work in progress are available on request.</p>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           04 Methods
+           03 Methods
            ========================================================= -->
       <section class="section" id="methods">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">04 / Methods</div>
+            <div class="section-kicker">03 / Methods</div>
             <div>
               <h2>A computational toolkit matched to each stage.</h2>
               <p class="section-intro">
@@ -2163,48 +1677,47 @@
       </section>
 
       <!-- =========================================================
-           05 Agenda
+           04 Next
            ========================================================= -->
       <section class="section" id="agenda">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">05 / Next</div>
+            <div class="section-kicker">04 / Next</div>
             <div>
               <h2>Where DUSIET goes next.</h2>
               <p class="section-intro">
-                Three directions for the coming years, each growing out of projects
-                already under way.
+                Three directions for the coming years, one for each theme, each
+                growing out of projects already under way.
               </p>
             </div>
           </div>
           <ol class="agenda-list">
             <li class="reveal">
-              <span class="agenda-num">01</span>
-              <h3>AI as both object and instrument</h3>
+              <div><a class="agenda-theme" href="#theme-a">Theme A · Emerging technologies and AI</a><h3>AI as both object and instrument</h3></div>
               <p>
                 Study how people adopt and converse with AI while also using LLM agents
                 and personas as research instruments, and test where those instruments
                 fail before trusting them to stand in for people.
-                <span class="builds-on">Builds on: Talking to machines · The consensus trap · Persona construction</span>
               </p>
             </li>
             <li class="reveal">
-              <span class="agenda-num">02</span>
-              <h3>Same technology, different societies</h3>
+              <div><a class="agenda-theme" href="#theme-b">Theme B · Hidden spaces and governance</a><h3>Hidden spaces and governance in the age of AI</h3></div>
               <p>
-                Compare how one technology diffuses and is received across cultural and
-                political systems, so that "acceptance" is explained rather than assumed.
-                <span class="builds-on">Builds on: ChatGPT users in China and the U.S. · Techno-nationalism and LLMs · Hyping novel food</span>
+                Follow what happens when AI meets anonymity and moderation: who still
+                reaches blocked AI through circumvention tools such as Tor, how AI
+                changes deception in anonymous markets and on mainstream platforms,
+                and what governance actually does once harm is detected, including
+                where moderation displaces activity and who ends up enforcing the rules.
               </p>
             </li>
             <li class="reveal">
-              <span class="agenda-num">03</span>
-              <h3>From evidence to governance design</h3>
+              <div><a class="agenda-theme" href="#theme-c">Theme C · Cultural change and legitimacy</a><h3>Culture and legitimacy over the long run</h3></div>
               <p>
-                Measure what governance actually does once harm is detected: where
-                moderation displaces activity, who ends up enforcing rules, and how
-                legitimacy is claimed for new technologies.
-                <span class="builds-on">Builds on: The redistributive paradox · Surrogate censors · Legitimizing AI</span>
+                Extend the decades-long text archives behind the cultural change series
+                to ask how states and political actors claim legitimacy, through
+                science, through the press, and through how they frame other nations,
+                and how those strategies shift as communication moves from print to
+                platforms and AI.
               </p>
             </li>
           </ol>
@@ -2263,121 +1776,17 @@
       );
 
       /* -------------------------------------------------------------
-         Stage tags, portfolio map, and filters.
-         Each project's stages live in its data-stages attribute
-         (d = diffusion, u = use, si = societal impacts); everything
-         else on this page is derived from those tags.
+         Theme columns: paper counts on each tile, read from its lists.
          ------------------------------------------------------------- */
-      const STAGES = [
-        { id: "d", name: "Diffusion", glyph: "glyph" },
-        { id: "u", name: "Use", glyph: "glyph glyph-u" },
-        { id: "si", name: "Impacts", glyph: "glyph glyph-si" },
-      ];
-      const blocks = [...document.querySelectorAll(".theme-block")];
-      const projects = blocks.flatMap((block) =>
-        [...block.querySelectorAll(".project-list li")].map((li) => ({
-          li,
-          theme: block.dataset.themeBlock,
-          stages: li.dataset.stages.split(/\s+/),
-        })),
-      );
-
-      // Stage tags on every project.
-      projects.forEach(({ li, stages }) => {
-        const wrap = document.createElement("span");
-        wrap.className = "stage-tags";
-        wrap.setAttribute("aria-label", "DUSIET stages");
-        STAGES.filter((s) => stages.includes(s.id)).forEach((s) => {
-          const tag = document.createElement("span");
-          tag.className = "stage-tag";
-          tag.innerHTML = `<span class="${s.glyph}" aria-hidden="true"></span>${s.name}`;
-          wrap.appendChild(tag);
-        });
-        li.querySelector(".wip-status").appendChild(wrap);
+      document.querySelectorAll(".theme-col").forEach((col) => {
+        const items = [...col.querySelectorAll(".project-list li")];
+        const published = items.filter((li) => li.querySelector(".status-published")).length;
+        const current = items.length - published;
+        col.querySelector(".theme-count").textContent = `${published} published · ${current} in progress`;
       });
 
-      // Theme × stage map.
-      const state = { stage: "all", theme: "all" };
-      const mapBody = document.getElementById("map-body");
-      blocks.forEach((block) => {
-        const theme = block.dataset.themeBlock;
-        const row = document.createElement("tr");
-        const th = document.createElement("th");
-        th.scope = "row";
-        th.innerHTML = `<small>Theme ${theme.toUpperCase()}</small>${block.querySelector("[data-theme-title]").textContent}`;
-        row.appendChild(th);
-        STAGES.forEach((s) => {
-          const n = projects.filter((p) => p.theme === theme && p.stages.includes(s.id)).length;
-          const td = document.createElement("td");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "cell-btn";
-          btn.dataset.theme = theme;
-          btn.dataset.stage = s.id;
-          btn.dataset.count = n;
-          btn.setAttribute("aria-pressed", "false");
-          btn.setAttribute("aria-label", `Theme ${theme.toUpperCase()}, ${s.name}: ${n} paper${n === 1 ? "" : "s"}`);
-          btn.innerHTML = `<span class="cell-count">${n}</span><span class="cell-dots" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
-          btn.addEventListener("click", () => {
-            const same = state.theme === theme && state.stage === s.id;
-            state.theme = same ? "all" : theme;
-            state.stage = same ? "all" : s.id;
-            apply();
-          });
-          td.appendChild(btn);
-          row.appendChild(td);
-        });
-        mapBody.appendChild(row);
-      });
-
-      document.querySelectorAll("#filters .chip").forEach((chip) =>
-        chip.addEventListener("click", () => {
-          state[chip.dataset.filter] = chip.dataset.value;
-          apply();
-        }),
-      );
-
-      const resultCount = document.getElementById("result-count");
-      function apply() {
-        let shown = 0;
-        blocks.forEach((block) => {
-          const theme = block.dataset.themeBlock;
-          const themeOn = state.theme === "all" || state.theme === theme;
-          block.hidden = !themeOn;
-          let visibleInBlock = 0;
-          projects
-            .filter((p) => p.theme === theme)
-            .forEach((p) => {
-              const on = themeOn && (state.stage === "all" || p.stages.includes(state.stage));
-              p.li.hidden = !on;
-              p.li.classList.remove("first-visible");
-              if (on) {
-                if (visibleInBlock === 0) p.li.classList.add("first-visible");
-                visibleInBlock++;
-              }
-            });
-          block.querySelector(".empty-note").hidden = !themeOn || visibleInBlock > 0;
-          shown += visibleInBlock;
-        });
-
-        document.querySelectorAll("#filters .chip").forEach((chip) =>
-          chip.setAttribute("aria-pressed", String(state[chip.dataset.filter] === chip.dataset.value)),
-        );
-        document.querySelectorAll(".cell-btn").forEach((btn) =>
-          btn.setAttribute(
-            "aria-pressed",
-            String(btn.dataset.theme === state.theme && btn.dataset.stage === state.stage),
-          ),
-        );
-        resultCount.textContent =
-          shown === projects.length
-            ? `Showing all ${shown} papers`
-            : `Showing ${shown} of ${projects.length} papers`;
-      }
-      apply();
-
-      // Links such as research/#theme-b: the map above the list is built
-      // after the browser's own jump, so jump again once layout settles.
+      // Links such as research/#theme-b: jump again once layout settles,
+      // in case revealed sections shifted the page after the first jump.
       window.addEventListener("load", () => {
         const target = location.hash && document.getElementById(location.hash.slice(1));
         if (target) {
@@ -2385,10 +1794,6 @@
           target.scrollIntoView({ behavior: "instant" });
         }
       });
-
-      // Keep the hero's project count in step with the list.
-      const heroProjects = document.querySelector('.hero-actions a[href="#projects"]');
-      if (heroProjects) heroProjects.textContent = `Explore ${projects.length} current projects`;
 
       /* -------------------------------------------------------------
          Theme switch (same behaviour as the main site, shared storage)
