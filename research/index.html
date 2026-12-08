@@ -862,6 +862,52 @@
         color: var(--muted);
       }
 
+      /* Ongoing papers are folded by default (JS adds .is-folded,
+         so without JS every paper stays visible). */
+      .theme-col.is-folded .project-list li.is-ongoing {
+        display: none;
+      }
+
+      .wip-toggle {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 10px 0 8px;
+        padding: 9px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: border-color 150ms ease;
+      }
+
+      .wip-toggle:hover {
+        border-color: var(--ink);
+      }
+
+      .wip-toggle:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .wip-toggle svg {
+        width: 12px;
+        height: 12px;
+        transition: transform 150ms ease;
+      }
+
+      .wip-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
       .drafts-note {
         margin: 22px 0 0;
         color: var(--muted);
@@ -1380,12 +1426,18 @@
                     </li>
                     <li>
                       <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                      <p class="wip-title">A latent profile analysis of bot vs. human discourse on X during the 2024 U.S. presidential election</p>
+                      <p class="wip-title">Central Amplifiers or Shadow Humans? Mapping Bot-Like Participation in the 2024 U.S. Election on X</p>
                       <p class="wip-authors">with Ng L. H. X., Singh S., Ferrara E., and Jaidka K.</p>
                     </li>
                     <li>
                       <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
                       <p class="wip-title">Silicon victims: Testing online scam scripts on LLM personas of Singapore and Hong Kong</p>
+                      <p class="wip-authors">with Pang N. and Chong X.</p>
+                    </li>
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                      <p class="wip-title">ScamDrill: A platform for online scam-inoculation experiments with corpus-grounded LLM personas</p>
+                      <p class="wip-authors">with Pang N. and Chong X.</p>
                     </li>
                   </ol>
                 </section>
@@ -1412,10 +1464,6 @@
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                    <p class="wip-title">ScamDrill: A platform for online scam-inoculation experiments with corpus-grounded LLM personas</p>
-                  </li>
-                  <li>
-                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
                     <p class="wip-title">Legitimizing AI: How tech giants frame technological progress and environmental trade-offs</p>
                     <p class="wip-authors">with Fong I. W. Y.</p>
                   </li>
@@ -1428,10 +1476,6 @@
                     <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
                     <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
                     <p class="wip-authors">with Lu Y., Chen Y., Ji J., and Zhang W.</p>
-                  </li>
-                  <li>
-                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
-                    <p class="wip-title">Volume from the many, attention from the few: Election-fraud discourse on Twitter/X across the 2020 and 2024 U.S. presidential elections</p>
                   </li>
                 </ol>
               </div>
@@ -1580,10 +1624,6 @@
                     <p class="wip-authors">with Lu Y. and Liang Z.</p>
                   </li>
                   <li>
-                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                    <p class="wip-title">On message, on the floor? Hashtag alignment and roll-call vote agreement in the U.S. Congress, 2017–2022</p>
-                  </li>
-                  <li>
                     <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
                     <p class="wip-title">Science as a legitimation resource in China: Evidence from the <em>People’s Daily</em> across four leadership periods (1979–2019)</p>
                     <p class="wip-authors">with Chen J. and Pan Y.</p>
@@ -1597,6 +1637,14 @@
                     <div class="wip-status"><span class="status-chip status-prep">Ongoing</span><span class="wip-type">Invited book chapter</span></div>
                     <p class="wip-title">Tracing meaning in modern China: Diachronic word embeddings for communication research</p>
                     <p class="wip-authors">with Xu W. W.</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Who Gets Heard When an Election Is Called Stolen? Standing, Political Utility, and Reach in Election-Fraud Discourse on Twitter/X, 2020 and 2024</p>
+                  </li>
+                  <li>
+                    <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                    <p class="wip-title">Whipping the Message: When Cheap Talk Reveals Votes in the U.S. Congress</p>
                   </li>
                 </ol>
               </div>
@@ -1783,6 +1831,38 @@
         const published = items.filter((li) => li.querySelector(".status-published")).length;
         const current = items.length - published;
         col.querySelector(".theme-count").textContent = `${published} published · ${current} in progress`;
+
+        // Fold ongoing papers behind a toggle at the foot of the column.
+        const ongoing = items.filter((li) => li.querySelector(".status-prep"));
+        if (!ongoing.length) return;
+        ongoing.forEach((li) => li.classList.add("is-ongoing"));
+        col.classList.add("is-folded");
+
+        const body = col.querySelector(".theme-col-body");
+        body.id ||= `${col.id}-papers`;
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "wip-toggle";
+        toggle.setAttribute("aria-controls", body.id);
+        const label = document.createElement("span");
+        toggle.append(label);
+        toggle.insertAdjacentHTML(
+          "beforeend",
+          '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 12 12"><path d="M2 4.5 6 8.5 10 4.5"/></svg>',
+        );
+        const sync = () => {
+          const folded = col.classList.contains("is-folded");
+          toggle.setAttribute("aria-expanded", String(!folded));
+          label.textContent = folded
+            ? `Show ${ongoing.length} ongoing paper${ongoing.length === 1 ? "" : "s"}`
+            : "Hide ongoing papers";
+        };
+        toggle.addEventListener("click", () => {
+          col.classList.toggle("is-folded");
+          sync();
+        });
+        sync();
+        body.append(toggle);
       });
 
       // Links such as research/#theme-b: jump again once layout settles,
