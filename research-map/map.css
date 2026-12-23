@@ -1,0 +1,73 @@
+/* Styles for the research map (map.js). Colors are the site's own tokens (:root in index.html), so the
+   map follows the light and dark themes. Adapted from research-map by Yiqing Xu (MIT, see map.js). */
+.rmap { --rmap-ink: var(--ink); --rmap-muted: var(--muted); --rmap-title: var(--ink); --rmap-link: var(--ink);
+  --rmap-line: var(--line); --rmap-paper: var(--paper);
+  position: relative; margin: 6px 0 12px; color: var(--rmap-ink); line-height: 1.6; }
+.rmap *, .rmap *::before, .rmap *::after { box-sizing: border-box; }
+.rmap a { color: var(--rmap-link); text-decoration: none; }
+.rmap a:hover { text-decoration: underline; }
+.rmap-wrap { position: relative; }
+.rmap-row { position: relative; display: flex; align-items: center; gap: 28px; }  /* side by side */
+.rmap-row > .rmap-wrap { min-width: 0; }
+.rmap-svg { width: 100%; height: auto; display: block; overflow: visible; margin: 0 auto; }
+.rmap-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; color: var(--rmap-muted); font-size: 13px; margin: 6px 0 0; }
+.rmap-views a.rmap-on { color: var(--rmap-ink); font-weight: 600; }
+.rmap-key .rmap-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rmap-muted); border: 2px solid var(--rmap-muted); margin: 0 4px -1px 10px; }
+.rmap-key .rmap-dot:first-child { margin-left: 0; }
+.rmap-key .rmap-dot.rmap-hollow { background: var(--rmap-paper); }
+.rmap-link { stroke: var(--muted); stroke-opacity: 0; fill: none; transition: stroke-opacity .2s; }
+.rmap-node { cursor: pointer; transition: opacity .2s; outline: none; }
+.rmap-node circle { stroke-width: 2.4; transition: transform .18s ease-out; }
+.rmap-node.rmap-hot circle { transform: scale(1.6); }
+.rmap-node:focus-visible circle { stroke-width: 4; }
+.rmap-label { font-size: 13.5px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--rmap-paper); stroke-width: 5px; stroke-linejoin: round; transition: opacity .4s; cursor: pointer; }
+.rmap-label:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rmap-halo { fill-opacity: .09; cursor: pointer; transition: fill-opacity .2s, opacity .4s; }
+.rmap-halo:hover { fill-opacity: .17; }
+.rmap-halo { stroke-opacity: 0; }
+.rmap-halo.rmap-held { fill-opacity: .22; }
+.rmap-svg.rmap-grabbing, .rmap-svg.rmap-grabbing * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+.rmap-band { fill: none; stroke: var(--accent-tint); stroke-opacity: .7; stroke-linecap: round; pointer-events: none; }
+.rmap-bands { transition: opacity .4s; }
+.rmap-hover { font-size: 12.5px; fill: var(--rmap-ink); paint-order: stroke; stroke: var(--rmap-paper); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.rmap-axis { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.rmap-axis line { stroke: var(--rmap-line); }
+.rmap-axis .rmap-lane { font-size: 12.5px; font-weight: 600; text-anchor: end; dominant-baseline: middle; }
+.rmap-axis .rmap-year { font-size: 12px; fill: var(--rmap-muted); text-anchor: middle; }
+.rmap-axis .rmap-lane-top { text-anchor: middle; dominant-baseline: auto; font-size: 12.5px; }
+.rmap-axis .rmap-year-side { text-anchor: end; }
+/* pointing at a dot, or showing one theme, dims the rest */
+.rmap-svg.rmap-dim .rmap-bands { opacity: .25; }
+.rmap-svg.rmap-dim .rmap-halo { opacity: .5; }
+.rmap-svg.rmap-dim .rmap-node { opacity: .2; }
+.rmap-svg.rmap-dim .rmap-node.rmap-on { opacity: 1; }
+.rmap-svg.rmap-dim .rmap-link.rmap-on { stroke-opacity: .85; stroke: var(--ink); }
+.rmap-svg.rmap-dim .rmap-label { opacity: .35; }
+.rmap-svg.rmap-dim .rmap-label.rmap-on { opacity: 1; }
+/* the timeline hides the bubbles, bands and theme names */
+.rmap-svg.rmap-time .rmap-halos, .rmap-svg.rmap-time .rmap-bands { opacity: 0; pointer-events: none; }
+.rmap-svg.rmap-time .rmap-axis { opacity: 1; }
+.rmap-svg.rmap-time .rmap-label, .rmap-svg.rmap-time.rmap-dim .rmap-label { opacity: 0; pointer-events: none; }
+/* the card */
+.rmap-pop { position: absolute; z-index: 5; width: 540px; max-width: 100%; background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow); padding: 20px 22px 16px; font-size: 15px; line-height: 1.6; }
+.rmap-pop[hidden] { display: none; }
+@media (hover: hover) { .rmap-pop { cursor: grab; } .rmap-pop a, .rmap-pop button { cursor: pointer; } }
+/* touch: a held finger scans or moves the map's dots and circles, and a finger drags the card, so no text
+   selection or press menu there */
+.rmap-svg, .rmap-pop { -webkit-touch-callout: none; }
+.rmap-pop { touch-action: none; }
+@media (hover: none) { .rmap-svg, .rmap-pop { -webkit-user-select: none; user-select: none; } }
+.rmap-pop.rmap-drag { cursor: grabbing; user-select: none; -webkit-user-select: none; box-shadow: var(--shadow); }
+.rmap-pop .rmap-x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--rmap-muted); cursor: pointer; padding: 4px; }
+.rmap-pop .rmap-tag { display: block; padding-right: 14px; font-size: 13px; margin-bottom: 2px; font-weight: 600; }
+.rmap-pop .rmap-t { display: block; font-weight: 600; font-size: 18px; color: var(--rmap-title); line-height: 1.35; margin: 1px 0 6px; }
+.rmap-pop .rmap-au, .rmap-pop .rmap-ve { color: var(--rmap-muted); font-size: 14px; }
+.rmap-pop .rmap-go { margin: 12px 0 0; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .rmap-node circle { transition: none; } }
+/* narrow screens: a smaller card */
+@media (max-width: 640px) {
+  .rmap-pop { padding: 14px 16px 12px; font-size: 14px; line-height: 1.5; }
+  .rmap-pop .rmap-t { font-size: 16.5px; }
+}

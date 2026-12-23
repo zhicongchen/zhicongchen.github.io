@@ -35,6 +35,7 @@
       } catch (e) {}
     </script>
     <title>Zhicong Chen — Computational Social Scientist</title>
+    <link href="research-map/map.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -81,7 +82,7 @@
         --sans: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
         --mono: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
 
-        --max-width: 1180px;
+        --max-width: 1040px;
       }
 
       /* Dark theme: follows the system setting unless the visitor picks
@@ -184,13 +185,12 @@
       }
 
       h1 {
-        max-width: 890px;
-        margin-bottom: 20px;
+        margin-bottom: 14px;
         font-family: var(--sans);
-        font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+        font-size: 2.6rem;
         font-weight: 300;
-        letter-spacing: -0.03em;
-        line-height: 1.02;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
       }
 
       h1 b {
@@ -203,21 +203,20 @@
       }
 
       h2 {
-        max-width: 850px;
-        margin-bottom: 18px;
+        margin-bottom: 0;
         font-family: var(--sans);
-        font-size: clamp(2.05rem, 4.25vw, 3.9rem);
+        font-size: 1.85rem;
         font-weight: 400;
-        letter-spacing: -0.025em;
-        line-height: 1.02;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
       }
 
       h3 {
         font-family: var(--sans);
-        font-size: 1.7rem;
-        font-weight: 400;
-        letter-spacing: -0.015em;
-        line-height: 1.15;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+        line-height: 1.35;
       }
 
       .container {
@@ -385,18 +384,15 @@
          Hero
          --------------------------------------------------------------- */
       .hero {
-        display: grid;
-        min-height: calc(100vh - 70px);
-        align-items: center;
-        padding: 92px 0 74px;
+        padding: 56px 0;
+        background: var(--sunken);
       }
 
       .hero-grid {
         display: grid;
-        width: min(calc(100% - 40px), 1080px);
-        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
-        align-items: start;
-        gap: clamp(32px, 3vw, 40px);
+        grid-template-columns: 250px minmax(0, 1fr);
+        align-items: center;
+        gap: 56px;
       }
 
       .hero-kicker {
@@ -412,15 +408,12 @@
       .hero-keywords {
         display: flex;
         flex-wrap: wrap;
-        margin: -4px 0 24px;
+        margin: 0 0 18px;
         padding: 0;
         list-style: none;
         color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.76rem;
-        letter-spacing: 0.03em;
-        line-height: 1.7;
-        text-transform: uppercase;
+        font-size: 0.95rem;
+        line-height: 1.6;
       }
 
       .hero-keywords li {
@@ -439,25 +432,18 @@
 
 
       .hero-lede {
-        max-width: 700px;
-        margin-bottom: 22px;
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: clamp(1.18rem, 1.55vw, 1.35rem);
-        font-weight: 400;
-        line-height: 1.48;
-        letter-spacing: -0.012em;
+        margin-bottom: 14px;
+        font-size: 1.125rem;
+        line-height: 1.6;
       }
 
       .hero-bio {
         display: grid;
-        gap: 14px;
-        max-width: 700px;
-        margin-bottom: 32px;
+        gap: 12px;
+        margin-bottom: 18px;
         color: var(--ink-soft);
-        font-family: var(--sans);
-        font-size: clamp(0.96rem, 1.1vw, 1.05rem);
-        line-height: 1.68;
+        font-size: 1rem;
+        line-height: 1.7;
       }
 
       .hero-bio p {
@@ -478,18 +464,29 @@
         text-decoration-color: var(--ink);
       }
 
-      .hero-actions {
+      /* Profile links: one quiet line of text, separated by slashes. */
+      .hero-links {
         display: flex;
-        max-width: 850px;
         flex-wrap: wrap;
-        gap: 12px;
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        list-style: none;
       }
 
+      .hero-links li:not(:last-child)::after {
+        margin: 0 0.55em;
+        content: "/";
+      }
 
-      /* Puts GitHub, LinkedIn and X on their own row. */
-      .hero-actions-break {
-        flex-basis: 100%;
-        height: 0;
+      .hero-links a {
+        color: var(--ink);
+        text-decoration-color: var(--accent-tint);
+      }
+
+      .hero-links a:hover {
+        text-decoration-color: currentColor;
       }
 
       .button {
@@ -532,21 +529,17 @@
       .portrait-wrap {
         position: relative;
         display: grid;
-        max-width: 360px;
-        justify-self: start;
         justify-items: center;
-        gap: 18px;
+        gap: 14px;
       }
 
       .portrait {
         position: relative;
         overflow: hidden;
-        width: 100%;
+        width: 220px;
         aspect-ratio: 1 / 1;
-        border: 3px solid var(--accent-tint);
         border-radius: 50%;
         background: var(--sunken);
-        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.11);
       }
 
       .portrait img {
@@ -571,14 +564,10 @@
       }
 
       .portrait-role {
-        margin-top: 8px;
-        color: var(--accent-text);
-        font-family: var(--mono);
-        font-size: clamp(0.76rem, 0.9vw, 0.86rem);
+        color: var(--ink);
+        font-size: 0.95rem;
         font-weight: 700;
-        letter-spacing: 0.07em;
-        line-height: 1.55;
-        text-transform: uppercase;
+        line-height: 1.5;
       }
 
       .hero-main {
@@ -588,7 +577,7 @@
       .hero-aside {
         order: -1;
         display: grid;
-        gap: 40px;
+        gap: 26px;
       }
 
 
@@ -613,7 +602,7 @@
         grid-template-columns: auto 1fr;
         column-gap: 12px;
         align-items: baseline;
-        padding: 0 0 22px 24px;
+        padding: 0 0 14px 22px;
         border: 0;
       }
 
@@ -630,7 +619,7 @@
         box-sizing: border-box;
         border: 1.5px solid var(--ink);
         border-radius: 50%;
-        background: var(--paper);
+        background: var(--sunken);
         content: "";
       }
 
@@ -674,36 +663,32 @@
         line-height: 1.4;
       }
 
-      @media (min-width: 1100px) {
-        /* Fixed role size so its wrapping (and so the 41px inset) is
-           the same at every width from here up. */
-        .portrait-role {
-          font-size: 0.86rem;
-        }
-
-        /* Line the list up under the first line of the role text,
-           which is centred under the 360px portrait. */
-        .hero-profile {
-          max-width: 360px;
-          justify-self: start;
-          padding-left: 41px;
-        }
-      }
-
 
       /* ---------------------------------------------------------------
          Section scaffolding
          --------------------------------------------------------------- */
+      /* Sections are told apart by alternating bands, not borders. */
       .section {
-        padding: 112px 0;
-        border-top: 1px solid var(--line);
+        padding: 60px 0;
       }
 
+      .section-tint {
+        background: var(--sunken);
+      }
+
+      /* Centred: a short title, a small rule, one line of context. */
       .section-heading {
-        display: grid;
-        grid-template-columns: minmax(190px, 0.42fr) minmax(0, 1fr);
-        gap: clamp(30px, 7vw, 100px);
-        margin-bottom: 58px;
+        margin-bottom: 34px;
+        text-align: center;
+      }
+
+      .section-heading h2::after {
+        display: block;
+        width: 36px;
+        height: 2px;
+        margin: 12px auto 14px;
+        background: var(--ink);
+        content: "";
       }
 
       .section-kicker {
@@ -716,10 +701,21 @@
       }
 
       .section-intro {
-        max-width: 760px;
-        margin-bottom: 0;
+        max-width: 720px;
+        margin: 0 auto;
         color: var(--muted);
+        font-size: 1rem;
+        text-wrap: balance;
+      }
+
+      /* The line right under the title leads; anything after it is quieter. */
+      .section-heading h2 + .section-intro {
+        color: var(--ink);
         font-size: 1.05rem;
+      }
+
+      .section-intro + .section-intro {
+        margin-top: 8px;
       }
 
       /* ---------------------------------------------------------------
@@ -788,55 +784,56 @@
       /* ---------------------------------------------------------------
          Research
          --------------------------------------------------------------- */
-      .teaching-card,
-      .service-card {
-        position: relative;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background: var(--surface);
+
+      /* ---------------------------------------------------------------
+         Research map: every paper as a dot. Drawn by
+         research-map/map.js from the paper lists in research.html;
+         the links between papers are at the top of that script.
+         --------------------------------------------------------------- */
+      .map-block {
+        margin: 0;
       }
 
-      /* Same three columns and 18px gutter as the theme cards: the heading
-         takes the first column, the methods fill the other two. The border
-         is an inset shadow so it takes no width, and the 27px insets match
-         the cards' 1px border + 26px padding, so all text lines up. */
+
+
+      .map-hint {
+        margin-bottom: 14px;
+        color: var(--muted);
+        font-size: 0.875rem;
+        text-align: center;
+      }
+
+      .map-credit {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
       .method-strip {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-        margin-top: 22px;
-        padding: 28px 0;
-        box-shadow: inset 0 0 0 1px var(--line);
-        /* A step darker than the strand headers' --sunken grey. */
-        --on-panel: var(--ink);
-        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
-        color: var(--on-panel);
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 12px 40px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
       }
 
       .method-strip h3 {
         margin: 0;
-        padding-inline: 27px;
-        color: var(--on-panel);
       }
 
       .method-list {
         display: grid;
-        grid-column: 2 / span 2;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px 18px;
+        gap: 6px 24px;
         margin: 0;
         padding: 0;
-        font-family: var(--mono);
         font-size: 0.95rem;
         list-style: none;
       }
 
-      .method-list li {
-        padding-inline: 27px;
-      }
-
       .method-list li::before {
-        color: var(--on-panel);
+        color: var(--muted);
         content: "↳ ";
       }
 
@@ -885,7 +882,7 @@
       .pub {
         display: block;
         height: 100%;
-        padding: 18px 0;
+        padding: 15px 0;
         text-decoration: none;
       }
 
@@ -905,13 +902,13 @@
 
       .pub-title {
         display: block;
-        margin-bottom: 5px;
-        font-size: 1.125rem;
+        margin-bottom: 4px;
+        font-size: 1rem;
         font-weight: 700;
         line-height: 1.4;
       }
 
-      .pub:hover .pub-title {
+      a.pub:hover .pub-title {
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
@@ -920,7 +917,7 @@
       .pub-authors {
         display: block;
         color: var(--muted);
-        font-size: 1rem;
+        font-size: 0.95rem;
         line-height: 1.5;
       }
 
@@ -1138,15 +1135,6 @@
           gap: 18px;
         }
 
-        .method-strip,
-        .method-list {
-          grid-template-columns: 1fr;
-        }
-
-        .method-list {
-          grid-column: auto;
-        }
-
         .strand {
           display: block;
         }
@@ -1157,11 +1145,6 @@
         .strand-body {
           padding-inline: 20px;
         }
-
-        .method-strip h3,
-        .method-list li {
-          padding-inline: 21px;
-        }
       }
 
       /* ---------------------------------------------------------------
@@ -1169,29 +1152,19 @@
          --------------------------------------------------------------- */
       .teaching-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-        gap: 22px;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 56px;
       }
 
-      .teaching-feature {
-        align-self: stretch;
-        padding: 34px;
-        border: 1px solid var(--line);
-        border-top: 3px solid var(--accent);
-        background: var(--accent-wash);
-        color: var(--ink);
-      }
+
 
       .teaching-feature h3 {
-        max-width: 520px;
-        margin-top: 32px;
-        font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+        margin-bottom: 10px;
       }
 
       .teaching-feature p {
-        max-width: 600px;
         color: var(--muted);
-        font-size: 1.02rem;
+        font-size: 0.95rem;
       }
 
       .teaching-footer {
@@ -1223,10 +1196,8 @@
       }
 
       .teaching-principles li {
-        padding-left: 16px;
-        border-left: 2px solid var(--accent);
         color: var(--muted);
-        font-size: 0.92rem;
+        font-size: 0.95rem;
         line-height: 1.55;
       }
 
@@ -1235,46 +1206,60 @@
         margin-bottom: 2px;
         color: var(--ink);
         font-family: var(--sans);
-        font-size: 1.05rem;
+        font-size: 1rem;
       }
 
       .teaching-stat strong {
         display: block;
         font-family: var(--sans);
-        font-size: 1.7rem;
-        line-height: 1.2;
+        font-size: 1.15rem;
+        line-height: 1.3;
       }
 
       .teaching-stat span {
+        display: block;
         color: var(--muted);
-        font-size: 0.72rem;
+        font-size: 0.875rem;
+        line-height: 1.45;
       }
 
       .teaching-stack {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-content: stretch;
-        gap: 15px;
+        align-self: start;
       }
 
+      /* One course per row: when and where on the left, what on the right. */
       .teaching-card {
-        min-height: 205px;
-        padding: 24px;
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        column-gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .teaching-card:first-child {
+        padding-top: 0;
+      }
+
+      .teaching-card:last-child {
+        border-bottom: 0;
+      }
+
+      .teaching-card > :not(.course-topline) {
+        grid-column: 2;
       }
 
       .course-topline {
         display: grid;
-        justify-items: start;
-        gap: 2px;
-        margin-bottom: 21px;
+        grid-row: 1 / span 3;
+        align-content: start;
         color: var(--muted);
-        font-family: var(--mono);
-        font-size: 0.72rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
       }
 
       .teaching-card h3 {
-        margin-bottom: 10px;
-        font-size: 1.34rem;
+        margin-bottom: 4px;
+        font-size: 1rem;
       }
 
       .teaching-card h3 a {
@@ -1288,7 +1273,7 @@
       .teaching-card p {
         margin: 0;
         color: var(--muted);
-        font-size: 0.9rem;
+        font-size: 0.95rem;
       }
 
       /* ---------------------------------------------------------------
@@ -1297,17 +1282,17 @@
       .service-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 32px 56px;
       }
 
       .service-card {
-        min-height: 320px;
-        padding: 27px;
-        border-top: 3px solid var(--accent-tint);
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 0.95rem;
       }
 
       .service-card h3 {
-        margin-bottom: 18px;
+        margin-bottom: 8px;
       }
 
       .service-card p {
@@ -1317,44 +1302,38 @@
 
       .clean-list {
         display: grid;
-        gap: 11px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
 
       .clean-list li {
-        padding-bottom: 11px;
-        border-bottom: 1px solid var(--line);
-        color: var(--ink-soft);
+        color: var(--muted);
       }
 
-      .clean-list li:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
-      }
+
 
       .number {
-        display: block;
-        margin-bottom: 18px;
-        color: var(--accent-text);
-        font-family: var(--sans);
-        font-size: 3.1rem;
-        line-height: 1;
+        margin-right: 6px;
       }
 
       /* ---------------------------------------------------------------
          Contact / footer
          --------------------------------------------------------------- */
       .contact-panel {
-        padding: clamp(42px, 8vw, 88px);
+        padding: 56px 0;
+        border-top: 1px solid var(--line);
         background: var(--panel);
         color: var(--on-panel);
+        text-align: center;
       }
 
       .contact-panel h2 {
-        max-width: 800px;
+        max-width: 720px;
+        margin-inline: auto;
         color: var(--on-panel);
+        font-size: 1.5rem;
       }
 
       .contact-panel .section-kicker {
@@ -1364,8 +1343,9 @@
       .contact-links {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 12px;
-        margin-top: 30px;
+        margin-top: 24px;
       }
 
       .contact-links .button {
@@ -1377,13 +1357,6 @@
         border-color: var(--on-panel);
         background: var(--on-panel);
         color: var(--panel);
-      }
-
-      /* The container already provides side margins on small screens. */
-      @media (max-width: 650px) {
-        .contact-panel {
-          padding: 64px 0;
-        }
       }
 
       footer {
@@ -1446,12 +1419,6 @@
         }
       }
 
-      @media (max-width: 1080px) {
-        .teaching-stack {
-          grid-template-columns: 1fr;
-        }
-      }
-
       @media (max-width: 900px) {
         .menu-button {
           display: block;
@@ -1473,19 +1440,11 @@
           display: grid;
         }
 
-        .hero {
-          min-height: auto;
-        }
-
-        h1 {
-          margin-bottom: 34px;
-        }
-
         .hero-grid,
-        .section-heading,
         .teaching-layout,
         .about-grid {
           grid-template-columns: 1fr;
+          gap: 28px;
         }
 
         /* Let the photo and the education list place themselves: a small
@@ -1504,9 +1463,7 @@
         }
 
         .portrait {
-          width: clamp(170px, 50vw, 220px);
-          border-width: 2px;
-          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+          width: clamp(150px, 42vw, 190px);
         }
 
         .portrait-identity {
@@ -1531,7 +1488,7 @@
           height: 0;
         }
 
-        .hero-keywords .kw-break::after,
+        .hero-keywords li.kw-break::after,
         .hero-keywords li:has(+ .kw-break)::after {
           content: none;
         }
@@ -1542,27 +1499,14 @@
           border-top: 1px solid var(--line);
         }
 
-        .hero-actions {
-          margin-bottom: 8px;
+        .hero-links {
+          justify-content: center;
         }
-
-
-      }
-
-      @media (max-width: 780px) {
-        h1 {
-          font-size: clamp(2.6rem, 13vw, 4.1rem);
-        }
-
       }
 
       @media (max-width: 760px) {
         .service-grid {
           grid-template-columns: 1fr;
-        }
-
-        .service-card {
-          min-height: auto;
         }
       }
 
@@ -1586,11 +1530,11 @@
         }
 
         .hero {
-          padding-top: 60px;
+          padding: 36px 0;
         }
 
         .section {
-          padding: 78px 0;
+          padding: 44px 0;
         }
 
         .method-strip,
@@ -1602,20 +1546,17 @@
           grid-template-columns: 1fr;
         }
 
-        .teaching-feature {
-          min-height: auto;
-        }
-
-        .teaching-feature h3 {
-          margin-top: 24px;
-        }
-
-        .teaching-footer {
-          grid-template-columns: 1fr;
-        }
-
         .teaching-card {
-          min-height: auto;
+          grid-template-columns: 1fr;
+          row-gap: 6px;
+        }
+
+        .teaching-card > :not(.course-topline) {
+          grid-column: 1;
+        }
+
+        .course-topline {
+          grid-row: auto;
         }
 
         .timeline li {
@@ -1674,19 +1615,22 @@
     <main id="main">
       <section class="hero" id="top">
         <div class="container hero-grid">
-          <div class="hero-main reveal">
-            <h1>Zhicong <b>CHEN</b></h1>
+          <div class="hero-main">
+            <h1>Zhicong <b>Chen</b></h1>
             <ul class="hero-keywords" aria-label="Research keywords">
               <li>Emerging technologies</li>
-              <li>AI</li>
+              <li>AI & Society</li>
               <li aria-hidden="true" class="kw-break" role="presentation"></li>
               <li>Platform governance</li>
               <li>Political communication</li>
             </ul>
             <p class="hero-lede">
-              I use computational methods to study the <a href="research/">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to AI systems, to inform their governance.
+              I use computational methods to study the <a href="research.html">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to AI systems, to inform their governance.
             </p>
             <div class="hero-bio">
+              <!-- <p>
+                I use computational methods to study the <a href="research.html">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to AI systems, to inform their governance.
+              </p> -->
               <p>
                 I currently work as a Postdoctoral Fellow in the
                 <a
@@ -1717,7 +1661,7 @@
                   target="_blank"
                   >City University of Hong Kong (CityUHK)</a
                 >
-                in 2022. There, I received rigorous and interdisciplinary training at the
+                in 2022, as a recipient of the Hong Kong PhD Fellowship (2018/19). There, I received rigorous and interdisciplinary training at the
                 <a
                   href="https://weblab.com.cityu.edu.hk/"
                   rel="noreferrer"
@@ -1729,19 +1673,21 @@
                   target="_blank"
                   >Prof. Jonathan J. H. Zhu</a> (ICA Fellow, 2018) that has played a key role in establishing the field of computational communication research across the region since 2016.
               </p>
+              <p>
+                <!-- I also hold an M.A. in Communication from Nanjing University (2018) and a B.Eng. in Software Engineering from Nanjing University of Posts and Telecommunications (2016). -->
+              </p>
             </div>
-            <div class="hero-actions">
-              <a class="button secondary" href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&st=krshp72y&e=3&dl=0" rel="noreferrer" target="_blank">CV ↗</a>
-              <a class="button secondary" href="https://scholar.google.com/citations?user=mt_TyjoAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Google Scholar ↗</a>
-              <a class="button secondary" href="https://orcid.org/0000-0003-0334-9454" rel="noreferrer" target="_blank">ORCID ↗</a>
-              <a class="button secondary" href="https://www.researchgate.net/profile/Zhicong-Chen-2" rel="noreferrer" target="_blank">ResearchGate ↗</a>
-              <span aria-hidden="true" class="hero-actions-break"></span>
-              <a class="button secondary" href="https://github.com/zhicongchen" rel="noreferrer" target="_blank">GitHub ↗</a>
-              <a class="button secondary" href="https://www.linkedin.com/in/jssyczc" rel="noreferrer" target="_blank">LinkedIn ↗</a>
-              <a class="button secondary" href="https://x.com/jssyczc" rel="noreferrer" target="_blank">X ↗</a>
-            </div>
+            <ul class="hero-links">
+              <li><a href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&st=krshp72y&e=3&dl=0" rel="noreferrer" target="_blank">CV</a></li>
+              <li><a href="https://scholar.google.com/citations?user=mt_TyjoAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Google Scholar</a></li>
+              <li><a href="https://orcid.org/0000-0003-0334-9454" rel="noreferrer" target="_blank">ORCID</a></li>
+              <li><a href="https://www.researchgate.net/profile/Zhicong-Chen-2" rel="noreferrer" target="_blank">ResearchGate</a></li>
+              <li><a href="https://github.com/zhicongchen" rel="noreferrer" target="_blank">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/jssyczc" rel="noreferrer" target="_blank">LinkedIn</a></li>
+              <li><a href="https://x.com/jssyczc" rel="noreferrer" target="_blank">X</a></li>
+            </ul>
           </div>
-          <div class="hero-aside reveal">
+          <div class="hero-aside">
             <div class="portrait-wrap">
               <div class="portrait">
                 <img
@@ -1753,14 +1699,15 @@
               </div>
               <div class="portrait-identity">
                 <!-- <p class="portrait-name">Zhicong Chen</p> -->
-                <div class="portrait-role">
-                  <!-- Communication scientist with a computational foundation -->
+                <!-- <div class="portrait-role">
+                  Communication scientist with a computational foundation
                   Computational Social Scientist
-                  <!-- Digital Media Scholar -->
-                </div>
+                  Digital Media Scholar
+                </div> -->
               </div>
             </div>
-            <div class="hero-profile">
+            <!-- Education timeline: hidden, the bio covers it. Remove "hidden" to show it again. -->
+            <div class="hero-profile" hidden>
               <!-- <h3>Communication scientist with a computational foundation.</h3> -->
               <ol class="timeline edu">
                 <!-- <li>
@@ -1809,22 +1756,21 @@
       <section class="section" id="research">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">01 / Research</div>
             <div>
-              <h2>
-                Three themes on emerging technologies and society.
-              </h2>
-              <p class="section-intro">
+              <h2>Research</h2>
+              <p class="section-intro">Three themes on emerging technologies and society.</p>
+              <!-- <p class="section-intro">
                 My work connects communication theory with computational methods to study 
                 how emerging technologies constrain visibility, enable participation, 
                 reorganize social relationships, and shape collective understandings over time. 
                 The full framework, all current projects, and where the agenda goes next are on the DUSIET project page.
-              </p>
-              <div style="margin-top: 26px">
-                <a class="button primary" href="research/">Explore the DUSIET project →</a>
+              </p> -->
+              <div style="margin-top: 18px">
+                <a class="button primary" href="research.html">Explore the DUSIET project →</a>
               </div>
             </div>
           </div>
+          <!-- Theme A, B, C cards: hidden, the research map shows the themes
           <div class="strand-grid">
             <article class="strand reveal">
               <header class="strand-head">
@@ -1848,6 +1794,15 @@
               </header>
             </article>
           </div>
+          -->
+          <!-- Shown by map.js once the papers have loaded from the research page -->
+          <div class="map-block reveal" id="research-map" hidden>
+            <p class="map-hint">Each dot is a paper. Point at one to see related work, or select it for details. Select a theme to show only its papers.</p>
+            <div data-research-map="research.html"></div>
+            <p class="map-credit">Made with <a href="https://github.com/xuyiqing/research-map" rel="noreferrer" target="_blank">research-map</a> in JavaScript · Inspired by <a href="https://yiqingxu.org" rel="noreferrer" target="_blank">Yiqing Xu</a>.</p>
+          </div>
+          <script defer src="research-map/map.js"></script>
+
           <div class="method-strip reveal">
             <h3>Computational Foundations</h3>
             <ul class="method-list">
@@ -1861,14 +1816,14 @@
           </div>
         </div>
       </section>
-      <section class="section" id="work">
+      <section class="section section-tint" id="work">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">02 / Publications</div>
             <div>
-              <h2>Research across platforms, cultures, and decades.</h2>
+              <h2>Publications</h2>
+              <p class="section-intro">Research across platforms, cultures, and decades.</p>
               <p class="section-intro">
-                Publications on privacy technologies, online harms, and long-run cultural and narrative change — the empirical and methodological foundations for my current work on AI and its governance.<br>
+                <!-- Publications on privacy technologies, online harms, and long-run cultural and narrative change — the empirical and methodological foundations for my current work on AI and its governance.<br> -->
                 (* corresponding author; <sup>†</sup> equal contribution)
               </p>
             </div>
@@ -1902,8 +1857,8 @@
               </li>
               <li>
                 <a class="pub reveal" href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">
-                  <span class="pub-venue"><em>Communications: The European Journal of Communication Research</em> · 2025 ↗</span>
-                  <span class="pub-title">Who weaved my behavior cocoon? The impact of ICT use on daily behaviors in an accelerated society</span>
+                  <span class="pub-venue"><em>Communications: The European Journal of Communication Research</em> · 2026 ↗</span>
+                  <span class="pub-title">Who weaved my behavior cocoon? The impact of digital media use on daily behaviors in an accelerated society</span>
                   <span class="pub-authors">Yan X. F.<sup>†</sup>, <strong class="author-self">Chen Z.<sup>†</sup></strong>, Lu L., and Wang C. J.*</span>
                 </a>
               </li>
@@ -1926,13 +1881,20 @@
               </ol>
             </div>
             <div class="pub-group">
-              <h3 class="pub-group-label">Collaborations <span>9</span></h3>
+              <h3 class="pub-group-label">Collaborations <span>10</span></h3>
               <ol class="pub-grid">
+              <li>
+                <div class="pub reveal">
+                  <span class="pub-venue"><em>International AAAI Conference on Web and Social Media (ICWSM 2027)</em> · Accepted</span>
+                  <span class="pub-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</span>
+                  <span class="pub-authors">Jiang X., Liang Z., and <strong class="author-self">Chen Z.*</strong></span>
+                </div>
+              </li>
               <li>
                 <a class="pub reveal" href="https://arxiv.org/abs/2610.37418" rel="noreferrer" target="_blank">
                   <span class="pub-venue"><em>Communications Earth &amp; Environment</em> · In press ↗</span>
-                  <span class="pub-title">Beyond socioeconomic status: Divergent post-flood mobility patterns in South and Southeast Asian cities using mobile phone data</span>
-                  <span class="pub-authors">Yang S. X., Weng G., Cui S., <strong class="author-self">Chen Z.</strong>, and Chen C.*</span>
+                  <span class="pub-title">Neighborhood deprivation shapes post-flood population losses in Pune and Bandung</span>
+                  <span class="pub-authors">Yang S. X., Weng G., Cui S., <strong class="author-self">Chen Z.*</strong>, and Chen C.*</span>
                 </a>
               </li>
               <li>
@@ -1940,6 +1902,13 @@
                   <span class="pub-venue"><em>International Journal of Communication</em> · 2026 ↗</span>
                   <span class="pub-title">From words to harm: Hate speech and societal violence in US presidential campaigns</span>
                   <span class="pub-authors">Liang Z., Sandoval-Valdez J., Cho J.*, Jiang X., and <strong class="author-self">Chen Z.*</strong></span>
+                </a>
+              </li>
+              <li>
+                <a class="pub reveal" href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">
+                  <span class="pub-venue"><em>International Journal of Business Communication</em> · 2026 ↗</span>
+                  <span class="pub-title">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions</span>
+                  <span class="pub-authors">Zhang Y., Sun Y., Lu G., <strong class="author-self">Chen Z.*</strong>, and Wang C. J.*</span>
                 </a>
               </li>
               <li>
@@ -1953,15 +1922,8 @@
               <li>
                 <a class="pub reveal" href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">
                   <span class="pub-venue"><em>Journal of Information Technology &amp; Politics</em> · 2025 ↗</span>
-                  <span class="pub-title">Exploring the mediating role of selective exposure to partisan media between the authoritarian personality and gun control attitudes</span>
+                  <span class="pub-title">Exploring the mediating role of exposure to partisan media between the authoritarian personality and gun control attitudes</span>
                   <span class="pub-authors">Jiang X., Miao H., and <strong class="author-self">Chen Z.*</strong></span>
-                </a>
-              </li>
-              <li>
-                <a class="pub reveal" href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">
-                  <span class="pub-venue"><em>International Journal of Business Communication</em> · 2025 ↗</span>
-                  <span class="pub-title">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions</span>
-                  <span class="pub-authors">Zhang Y., Lu G., Sun Y., <strong class="author-self">Chen Z.*</strong>, and Wang C. J.*</span>
                 </a>
               </li>
               <li>
@@ -1974,8 +1936,8 @@
               <li>
                 <a class="pub reveal" href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">
                   <span class="pub-venue"><em>Chinese Journal of Communication</em> · 2024 ↗</span>
-                  <span class="pub-title">Globalization in international tensions: The impact of military conflicts on cultural orientations of multinational corporations’ advertising in modern China (1932–1937)</span>
-                  <span class="pub-authors">Sun Y., Yan X. F., Zhang Y., <strong class="author-self">Chen Z.*</strong>, and Wang C. J.*</span>
+                  <span class="pub-title">Globalization in international tensions: The impact of military conflicts on the cultural orientations of multinational corporations’ advertising in modern China (1932–1937)</span>
+                  <span class="pub-authors">Sun Y., Yan X. F., Zhang Y., Chen J., <strong class="author-self">Chen Z.*</strong>, and Wang C. J.*</span>
                 </a>
               </li>
               <li>
@@ -2010,16 +1972,14 @@
       <section class="section" id="teaching">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">03 / Teaching</div>
             <div>
-              <h2>
-                Teaching people to reason with data and work with AI.
-              </h2>
-              <p class="section-intro">
+              <h2>Teaching</h2>
+              <p class="section-intro">Teaching people to reason with data and work with AI.</p>
+              <!-- <p class="section-intro">
                 My courses combine computational practice, substantive
                 communication questions, critical interpretation, research
                 ethics, and reproducible workflows.
-              </p>
+              </p> -->
             </div>
           </div>
           <div class="teaching-layout">
@@ -2173,25 +2133,22 @@
           </div>
         </div>
       </section>
-      <section class="section" id="service">
+      <section class="section section-tint" id="service">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">04 / Academic service</div>
             <div>
-              <h2>
-                Contributing to the communities that make scholarship possible.
-              </h2>
-              <p class="section-intro">
+              <h2>Academic service</h2>
+              <p class="section-intro">Contributing to the communities that make scholarship possible.</p>
+              <!-- <p class="section-intro">
                 My service spans peer review, conference evaluation, student
                 supervision, research mentoring, thesis assessment, and
                 scholarly knowledge exchange.
-              </p>
+              </p> -->
             </div>
           </div>
           <div class="service-grid">
             <article class="service-card reveal">
-              <span class="number">12+</span>
-              <h3>Journal reviewing</h3>
+              <h3><span class="number">12+</span>Journal reviewing</h3>
               <p>
                 Reviewer for journals including
                 <em>New Media &amp; Society</em>,
@@ -2207,8 +2164,7 @@
               </p>
             </article>
             <article class="service-card reveal">
-              <span class="number">4</span>
-              <h3>Conference communities</h3>
+              <h3><span class="number">4</span>Conference communities</h3>
               <ul class="clean-list">
                 <li>
                   International Conference on Computational Social Science (IC2S2)

@@ -17,7 +17,7 @@
       property="og:description"
     />
     <meta content="website" property="og:type" />
-    <meta content="https://zhicongchen.github.io/research/" property="og:url" />
+    <meta content="https://zhicongchen.github.io/research.html" property="og:url" />
     <meta content="https://avatars.githubusercontent.com/u/13479560?v=4" property="og:image" />
     <script>
       // Apply a saved theme choice before the page paints (shared with the main site).
@@ -65,7 +65,7 @@
         --sans: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
         --mono: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
 
-        --max-width: 1180px;
+        --max-width: 1040px;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -159,12 +159,11 @@
       }
 
       h1 {
-        margin-bottom: 14px;
-        font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+        margin-bottom: 10px;
+        font-size: 2.6rem;
         font-weight: 300;
-        /* Same tracking and leading as the name on the main page. */
-        letter-spacing: -0.03em;
-        line-height: 1.02;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
       }
 
       h1 b {
@@ -172,19 +171,18 @@
       }
 
       h2 {
-        max-width: 850px;
-        margin-bottom: 18px;
-        font-size: clamp(2.05rem, 4.25vw, 3.9rem);
+        margin-bottom: 0;
+        font-size: 1.85rem;
         font-weight: 400;
-        letter-spacing: -0.025em;
-        line-height: 1.02;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
       }
 
       h3 {
-        font-size: 1.7rem;
-        font-weight: 400;
-        letter-spacing: -0.015em;
-        line-height: 1.15;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+        line-height: 1.35;
       }
 
       .container {
@@ -410,14 +408,15 @@
          Hero
          --------------------------------------------------------------- */
       .hero {
-        padding: 96px 0 88px;
+        padding: 56px 0;
+        background: var(--sunken);
       }
 
       .hero-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         align-items: center;
-        gap: clamp(56px, 8vw, 128px);
+        gap: 56px;
       }
 
       .hero-kicker,
@@ -440,10 +439,9 @@
       }
 
       .acronym {
-        margin: 0 0 28px;
+        margin: 0 0 18px;
         color: var(--muted);
-        /* Scales with the hero's left column so the full name fits on one line. */
-        font-size: clamp(1rem, 0.22rem + 1.3vw, 1.27rem);
+        font-size: 1rem;
         line-height: 1.45;
       }
 
@@ -453,32 +451,23 @@
       }
 
       .hero-lede {
-        max-width: 640px;
-        margin-bottom: 30px;
-        font-size: clamp(1.18rem, 1.55vw, 1.35rem);
-        line-height: 1.6;
+        margin-bottom: 18px;
+        font-size: 1.05rem;
+        line-height: 1.65;
         color: var(--ink-soft);
       }
 
       .hero-pi {
-        display: inline-flex;
+        display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 12px;
-        padding: 12px 18px;
-        border: 1px solid var(--line);
-        border-left: 3px solid var(--accent);
-        background: var(--sunken);
+        gap: 4px 10px;
+        margin-bottom: 0;
         color: var(--ink);
-        font-size: 1.05rem;
+        font-size: 0.95rem;
       }
 
       .hero-pi-label {
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
-        opacity: 0.75;
-        text-transform: uppercase;
+        color: var(--muted);
       }
 
       .hero-pi a {
@@ -563,28 +552,53 @@
       /* ---------------------------------------------------------------
          Section scaffolding
          --------------------------------------------------------------- */
+      /* Sections are told apart by alternating bands, not borders. */
       .section {
-        padding: 112px 0;
-        border-top: 1px solid var(--line);
+        padding: 60px 0;
       }
 
+      .section-tint {
+        background: var(--sunken);
+      }
+
+      /* Centred: a short title, a small rule, one line of context. */
       .section-heading {
-        display: grid;
-        grid-template-columns: minmax(190px, 0.42fr) minmax(0, 1fr);
-        gap: clamp(30px, 7vw, 100px);
-        margin-bottom: 58px;
+        margin-bottom: 34px;
+        text-align: center;
+      }
+
+      .section-heading h2::after {
+        display: block;
+        width: 36px;
+        height: 2px;
+        margin: 12px auto 14px;
+        background: var(--ink);
+        content: "";
+      }
+
+      .section-lead {
+        margin-bottom: 0;
+        font-size: 1.05rem;
       }
 
       .section-intro {
-        max-width: 760px;
-        margin-bottom: 0;
+        max-width: 720px;
+        margin: 8px auto 0;
         color: var(--muted);
-        font-size: 1.05rem;
+        font-size: 1rem;
+        text-wrap: balance;
       }
 
       .section-intro + .section-intro {
         margin-top: 14px;
       }
+
+      /* Vision has the longest text, so it uses the full content width. */
+      #vision .section-intro {
+        max-width: none;
+        text-wrap: pretty;
+      }
+
 
       /* ---------------------------------------------------------------
          Vision: premises
@@ -592,37 +606,31 @@
       .premise-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+        gap: 40px;
         margin: 0;
         padding: 0;
         list-style: none;
       }
 
       .premise {
-        padding: 27px;
-        border: 1px solid var(--line);
-        border-top: 3px solid var(--ink);
-        background: var(--surface);
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
       }
 
       .premise .number {
         display: block;
-        margin-bottom: 18px;
-        font-size: 3.1rem;
-        font-weight: 300;
-        line-height: 1;
+        color: var(--muted);
+        font-size: 0.875rem;
       }
 
       .premise h3 {
-        margin-bottom: 12px;
-        font-size: 1.34rem;
-        line-height: 1.25;
+        margin-bottom: 6px;
       }
 
       .premise p {
         margin: 0;
         color: var(--muted);
-        font-size: 0.98rem;
+        font-size: 0.95rem;
       }
 
       /* ---------------------------------------------------------------
@@ -630,12 +638,11 @@
          --------------------------------------------------------------- */
       .lens-strip {
         display: grid;
-        grid-template-columns: 0.9fr 2.1fr;
-        gap: 34px;
-        margin-top: 22px;
-        padding: 28px;
-        border: 1px solid var(--line);
-        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 40px;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
       }
 
       .lens-strip h3 {
@@ -661,9 +668,7 @@
         display: block;
         margin-bottom: 4px;
         font-family: var(--mono);
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-size: 0.95rem;
       }
 
       .lens-list span {
@@ -682,45 +687,56 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-rows: auto auto;
-        gap: 0 18px;
+        gap: 0 40px;
       }
 
       .theme-col {
         display: grid;
         grid-row: span 2;
         grid-template-rows: subgrid;
-        border: 1px solid var(--line);
-        background: var(--surface);
         scroll-margin-top: 90px;
       }
 
       .theme-col-head {
         display: flex;
         flex-direction: column;
-        padding: 24px 24px 20px;
-        border-bottom: 1px solid var(--line);
-        background: var(--sunken);
+        padding: 0 0 16px;
+        border-bottom: 1px solid var(--ink);
       }
 
       .theme-kicker {
-        margin-bottom: 18px;
+        margin-bottom: 4px;
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
+        font-size: 0.875rem;
       }
 
       .theme-col-head h3 {
-        margin-bottom: 12px;
-        font-size: 1.3rem;
-        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+
+      /* The lifecycle stages a theme covers, with the diagram's icons. */
+      .theme-stages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 14px;
+        margin: 0 0 10px;
+        padding: 0;
+        font-size: 0.875rem;
+        list-style: none;
+      }
+
+      .theme-stages li {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
       }
 
       .theme-q {
-        margin-bottom: 18px;
+        margin-bottom: 12px;
         color: var(--ink-soft);
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         font-style: italic;
         line-height: 1.55;
       }
@@ -729,8 +745,7 @@
         margin: auto 0 0;
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
+        font-size: 0.875rem;
       }
 
       .theme-count:empty {
@@ -738,31 +753,27 @@
       }
 
       .theme-col-body {
-        padding: 4px 24px 12px;
+        padding: 4px 0 0;
       }
 
-      /* Flagship series: the first group in a theme, marked by a rule.
-         The rule sits in the column's gutter, so series papers line up
-         with the papers listed after the series. */
+      /* Flagship series: the first group in a theme, marked by a rule. */
       .series {
-        margin: 20px 0 4px -16px;
+        margin: 20px 0 4px;
         padding-left: 14px;
         border-left: 2px solid var(--ink);
       }
 
       .series-label {
-        margin-bottom: 6px;
+        margin-bottom: 4px;
         font-family: var(--mono);
-        font-size: 0.66rem;
+        font-size: 0.875rem;
         font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
       }
 
       .series-intro {
         margin-bottom: 0;
         color: var(--ink-soft);
-        font-size: 0.86rem;
+        font-size: 0.875rem;
         line-height: 1.5;
       }
 
@@ -797,12 +808,12 @@
       .wip-type {
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.7rem;
+        font-size: 0.8rem;
       }
 
       .wip-title {
-        margin-bottom: 6px;
-        font-size: 1.04rem;
+        margin-bottom: 4px;
+        font-size: 1rem;
         font-weight: 700;
         line-height: 1.4;
       }
@@ -810,7 +821,7 @@
       .wip-authors {
         margin: 0;
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         line-height: 1.5;
       }
 
@@ -820,8 +831,8 @@
         border: 1px solid var(--ink);
         border-radius: 999px;
         font-family: var(--mono);
-        font-size: 0.64rem;
-        letter-spacing: 0.06em;
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
         line-height: 1.4;
         text-transform: uppercase;
         white-space: nowrap;
@@ -881,10 +892,8 @@
         background: transparent;
         color: var(--ink);
         font-family: var(--mono);
-        font-size: 0.72rem;
+        font-size: 0.875rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
         cursor: pointer;
         transition: border-color 150ms ease;
       }
@@ -911,7 +920,7 @@
       .author-key {
         margin: 22px 0 0;
         color: var(--muted);
-        font-size: 0.88rem;
+        font-size: 0.875rem;
       }
 
       .author-key span + span {
@@ -930,7 +939,7 @@
       .method-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        border-top: 1px solid var(--ink);
+        border-top: 1px solid var(--line);
       }
 
       .method-col {
@@ -946,13 +955,12 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        margin-bottom: 16px;
-        font-size: 1.3rem;
+        margin-bottom: 10px;
       }
 
       .method-col ul {
         display: grid;
-        gap: 9px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         font-size: 0.95rem;
@@ -972,38 +980,39 @@
         margin: 0;
         padding: 0;
         list-style: none;
-        border-top: 1px solid var(--ink);
+        border-top: 1px solid var(--line);
       }
 
       .agenda-list li {
         display: grid;
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-        gap: 28px;
-        padding: 30px 0;
+        gap: 40px;
+        padding: 20px 0;
         border-bottom: 1px solid var(--line);
       }
 
       .agenda-list h3 {
         margin: 0;
-        font-size: 1.45rem;
-        line-height: 1.25;
+      }
+
+      .agenda-list li:last-child {
+        border-bottom: 0;
       }
 
       .agenda-list p {
         margin: 0;
         color: var(--ink-soft);
+        font-size: 0.95rem;
       }
 
       .agenda-theme {
         display: block;
-        margin-bottom: 10px;
+        margin-bottom: 4px;
         color: var(--muted);
         font-family: var(--mono);
-        font-size: 0.7rem;
+        font-size: 0.875rem;
         font-weight: 400;
-        letter-spacing: 0.1em;
         text-decoration: none;
-        text-transform: uppercase;
       }
 
       .agenda-theme:hover {
@@ -1014,23 +1023,28 @@
          Contact / footer (same as main site)
          --------------------------------------------------------------- */
       .contact-panel {
-        padding: clamp(42px, 8vw, 88px);
+        padding: 56px 0;
+        border-top: 1px solid var(--line);
         background: var(--panel);
         color: var(--on-panel);
+        text-align: center;
       }
 
       .contact-panel h2 {
-        max-width: 820px;
+        max-width: 720px;
         color: var(--on-panel);
+        margin: 0 auto 12px;
+        font-size: 1.5rem;
       }
 
       .contact-panel p {
         max-width: 680px;
         color: var(--on-panel-muted);
+        margin: 0 auto;
       }
 
       .contact-panel .section-kicker {
-        margin-bottom: 18px;
+        margin-bottom: 6px;
         color: var(--on-panel);
       }
 
@@ -1038,7 +1052,8 @@
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 30px;
+        margin-top: 24px;
+        justify-content: center;
       }
 
       .contact-links .button {
@@ -1109,10 +1124,10 @@
       /* ---------------------------------------------------------------
          Responsive
          --------------------------------------------------------------- */
-      @media (max-width: 1080px) {
+      @media (max-width: 980px) {
         .premise-grid {
           grid-template-columns: 1fr;
-          gap: 18px;
+          gap: 24px;
         }
 
         .lens-strip {
@@ -1124,7 +1139,7 @@
         .theme-columns {
           grid-template-columns: 1fr;
           grid-template-rows: none;
-          gap: 18px;
+          gap: 44px;
         }
 
         .theme-col {
@@ -1153,13 +1168,9 @@
           display: grid;
         }
 
-        .hero {
-          padding-top: 64px;
-        }
-
-        .hero-grid,
-        .section-heading {
+        .hero-grid {
           grid-template-columns: 1fr;
+          gap: 36px;
         }
 
         .lifecycle {
@@ -1208,7 +1219,7 @@
 
       @media (max-width: 650px) {
         .container {
-          width: min(calc(100% - 32px), var(--max-width));
+          width: min(calc(100% - 28px), var(--max-width));
         }
 
         .brand {
@@ -1221,17 +1232,12 @@
           gap: 14px;
         }
 
+        .hero {
+          padding: 36px 0;
+        }
+
         .section {
-          padding: 80px 0;
-        }
-
-        .contact-panel {
-          padding: 64px 0;
-        }
-
-        .theme-col-head,
-        .theme-col-body {
-          padding-inline: 20px;
+          padding: 44px 0;
         }
       }
     </style>
@@ -1275,7 +1281,7 @@
       <section class="hero" id="top">
         <div class="container">
           <div class="hero-grid">
-            <div class="reveal">
+            <div>
               <!-- <p class="hero-kicker">Research agenda · <a href="https://zhicongchen.github.io/">Zhicong Chen</a></p> -->
               <h1>The <b>DUSIET</b> Project</h1>
               <p class="acronym">
@@ -1291,7 +1297,7 @@
               </p>
               <p class="hero-pi">
                 <span class="hero-pi-label">Principal Investigator</span>
-                <a href="/">Dr. Zhicong Chen</a>
+                <a href="/">Zhicong Chen</a>
               </p>
               <!-- <div class="hero-actions">
                 <a class="button primary" href="#vision">Motivations</a>
@@ -1299,8 +1305,8 @@
               </div> -->
             </div>
 
-            <figure class="lifecycle reveal" aria-labelledby="lc-caption">
-              <svg viewBox="0 0 440 300" role="img" aria-labelledby="lc-title lc-desc">
+            <figure class="lifecycle" aria-labelledby="lc-caption">
+              <svg viewBox="-18 48 476 242" role="img" aria-labelledby="lc-title lc-desc">
                 <title id="lc-title">The DUSIET lifecycle</title>
                 <desc id="lc-desc">Three stages in sequence, diffusion, use, and societal impacts, with a loop from impacts back to diffusion labelled governance.</desc>
                 <defs>
@@ -1327,7 +1333,7 @@
                 <text class="lc-q" x="370" y="180" text-anchor="middle"><tspan x="370">What change does it</tspan><tspan x="370" dy="16">bring to societies?</tspan></text>
                 <!-- governance loop -->
                 <path d="M370 212 C370 266, 300 272, 220 272 C140 272, 70 266, 70 216" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
-                <rect x="160" y="261" width="120" height="22" fill="var(--paper)"/>
+                <rect x="160" y="261" width="120" height="22" fill="var(--sunken)"/>
                 <text class="lc-loop" x="220" y="276" text-anchor="middle">Governance</text>
               </svg>
               <figcaption id="lc-caption" hidden>DUSIET lifecycle diagram</figcaption>
@@ -1349,9 +1355,9 @@
       <section class="section" id="vision">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">01 / Vision</div>
             <div>
-              <h2>Technologies arrive faster than our understanding of them.</h2>
+              <h2>Vision</h2>
+              <p class="section-lead">Technologies arrive faster than our understanding of them.</p>
               <p class="section-intro">
                 Public debate about a new technology tends to fix on one moment: the
                 launch, the moral panic, the scandal, the regulation. Research often
@@ -1369,7 +1375,7 @@
             </div>
           </div>
 
-          <ol class="premise-grid">
+          <!-- <ol class="premise-grid">
             <li class="premise reveal">
               <span class="number">01</span>
               <h3>Impact begins with diffusion.</h3>
@@ -1394,21 +1400,21 @@
                 cultures and political systems, so comparison is built into the design.
               </p>
             </li>
-          </ol>
+          </ol> -->
         </div>
       </section>
 
       <!-- =========================================================
            02 Themes (research agenda and projects)
            ========================================================= -->
-      <section class="section" id="projects">
+      <section class="section section-tint" id="projects">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">02 / Themes</div>
             <div>
-              <h2>Three themes, one lifecycle.</h2>
+              <h2>Themes</h2>
+              <!-- <p class="section-lead">Three themes, one lifecycle.</p> -->
               <p class="section-intro">
-                The work runs in three themes. Each follows emerging technologies
+                The work runs in three themes. Together they follow emerging technologies
                 through the DUSIET lifecycle, from diffusion and use to societal
                 impacts, and each brings together published papers, flagship
                 series, and current projects.
@@ -1421,13 +1427,18 @@
               <header class="theme-col-head">
                 <div class="theme-kicker">Theme A</div>
                 <h3>Emerging technologies and AI: reception and impacts</h3>
+                <ul class="theme-stages" aria-label="Lifecycle stages">
+                  <li><span class="glyph"></span>Diffusion</li>
+                  <li><span class="glyph glyph-u"></span>Use</li>
+                  <li><span class="glyph glyph-si"></span>Societal impacts</li>
+                </ul>
                 <p class="theme-q">How do people adopt, talk to, and make sense of emerging technologies such as AI, and what do these technologies change for individuals and public life, including when AI agents stand in for people?</p>
                 <p class="theme-count"></p>
               </header>
               <div class="theme-col-body">
                 <section class="series" aria-label="Flagship series: AI agents">
                   <p class="series-label">Flagship series · AI agents</p>
-                  <p class="series-intro">Three studies of AI in public discourse: how they deliberate, and how to ground them in real populations.</p>
+                  <p class="series-intro">Three studies of AI agents that stand in for people: as policy personas, as personas for scam-inoculation experiments, and as bot-like accounts in an election.</p>
                   <ol class="project-list">
                     <li>
                       <div class="wip-status"><span class="status-chip status-revision">Under Revision</span></div>
@@ -1448,9 +1459,9 @@
                 </section>
                 <ol class="project-list">
                   <li>
-                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications: The European Journal of Communication Research · 2025</span></div>
-                    <p class="wip-title"><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">Who weaved my behavior cocoon? The impact of ICT use on daily behaviors in an accelerated society <span aria-hidden="true">↗</span></a></p>
-                    <p class="wip-authors">Yan X. F.†, <strong>Chen Z.†</strong>, Lu L., and Wang C. J.</p>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communications: The European Journal of Communication Research · 2026</span></div>
+                    <p class="wip-title"><a href="https://doi.org/10.1515/commun-2024-0160" rel="noreferrer" target="_blank">Who weaved my behavior cocoon? The impact of digital media use on daily behaviors in an accelerated society <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Yan X. F.†, <strong>Chen Z.†</strong>, Lu L., and Wang C. J.*</p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
@@ -1494,7 +1505,7 @@
                   <li>
                     <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
                     <p class="wip-title">Hyping novel food: Comparing public expectations on Facebook and Weibo</p>
-                    <p class="wip-authors">Lu Y., <strong>Chen Z.</strong>, Chen Y., Ji J., and Zhang W.</p>
+                    <p class="wip-authors">Lu Y., <strong>Chen Z.</strong>, Chen Y., Ji J.*, and Zhang W.*</p>
                   </li>
                 </ol>
               </div>
@@ -1504,6 +1515,11 @@
               <header class="theme-col-head">
                 <div class="theme-kicker">Theme B</div>
                 <h3>Hidden spaces, platform harms, and digital governance</h3>
+                <ul class="theme-stages" aria-label="Lifecycle stages">
+                  <li><span class="glyph"></span>Diffusion</li>
+                  <li><span class="glyph glyph-u"></span>Use</li>
+                  <li><span class="glyph glyph-si"></span>Societal impacts</li>
+                </ul>
                 <p class="theme-q">How do anonymity, deception, hate, and inauthentic activity take hold online, from the dark web to mainstream platforms, and how do moderation and regulation respond, with what side effects?</p>
                 <p class="theme-count"></p>
               </header>
@@ -1531,6 +1547,11 @@
                 </section>
                 <ol class="project-list">
                   <li>
+                    <div class="wip-status"><span class="status-chip status-published">Accepted</span><span class="wip-type">ICWSM 2027</span></div>
+                    <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
+                    <p class="wip-authors">Jiang X., Liang Z., and <strong>Chen Z.*</strong></p>
+                  </li>
+                  <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Communication and the Public · 2026</span></div>
                     <p class="wip-title"><a href="https://doi.org/10.1177/20570473251323752" rel="noreferrer" target="_blank">The dark side of the Internet: Fueling misinformation in the COVID-19 pandemic and the 2020 US Presidential Election <span aria-hidden="true">↗</span></a></p>
                     <p class="wip-authors">with Yu W., Sun Y., Wang C. J., and Liu X. F.</p>
@@ -1538,22 +1559,17 @@
                   <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Communication · 2026</span></div>
                     <p class="wip-title"><a href="https://ijoc.org/index.php/ijoc/article/view/27533" rel="noreferrer" target="_blank">From words to harm: Hate speech and societal violence in US presidential campaigns <span aria-hidden="true">↗</span></a></p>
-                    <p class="wip-authors">Liang Z., Sandoval-Valdez J., Cho J., Jiang X., and <strong>Chen Z.*</strong></p>
+                    <p class="wip-authors">Liang Z., Sandoval-Valdez J., Cho J.*, Jiang X., and <strong>Chen Z.*</strong></p>
                   </li>
                   <li>
-                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Business Communication · 2025</span></div>
+                    <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">International Journal of Business Communication · 2026</span></div>
                     <p class="wip-title"><a href="https://doi.org/10.1177/23294884251333665" rel="noreferrer" target="_blank">Let us not wallow in the valley of despair: The role of emotion, panic, and sympathy discourses in promoting productive actions <span aria-hidden="true">↗</span></a></p>
-                    <p class="wip-authors">Zhang Y., Lu G., Sun Y., <strong>Chen Z.*</strong>, and Wang C. J.*</p>
+                    <p class="wip-authors">Zhang Y., Sun Y., Lu G., <strong>Chen Z.*</strong>, and Wang C. J.*</p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Sage Open · 2024</span></div>
                     <p class="wip-title"><a href="https://doi.org/10.1177/21582440241258026" rel="noreferrer" target="_blank">Propagating COVID-19 conspiracy theories: The influence of right-wing sources <span aria-hidden="true">↗</span></a></p>
                     <p class="wip-authors">Yu W., <strong>Chen Z.*</strong>, Meng X.*, and Yan Q.</p>
-                  </li>
-                  <li>
-                    <div class="wip-status"><span class="status-chip status-published">Published</span></div>
-                    <p class="wip-title">Asymmetrical networked framing contestation between anti-Asian hate publics and counterpublics during COVID-19</p>
-                    <p class="wip-authors">Jiang X., Liang Z., and <strong>Chen Z.*</strong></p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
@@ -1590,6 +1606,9 @@
               <header class="theme-col-head">
                 <div class="theme-kicker">Theme C</div>
                 <h3>Cultural change, political communication, and legitimacy</h3>
+                <ul class="theme-stages" aria-label="Lifecycle stages">
+                  <li><span class="glyph glyph-si"></span>Societal impacts</li>
+                </ul>
                 <p class="theme-q">How do cultural values and political narratives shift over decades, and how do political actors and state media use communication to signal intent, contest elections, and build legitimacy?</p>
                 <p class="theme-count"></p>
               </header>
@@ -1606,12 +1625,12 @@
                       <li>
                         <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Social Issues · 2025</span></div>
                         <p class="wip-title"><a href="https://doi.org/10.1111/josi.70025" rel="noreferrer" target="_blank">Geopolitics in language: A psychological view of Sino-Japanese relations over time <span aria-hidden="true">↗</span></a></p>
-                        <p class="wip-authors">Hamamura T., Kobayashi T., <strong>Chen Z.</strong>, Chen S. X., and Chan C. S. · <a href="https://zhicongchen.github.io/geopolitics-in-language/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                        <p class="wip-authors">Hamamura T.*, Kobayashi T., <strong>Chen Z.</strong>, Chen S. X., and Chan C. S. · <a href="https://zhicongchen.github.io/geopolitics-in-language/" rel="noreferrer" target="_blank">Project site ↗</a></p>
                       </li>
                       <li>
                         <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2021</span></div>
                         <p class="wip-title"><a href="https://doi.org/10.1037/amp0000840" rel="noreferrer" target="_blank">Individualism with Chinese characteristics? Discerning cultural shifts in China using 50 years of printed texts <span aria-hidden="true">↗</span></a></p>
-                        <p class="wip-authors">Hamamura T., <strong>Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T. · <a href="https://zhicongchen.github.io/histwords-chinese/" rel="noreferrer" target="_blank">Project site ↗</a></p>
+                        <p class="wip-authors">Hamamura T.*, <strong>Chen Z.</strong>, Chan C. S., Chen S. X., and Kobayashi T. · <a href="https://zhicongchen.github.io/histwords-chinese/" rel="noreferrer" target="_blank">Project site ↗</a></p>
                       </li>
                   </ol>
                 </section>
@@ -1623,18 +1642,18 @@
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Journal of Information Technology &amp; Politics · 2025</span></div>
-                    <p class="wip-title"><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Exploring the mediating role of selective exposure to partisan media between the authoritarian personality and gun control attitudes <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-title"><a href="https://doi.org/10.1080/19331681.2025.2541275" rel="noreferrer" target="_blank">Exploring the mediating role of exposure to partisan media between the authoritarian personality and gun control attitudes <span aria-hidden="true">↗</span></a></p>
                     <p class="wip-authors">Jiang X., Miao H., and <strong>Chen Z.*</strong></p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">Chinese Journal of Communication · 2024</span></div>
-                    <p class="wip-title"><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Globalization in international tensions: The impact of military conflicts on cultural orientations of multinational corporations’ advertising in modern China (1932–1937) <span aria-hidden="true">↗</span></a></p>
-                    <p class="wip-authors">Sun Y., Yan X. F., Zhang Y., <strong>Chen Z.*</strong>, and Wang C. J.*</p>
+                    <p class="wip-title"><a href="https://doi.org/10.1080/17544750.2024.2354698" rel="noreferrer" target="_blank">Globalization in international tensions: The impact of military conflicts on the cultural orientations of multinational corporations’ advertising in modern China (1932–1937) <span aria-hidden="true">↗</span></a></p>
+                    <p class="wip-authors">Sun Y., Yan X. F., Zhang Y., Chen J., <strong>Chen Z.*</strong>, and Wang C. J.*</p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-published">Published</span><span class="wip-type">American Psychologist · 2022</span></div>
                     <p class="wip-title"><a href="https://doi.org/10.1037/amp0001032" rel="noreferrer" target="_blank">Toward a better understanding of cultural change: Reply to Bao et al. (2022) <span aria-hidden="true">↗</span></a></p>
-                    <p class="wip-authors">Hamamura T., Chan C. S., Chen S. X., <strong>Chen Z.</strong>, Kobayashi T., and Ng J. C. K.</p>
+                    <p class="wip-authors">Hamamura T.*, Chan C. S., Chen S. X., <strong>Chen Z.</strong>, Kobayashi T., and Ng J. C. K.</p>
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
@@ -1695,7 +1714,7 @@
               </li>
               <li>
                 <strong>Governance</strong>
-                <span>Every study ends in a question about rules: platform moderation, regulation, or state communication.</span>
+                <span>Most studies end in a question about rules: platform moderation, regulation, or state communication.</span>
               </li>
             </ul>
           </div>
@@ -1708,9 +1727,9 @@
       <section class="section" id="methods">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">03 / Methods</div>
             <div>
-              <h2>A computational toolkit matched to each stage.</h2>
+              <h2>Methods</h2>
+              <p class="section-lead">A computational toolkit matched to each stage.</p>
               <p class="section-intro">
                 Each stage leaves different traces, so each calls for different tools.
                 The common thread is large-scale digital and archival data read through
@@ -1753,12 +1772,12 @@
       <!-- =========================================================
            04 Next
            ========================================================= -->
-      <section class="section" id="agenda">
+      <section class="section section-tint" id="agenda">
         <div class="container">
           <div class="section-heading reveal">
-            <div class="section-kicker">04 / Next</div>
             <div>
-              <h2>Where DUSIET goes next.</h2>
+              <h2>Next</h2>
+              <p class="section-lead">Where DUSIET goes next.</p>
               <p class="section-intro">
                 Three directions for the coming years, one for each theme, each
                 growing out of projects already under way.
@@ -1856,10 +1875,11 @@
         const items = [...col.querySelectorAll(".project-list li")];
         const published = items.filter((li) => li.querySelector(".status-published")).length;
         const current = items.length - published;
-        col.querySelector(".theme-count").textContent = `${published} published · ${current} in progress`;
+        col.querySelector(".theme-count").textContent = `${published} published · ${current} working paper${current === 1 ? "" : "s"}`;
 
         // Fold ongoing papers behind a toggle at the foot of the column.
-        const ongoing = items.filter((li) => li.querySelector(".status-prep"));
+        // Flagship papers always stay visible.
+        const ongoing = items.filter((li) => li.querySelector(".status-prep") && !li.closest(".series"));
         if (!ongoing.length) return;
         ongoing.forEach((li) => li.classList.add("is-ongoing"));
         col.classList.add("is-folded");
@@ -1891,7 +1911,7 @@
         body.append(toggle);
       });
 
-      // Links such as research/#theme-b: jump again once layout settles,
+      // Links such as research.html#theme-b: jump again once layout settles,
       // in case revealed sections shifted the page after the first jump.
       window.addEventListener("load", () => {
         const target = location.hash && document.getElementById(location.hash.slice(1));
