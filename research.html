@@ -123,7 +123,7 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 82px;
+        scroll-padding-top: 62px;
       }
 
       body {
@@ -160,7 +160,7 @@
 
       h1 {
         margin-bottom: 10px;
-        font-size: 2.6rem;
+        font-size: 2.4rem;
         font-weight: 300;
         letter-spacing: -0.02em;
         line-height: 1.15;
@@ -228,7 +228,7 @@
 
       .nav {
         display: flex;
-        min-height: 70px;
+        min-height: 50px;
         align-items: center;
         justify-content: space-between;
         gap: 24px;
@@ -237,8 +237,8 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
-        font-size: 1.4rem;
+        gap: 10px;
+        font-size: 1.15rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         text-decoration: none;
@@ -246,19 +246,19 @@
 
       .brand-mark {
         display: grid;
-        width: 32px;
-        height: 32px;
+        width: 26px;
+        height: 26px;
         place-items: center;
         border: 1px solid var(--ink);
         border-radius: 50%;
         font-family: var(--mono);
-        font-size: 0.72rem;
+        font-size: 0.62rem;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 25px;
+        gap: 22px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -266,7 +266,7 @@
 
       .nav-links a {
         color: var(--muted);
-        font-size: 1.1rem;
+        font-size: 0.9rem;
         font-weight: 700;
         letter-spacing: 0.015em;
         text-decoration: none;
@@ -285,8 +285,8 @@
 
       .theme-toggle {
         display: grid;
-        width: 34px;
-        height: 34px;
+        width: 28px;
+        height: 28px;
         padding: 0;
         place-items: center;
         border: 1px solid var(--line);
@@ -307,8 +307,8 @@
       }
 
       .theme-toggle svg {
-        width: 17px;
-        height: 17px;
+        width: 14px;
+        height: 14px;
       }
 
       .theme-toggle .icon-sun {
@@ -408,7 +408,7 @@
          Hero
          --------------------------------------------------------------- */
       .hero {
-        padding: 56px 0;
+        padding: 48px 0;
         background: var(--sunken);
       }
 
@@ -554,7 +554,7 @@
          --------------------------------------------------------------- */
       /* Sections are told apart by alternating bands, not borders. */
       .section {
-        padding: 60px 0;
+        padding: 44px 0 36px;
       }
 
       .section-tint {
@@ -563,7 +563,7 @@
 
       /* Centred: a short title, a small rule, one line of context. */
       .section-heading {
-        margin-bottom: 34px;
+        margin-bottom: 18px;
         text-align: center;
       }
 
@@ -571,7 +571,7 @@
         display: block;
         width: 36px;
         height: 2px;
-        margin: 12px auto 14px;
+        margin: 10px auto 6px;
         background: var(--ink);
         content: "";
       }
@@ -694,7 +694,7 @@
         display: grid;
         grid-row: span 2;
         grid-template-rows: subgrid;
-        scroll-margin-top: 90px;
+        scroll-margin-top: 14px;
       }
 
       .theme-col-head {
@@ -1023,7 +1023,7 @@
          Contact / footer (same as main site)
          --------------------------------------------------------------- */
       .contact-panel {
-        padding: 56px 0;
+        padding: 44px 0;
         border-top: 1px solid var(--line);
         background: var(--panel);
         color: var(--on-panel);
@@ -1031,6 +1031,7 @@
       }
 
       .contact-panel h2 {
+        text-wrap: balance;
         max-width: 720px;
         color: var(--on-panel);
         margin: 0 auto 12px;
@@ -1077,14 +1078,9 @@
       }
 
       .footer-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px 25px;
-      }
-
-      footer a {
-        color: rgba(255, 255, 255, 0.78);
+        display: grid;
+        gap: 4px;
+        text-align: center;
       }
 
       /* ---------------------------------------------------------------
@@ -1154,7 +1150,7 @@
 
         .nav-links {
           position: absolute;
-          top: 70px;
+          top: 50px;
           right: 20px;
           left: 20px;
           display: none;
@@ -1224,7 +1220,7 @@
 
         .brand {
           gap: 10px;
-          font-size: 1.15rem;
+          font-size: 1.1rem;
           white-space: nowrap;
         }
 
@@ -1233,11 +1229,11 @@
         }
 
         .hero {
-          padding: 36px 0;
+          padding: 28px 0;
         }
 
         .section {
-          padding: 44px 0;
+          padding: 32px 0 24px;
         }
       }
     </style>
@@ -1413,12 +1409,12 @@
             <div>
               <h2>Themes</h2>
               <!-- <p class="section-lead">Three themes, one lifecycle.</p> -->
-              <p class="section-intro">
+              <!-- <p class="section-intro">
                 The work runs in three themes. Together they follow emerging technologies
                 through the DUSIET lifecycle, from diffusion and use to societal
                 impacts, and each brings together published papers, flagship
                 series, and current projects.
-              </p>
+              </p> -->
             </div>
           </div>
 
@@ -1819,7 +1815,7 @@
 
       <section class="contact-panel" id="contact">
         <div class="container reveal">
-          <div class="section-kicker">Collaborate</div>
+          <!-- <div class="section-kicker">Collaborate</div> -->
           <h2>Working on an emerging technology and its consequences?</h2>
           <p>
             I welcome conversations about collaboration, data, and comparative work
@@ -1838,8 +1834,8 @@
 
     <footer>
       <div class="container footer-inner">
-        <span>© <span id="year"></span> Zhicong Chen · The DUSIET Project</span>
-        <a href="https://zhicongchen.github.io/">← Back to zhicongchen.github.io</a>
+        <span>The DUSIET Project</span>
+        <span>© <span id="year"></span> Zhicong Chen</span>
       </div>
     </footer>
 

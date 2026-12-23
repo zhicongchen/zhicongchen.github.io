@@ -144,7 +144,7 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 82px;
+        scroll-padding-top: 62px;
       }
 
       body {
@@ -187,7 +187,7 @@
       h1 {
         margin-bottom: 14px;
         font-family: var(--sans);
-        font-size: 2.6rem;
+        font-size: 2.4rem;
         font-weight: 300;
         letter-spacing: -0.02em;
         line-height: 1.15;
@@ -262,7 +262,7 @@
 
       .nav {
         display: flex;
-        min-height: 70px;
+        min-height: 50px;
         align-items: center;
         justify-content: space-between;
         gap: 24px;
@@ -271,9 +271,9 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         font-family: var(--sans);
-        font-size: 1.4rem;
+        font-size: 1.15rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         text-decoration: none;
@@ -281,19 +281,19 @@
 
       .brand-mark {
         display: grid;
-        width: 32px;
-        height: 32px;
+        width: 26px;
+        height: 26px;
         place-items: center;
         border: 1px solid var(--ink);
         border-radius: 50%;
         font-family: var(--mono);
-        font-size: 0.72rem;
+        font-size: 0.62rem;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 25px;
+        gap: 22px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -302,7 +302,7 @@
       .nav-links a {
         color: var(--muted);
         font-family: var(--sans);
-        font-size: 1.1rem;
+        font-size: 0.9rem;
         font-weight: 700;
         letter-spacing: 0.015em;
         text-decoration: none;
@@ -321,8 +321,8 @@
 
       .theme-toggle {
         display: grid;
-        width: 34px;
-        height: 34px;
+        width: 28px;
+        height: 28px;
         padding: 0;
         place-items: center;
         border: 1px solid var(--line);
@@ -343,8 +343,8 @@
       }
 
       .theme-toggle svg {
-        width: 17px;
-        height: 17px;
+        width: 14px;
+        height: 14px;
       }
 
       /* Show the icon for the theme you would switch to. */
@@ -384,15 +384,15 @@
          Hero
          --------------------------------------------------------------- */
       .hero {
-        padding: 56px 0;
+        padding: 48px 0;
         background: var(--sunken);
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: 250px minmax(0, 1fr);
+        grid-template-columns: 220px minmax(0, 1fr);
         align-items: center;
-        gap: 56px;
+        gap: 48px;
       }
 
       .hero-kicker {
@@ -408,7 +408,7 @@
       .hero-keywords {
         display: flex;
         flex-wrap: wrap;
-        margin: 0 0 18px;
+        margin: 0 0 14px;
         padding: 0;
         list-style: none;
         color: var(--muted);
@@ -432,7 +432,7 @@
 
 
       .hero-lede {
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         font-size: 1.125rem;
         line-height: 1.6;
       }
@@ -440,10 +440,10 @@
       .hero-bio {
         display: grid;
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 12px;
         color: var(--ink-soft);
         font-size: 1rem;
-        line-height: 1.7;
+        line-height: 1.65;
       }
 
       .hero-bio p {
@@ -512,8 +512,10 @@
         color: inherit;
       }
 
+      /* A softer grey than the text; hover darkens it. */
       .button.primary {
-        background: var(--ink);
+        border-color: var(--accent-dark);
+        background: var(--accent-dark);
         color: var(--on-dark);
       }
 
@@ -669,7 +671,7 @@
          --------------------------------------------------------------- */
       /* Sections are told apart by alternating bands, not borders. */
       .section {
-        padding: 60px 0;
+        padding: 44px 0 36px;
       }
 
       .section-tint {
@@ -678,7 +680,7 @@
 
       /* Centred: a short title, a small rule, one line of context. */
       .section-heading {
-        margin-bottom: 34px;
+        margin-bottom: 18px;
         text-align: center;
       }
 
@@ -686,7 +688,7 @@
         display: block;
         width: 36px;
         height: 2px;
-        margin: 12px auto 14px;
+        margin: 10px auto 6px;
         background: var(--ink);
         content: "";
       }
@@ -712,6 +714,26 @@
       .section-heading h2 + .section-intro {
         color: var(--ink);
         font-size: 1.05rem;
+      }
+
+      /* A link on its own under a title: extra room above, so its
+         underline does not crowd the title's rule. */
+      .section-link {
+        margin: 14px 0 24px;
+        line-height: 1.4;
+      }
+
+      .section-link a,
+      .section-intro a {
+        text-decoration: underline;
+        text-decoration-color: var(--accent-tint);
+        text-underline-offset: 0.22em;
+        transition: text-decoration-color 150ms ease;
+      }
+
+      .section-link a:hover,
+      .section-intro a:hover {
+        text-decoration-color: var(--ink);
       }
 
       .section-intro + .section-intro {
@@ -797,7 +819,7 @@
 
 
       .map-hint {
-        margin-bottom: 14px;
+        margin: 14px 0 2px;
         color: var(--muted);
         font-size: 0.875rem;
         text-align: center;
@@ -805,16 +827,24 @@
 
       .map-credit {
         margin: 0;
+        line-height: 21px;
+        text-align: right;
         color: var(--muted);
         font-size: 0.8rem;
+      }
+
+      /* Beside the map's key, unless the key already has the
+         Map / Timeline switch on that side (narrow screens). */
+      .map-block:not(:has(.rmap-views)) [data-research-map] + .map-credit {
+        margin-top: -33px;
       }
 
       .method-strip {
         display: grid;
         grid-template-columns: 250px minmax(0, 1fr);
         gap: 12px 40px;
-        margin-top: 32px;
-        padding-top: 24px;
+        margin-top: 28px;
+        padding-top: 28px;
         border-top: 1px solid var(--line);
       }
 
@@ -841,7 +871,7 @@
          Publications
          --------------------------------------------------------------- */
       .pub-group + .pub-group {
-        margin-top: 44px;
+        margin-top: 36px;
       }
 
       .pub-group-label {
@@ -1322,7 +1352,7 @@
          Contact / footer
          --------------------------------------------------------------- */
       .contact-panel {
-        padding: 56px 0;
+        padding: 44px 0;
         border-top: 1px solid var(--line);
         background: var(--panel);
         color: var(--on-panel);
@@ -1330,6 +1360,7 @@
       }
 
       .contact-panel h2 {
+        text-wrap: balance;
         max-width: 720px;
         margin-inline: auto;
         color: var(--on-panel);
@@ -1337,6 +1368,7 @@
       }
 
       .contact-panel .section-kicker {
+        margin-bottom: 6px;
         color: var(--on-panel);
       }
 
@@ -1369,9 +1401,9 @@
       }
 
       .footer-inner {
-        display: flex;
-        justify-content: flex-start;
-        gap: 25px;
+        display: grid;
+        gap: 4px;
+        text-align: center;
       }
 
       /* ---------------------------------------------------------------
@@ -1426,7 +1458,7 @@
 
         .nav-links {
           position: absolute;
-          top: 70px;
+          top: 50px;
           right: 20px;
           left: 20px;
           display: none;
@@ -1517,7 +1549,7 @@
 
         .brand {
           gap: 10px;
-          font-size: 1.15rem;
+          font-size: 1.1rem;
           white-space: nowrap;
         }
 
@@ -1525,16 +1557,20 @@
           gap: 14px;
         }
 
+        .hero-grid {
+          gap: 14px;
+        }
+
         .portrait-wrap {
-          margin-bottom: 8px;
+          margin-bottom: 0;
         }
 
         .hero {
-          padding: 36px 0;
+          padding: 28px 0;
         }
 
         .section {
-          padding: 44px 0;
+          padding: 32px 0 24px;
         }
 
         .method-strip,
@@ -1561,10 +1597,6 @@
 
         .timeline li {
           grid-template-columns: 78px 1fr;
-        }
-
-        .footer-inner {
-          display: grid;
         }
       }
     </style>
@@ -1617,13 +1649,13 @@
         <div class="container hero-grid">
           <div class="hero-main">
             <h1>Zhicong <b>Chen</b></h1>
-            <ul class="hero-keywords" aria-label="Research keywords">
+            <!-- <ul class="hero-keywords" aria-label="Research keywords">
               <li>Emerging technologies</li>
               <li>AI & Society</li>
               <li aria-hidden="true" class="kw-break" role="presentation"></li>
               <li>Platform governance</li>
               <li>Political communication</li>
-            </ul>
+            </ul> -->
             <p class="hero-lede">
               I use computational methods to study the <a href="research.html">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to AI systems, to inform their governance.
             </p>
@@ -1647,7 +1679,7 @@
                   >National University of Singapore (NUS)</a
                 >. Before joining NUS, I served as an Assistant Professor at the School of Journalism and Communication, Nanjing University (2022–2025).
               </p>
-              <p>
+              <!-- <p>
                 I earned my Ph.D. in Communication from the
                 <a
                   href="https://www.cityu.edu.hk/com/"
@@ -1672,10 +1704,8 @@
                   rel="noreferrer"
                   target="_blank"
                   >Prof. Jonathan J. H. Zhu</a> (ICA Fellow, 2018) that has played a key role in establishing the field of computational communication research across the region since 2016.
-              </p>
-              <p>
-                <!-- I also hold an M.A. in Communication from Nanjing University (2018) and a B.Eng. in Software Engineering from Nanjing University of Posts and Telecommunications (2016). -->
-              </p>
+              </p> -->
+              <!-- <p>I also hold an M.A. in Communication from Nanjing University (2018) and a B.Eng. in Software Engineering from Nanjing University of Posts and Telecommunications (2016).</p> -->
             </div>
             <ul class="hero-links">
               <li><a href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&st=krshp72y&e=3&dl=0" rel="noreferrer" target="_blank">CV</a></li>
@@ -1755,19 +1785,17 @@
       </section>
       <section class="section" id="research">
         <div class="container">
-          <div class="section-heading reveal">
+          <div class="section-heading">
             <div>
               <h2>Research</h2>
               <p class="section-intro">Three themes on emerging technologies and society.</p>
+              <p class="section-link"><a href="research.html">Explore the DUSIET project</a></p>
               <!-- <p class="section-intro">
                 My work connects communication theory with computational methods to study 
                 how emerging technologies constrain visibility, enable participation, 
                 reorganize social relationships, and shape collective understandings over time. 
                 The full framework, all current projects, and where the agenda goes next are on the DUSIET project page.
               </p> -->
-              <div style="margin-top: 18px">
-                <a class="button primary" href="research.html">Explore the DUSIET project →</a>
-              </div>
             </div>
           </div>
           <!-- Theme A, B, C cards: hidden, the research map shows the themes
@@ -1796,14 +1824,14 @@
           </div>
           -->
           <!-- Shown by map.js once the papers have loaded from the research page -->
-          <div class="map-block reveal" id="research-map" hidden>
-            <p class="map-hint">Each dot is a paper. Point at one to see related work, or select it for details. Select a theme to show only its papers.</p>
+          <div class="map-block" id="research-map" hidden>
             <div data-research-map="research.html"></div>
+            <!-- <p class="map-hint">Each dot is a paper. Point at one to see related work, or select it for details. Select a theme to show only its papers.</p> -->
             <p class="map-credit">Made with <a href="https://github.com/xuyiqing/research-map" rel="noreferrer" target="_blank">research-map</a> in JavaScript · Inspired by <a href="https://yiqingxu.org" rel="noreferrer" target="_blank">Yiqing Xu</a>.</p>
           </div>
           <script defer src="research-map/map.js"></script>
 
-          <div class="method-strip reveal">
+          <!-- <div class="method-strip reveal">
             <h3>Computational Foundations</h3>
             <ul class="method-list">
               <li>Natural language processing</li>
@@ -1813,7 +1841,7 @@
               <li>Digital traces and big data analytics</li>
               <li>Multilevel analysis</li>
             </ul>
-          </div>
+          </div> -->
         </div>
       </section>
       <section class="section section-tint" id="work">
@@ -2199,9 +2227,9 @@
           </div>
         </div>
       </section>
+      <!-- Contact block: hidden, the same links are in the intro
       <section class="contact-panel" id="contact">
         <div class="container reveal">
-          <div class="section-kicker">Contact</div>
           <h2>
             Research conversations, collaborations, and teaching exchanges are welcome.
           </h2>
@@ -2251,9 +2279,11 @@
           </div>
         </div>
       </section>
+      -->
     </main>
     <footer>
       <div class="container footer-inner">
+        <span>Updated December 2026</span>
         <span>© <span id="year"></span> Zhicong Chen</span>
       </div>
     </footer>
