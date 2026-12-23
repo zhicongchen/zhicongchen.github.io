@@ -392,7 +392,7 @@
         display: grid;
         grid-template-columns: 220px minmax(0, 1fr);
         align-items: center;
-        gap: 48px;
+        gap: clamp(48px, 8vw, 104px);
       }
 
       .hero-kicker {
@@ -1180,63 +1180,16 @@
       /* ---------------------------------------------------------------
          Teaching
          --------------------------------------------------------------- */
-      .teaching-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        gap: 56px;
-      }
-
-
-
-      .teaching-feature h3 {
-        margin-bottom: 10px;
-      }
-
-      .teaching-feature p {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
       .teaching-footer {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        margin-top: 22px;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+        gap: 14px 24px;
+        margin-top: 40px;
       }
 
       .teaching-stat {
         padding-top: 13px;
         border-top: 1px solid var(--line);
-      }
-
-      .teaching-stat-wide {
-        grid-column: 1 / -1;
-      }
-
-      .teaching-block {
-        margin-top: 34px;
-      }
-
-      .teaching-principles {
-        display: grid;
-        gap: 18px;
-        margin: 16px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .teaching-principles li {
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.55;
-      }
-
-      .teaching-principles strong {
-        display: block;
-        margin-bottom: 2px;
-        color: var(--ink);
-        font-family: var(--sans);
-        font-size: 1rem;
       }
 
       .teaching-stat strong {
@@ -1253,14 +1206,10 @@
         line-height: 1.45;
       }
 
-      .teaching-stack {
-        align-self: start;
-      }
-
-      /* One course per row: when and where on the left, what on the right. */
+      /* One course per row: icon, what, then when and where on the right. */
       .teaching-card {
         display: grid;
-        grid-template-columns: 150px minmax(0, 1fr);
+        grid-template-columns: clamp(44px, 6vw, 72px) minmax(0, 1fr) clamp(240px, 26vw, 320px);
         column-gap: 24px;
         padding: 16px 0;
         border-bottom: 1px solid var(--line);
@@ -1278,9 +1227,19 @@
         grid-column: 2;
       }
 
+      .teaching-card > .course-icon {
+        grid-row: 1 / span 3;
+        grid-column: 1;
+        justify-self: center;
+        width: 44px;
+        height: 44px;
+        color: var(--muted);
+      }
+
       .course-topline {
         display: grid;
         grid-row: 1 / span 3;
+        grid-column: 3;
         align-content: start;
         color: var(--muted);
         font-size: 0.875rem;
@@ -1473,10 +1432,14 @@
         }
 
         .hero-grid,
-        .teaching-layout,
         .about-grid {
           grid-template-columns: 1fr;
           gap: 28px;
+        }
+
+        .teaching-footer {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 28px;
         }
 
         /* Let the photo and the education list place themselves: a small
@@ -1583,16 +1546,14 @@
         }
 
         .teaching-card {
-          grid-template-columns: 1fr;
+          grid-template-columns: 44px minmax(0, 1fr);
+          column-gap: 14px;
           row-gap: 6px;
-        }
-
-        .teaching-card > :not(.course-topline) {
-          grid-column: 1;
         }
 
         .course-topline {
           grid-row: auto;
+          grid-column: 2;
         }
 
         .timeline li {
@@ -2010,154 +1971,127 @@
               </p> -->
             </div>
           </div>
-          <div class="teaching-layout">
-            <article class="teaching-feature reveal">
-              <h3>
-                Computation becomes meaningful when students question its
-                assumptions.
-              </h3>
+          <div class="teaching-stack">
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3.5 3.5L16 13l5 5"/></svg>
+              <div class="course-topline">
+                <span>Spring 2027 (Scheduled)</span
+                ><span>Undergraduate · NUS</span><span class="course-role">Course Coordinator & Co-Instructor</span>
+              </div>
+              <h3>Introduction to Visual Cultural Analytics</h3>
               <p>
-                I design courses that move from code comprehension to analytical
-                judgment: students learn how data are produced, how models
-                encode choices, how evidence should be communicated, and where
-                computational conclusions can fail.
+                Mixed-method visual research with content analysis, machine
+                learning, image features, clustering, and AI-assisted
+                annotation.
               </p>
-              <div class="teaching-footer">
-                <div class="teaching-stat teaching-stat-wide">
-                  <strong>Undergraduate + Graduate</strong>
-                  <span>course levels</span>
-                </div>
-                <div class="teaching-stat">
-                  <strong>300+</strong>
-                  <span>students taught across undergraduate and graduate courses</span>
-                </div>
-                <div class="teaching-stat">
-                  <strong>3</strong>
-                  <span>top universities across Asia</span>
-                </div>
-                <div class="teaching-stat">
-                  <strong>4 years</strong>
-                  <span>independent instructor</span>
-                </div>
-                <div class="teaching-stat">
-                  <strong>R + Python</strong>
-                  <span>programming ecosystems</span>
-                </div>
-              </div>
-              <div class="teaching-block">
-                <div class="section-kicker">Teaching philosophy</div>
-                <ul class="teaching-principles">
-                  <li>
-                    <strong>Teach less, learn more.</strong>
-                    I talk less so students do more. Class time goes to live coding, debugging, and defending choices, not to covering every slide. Many students write their first line of code in my class, and they learn it by doing, not by watching.
-                  </li>
-                  <li>
-                    <strong>A small core, mastered.</strong>
-                    Instead of surveying every package and method, students master a few workflows deeply enough to teach themselves the rest. Templates and annotated notebooks lower the barrier; optional extensions stretch advanced learners.
-                  </li>
-                  <li>
-                    <strong>Fewer measures, stronger arguments.</strong>
-                    One validated metric beats ten convenient ones. Students defend each measure against alternative explanations (an engagement count may signal attention, endorsement, or outrage) and ask who is missing from their data and whether a finding would hold elsewhere.
-                  </li>
-                  <li>
-                    <strong>Less automation, more judgment.</strong>
-                    Students first sketch an analysis on their own, then ask an AI assistant to attempt the same task, and compare the two: what the AI did better, what it missed, and what only they can judge.
-                  </li>
-                </ul>
-              </div>
             </article>
-            <div class="teaching-stack">
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Spring 2027 (Scheduled)</span
-                  ><span>Undergraduate · NUS</span><span class="course-role">Course Coordinator & Co-Instructor</span>
-                </div>
-                <h3>Introduction to Visual Cultural Analytics</h3>
-                <p>
-                  Mixed-method visual research with content analysis, machine
-                  learning, image features, clustering, and AI-assisted
-                  annotation.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Fall 2026</span><span>Graduate · NUS</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Coding for Communicators</h3>
-                <p>
-                  R programming, data wrangling, visualization, modeling, web
-                  data, reproducible reporting, and responsible interpretation.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Fall 2025</span><span>Graduate · NUS</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Introduction to Applied Social Media Analytics</h3>
-                <p>
-                  Social media data collection, text and network analysis,
-                  visualization, and ethical analytics with Python.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Spring 2025</span><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Data Visualization</h3>
-                <p>
-                  Principles and practice of visual analysis, statistical
-                  graphics, interactive communication, and the critical
-                  evaluation of data-driven claims.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Spring 2024, 2025</span><span>Graduate · NJU</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Text as Data</h3>
-                <p>
-                  Computational text analysis covering corpus construction,
-                  preprocessing, representation, supervised and unsupervised
-                  methods, and substantive interpretation.
-                </p>
-              </article>              
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Fall 2023, 2024</span
-                  ><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Data Journalism</h3>
-                <p>
-                  Data acquisition, cleaning, analysis, visualization, and
-                  narrative design for evidence-based journalism and public
-                  communication.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Spring 2024</span><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
-                </div>
-                <h3>Introduction to Python</h3>
-                <p>
-                  Programming fundamentals, structured data, web data
-                  collection, text processing, automation, and reproducible
-                  research workflows.
-                </p>
-              </article>
-              <article class="teaching-card reveal">
-                <div class="course-topline">
-                  <span>Spring 2019</span
-                  ><span>Graduate · CityU</span><span class="course-role">Teaching Assistant</span>
-                </div>
-                <h3>Media Data Analytics</h3>
-                <p>
-                  Media data analysis and visualization across numeric,
-                  text, and visual data, with computational methods and
-                  predictive modeling. 
-                </p>
-                <p><a href="https://zhicongchen.github.io/media-data-analytics-tutorials/" rel="noreferrer" target="_blank">Tutorials ↗</a></p>
-              </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+              <div class="course-topline">
+                <span>Fall 2026</span><span>Graduate · NUS</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Coding for Communicators</h3>
+              <p>
+                R programming, data wrangling, visualization, modeling, web
+                data, reproducible reporting, and responsible interpretation.
+              </p>
+            </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.1-4.1M8.2 13.2l7.1 4.1"/></svg>
+              <div class="course-topline">
+                <span>Fall 2025</span><span>Graduate · NUS</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Introduction to Applied Social Media Analytics</h3>
+              <p>
+                Social media data collection, text and network analysis,
+                visualization, and ethical analytics with Python.
+              </p>
+            </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17M8 16.5v-4M12.5 16.5v-9M17 16.5v-6"/></svg>
+              <div class="course-topline">
+                <span>Spring 2025</span><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Data Visualization</h3>
+              <p>
+                Principles and practice of visual analysis, statistical
+                graphics, interactive communication, and the critical
+                evaluation of data-driven claims.
+              </p>
+            </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8.5 12.5h7M8.5 16.5h5"/></svg>
+              <div class="course-topline">
+                <span>Spring 2024, 2025</span><span>Graduate · NJU</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Text as Data</h3>
+              <p>
+                Computational text analysis covering corpus construction,
+                preprocessing, representation, supervised and unsupervised
+                methods, and substantive interpretation.
+              </p>
+            </article>              
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v13a2 2 0 0 0 2 2h14M6.5 8h7M6.5 12h7M6.5 16h4"/></svg>
+              <div class="course-topline">
+                <span>Fall 2023, 2024</span
+                ><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Data Journalism</h3>
+              <p>
+                Data acquisition, cleaning, analysis, visualization, and
+                narrative design for evidence-based journalism and public
+                communication.
+              </p>
+            </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg>
+              <div class="course-topline">
+                <span>Spring 2024</span><span>Undergraduate · NJU</span><span class="course-role">Instructor</span>
+              </div>
+              <h3>Introduction to Python</h3>
+              <p>
+                Programming fundamentals, structured data, web data
+                collection, text processing, automation, and reproducible
+                research workflows.
+              </p>
+            </article>
+            <article class="teaching-card reveal">
+              <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 8.5v7l6-3.5z"/></svg>
+              <div class="course-topline">
+                <span>Spring 2019</span
+                ><span>Graduate · CityU</span><span class="course-role">Teaching Assistant</span>
+              </div>
+              <h3>Media Data Analytics</h3>
+              <p>
+                Media data analysis and visualization across numeric,
+                text, and visual data, with computational methods and
+                predictive modeling. 
+              </p>
+              <p><a href="https://zhicongchen.github.io/media-data-analytics-tutorials/" rel="noreferrer" target="_blank">Tutorials ↗</a></p>
+            </article>
+          </div>
+          <div class="teaching-footer reveal">
+            <div class="teaching-stat">
+              <strong>Undergraduate + Graduate</strong>
+              <span>course levels</span>
             </div>
+            <div class="teaching-stat">
+              <strong>300+</strong>
+              <span>students taught across undergraduate and graduate courses</span>
+            </div>
+            <div class="teaching-stat">
+              <strong>3</strong>
+              <span>top universities across Asia</span>
+            </div>
+            <div class="teaching-stat">
+              <strong>4 years</strong>
+              <span>independent instructor</span>
+            </div>
+            <!-- <div class="teaching-stat">
+              <strong>R + Python</strong>
+              <span>programming ecosystems</span>
+            </div> -->
           </div>
         </div>
       </section>
@@ -2165,7 +2099,7 @@
         <div class="container">
           <div class="section-heading reveal">
             <div>
-              <h2>Academic service</h2>
+              <h2>Service</h2>
               <p class="section-intro">Contributing to the communities that make scholarship possible.</p>
               <!-- <p class="section-intro">
                 My service spans peer review, conference evaluation, student
@@ -2176,7 +2110,7 @@
           </div>
           <div class="service-grid">
             <article class="service-card reveal">
-              <h3><span class="number">12+</span>Journal reviewing</h3>
+              <h3>Journal reviewers</h3>
               <p>
                 Reviewer for journals including
                 <em>New Media &amp; Society</em>,
@@ -2192,7 +2126,7 @@
               </p>
             </article>
             <article class="service-card reveal">
-              <h3><span class="number">4</span>Conference communities</h3>
+              <h3>Conference communities</h3>
               <ul class="clean-list">
                 <li>
                   International Conference on Computational Social Science (IC2S2)
