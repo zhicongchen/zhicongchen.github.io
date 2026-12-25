@@ -299,18 +299,29 @@
         list-style: none;
       }
 
+      /* As tall as the bar, so the current section's line sits on its top edge. */
       .nav-links a {
+        display: flex;
+        height: 50px;
+        align-items: center;
+        border: solid transparent;
+        border-width: 2px 0;
         color: var(--muted);
         font-family: var(--sans);
         font-size: 0.9rem;
         font-weight: 700;
         letter-spacing: 0.015em;
         text-decoration: none;
+        transition: color 150ms ease, border-color 150ms ease;
       }
 
       .nav-links a:hover,
       .nav-links a.active {
         color: var(--ink);
+      }
+
+      .nav-links a.active {
+        border-top-color: var(--ink);
       }
 
       .nav-end {
@@ -1433,6 +1444,17 @@
           display: grid;
         }
 
+        /* In the open menu the line runs down the side instead. */
+        .nav-links a {
+          height: auto;
+          padding-left: 12px;
+          border-width: 0 0 0 2px;
+        }
+
+        .nav-links a.active {
+          border-left-color: var(--ink);
+        }
+
         .hero-grid,
         .about-grid {
           grid-template-columns: 1fr;
@@ -1586,7 +1608,7 @@
         </a>
         <div class="nav-end">
           <ul class="nav-links" id="nav-links">
-            <li><a href="#research">Research</a></li>
+            <li><a class="active" href="#research">Research</a></li>
             <li><a href="#work">Publications</a></li>
             <li><a href="#teaching">Teaching</a></li>
             <li><a href="#service">Service</a></li>
@@ -2229,7 +2251,6 @@
       const menuButton = document.getElementById("menu-button");
       const navLinks = document.getElementById("nav-links");
       const navAnchors = [...document.querySelectorAll(".nav-links a")];
-      const sections = [...document.querySelectorAll("main section[id]")];
 
       window.addEventListener(
         "scroll",
@@ -2330,23 +2351,26 @@
         }
       });
 
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              navAnchors.forEach((anchor) => {
-                anchor.classList.toggle(
-                  "active",
-                  anchor.getAttribute("href") === `#${entry.target.id}`,
-                );
-              });
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -58% 0px", threshold: 0 },
-      );
-
-      sections.forEach((section) => sectionObserver.observe(section));
+      // The tab of the section being read: the last one whose top has passed
+      // 40% of the window. The first tab covers the intro, and the last one
+      // the end of the page.
+      const tabs = navAnchors
+        .map((anchor) => ({ anchor, section: document.getElementById(anchor.hash.slice(1)) }))
+        .filter((tab) => tab.section);
+      const markTab = () => {
+        const line = window.innerHeight * 0.4;
+        const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+        let current = tabs[0];
+        tabs.forEach((tab) => {
+          if (atEnd || tab.section.getBoundingClientRect().top <= line) current = tab;
+        });
+        tabs.forEach((tab) => tab.anchor.classList.toggle("active", tab === current));
+      };
+      window.addEventListener("scroll", markTab, { passive: true });
+      window.addEventListener("resize", markTab);
+      window.addEventListener("load", markTab);
+      if (window.ResizeObserver) new ResizeObserver(markTab).observe(document.body);
+      markTab();
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
   </body>
