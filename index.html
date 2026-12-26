@@ -32,6 +32,10 @@
         if (saved === "light" || saved === "dark") {
           document.documentElement.dataset.theme = saved;
         }
+        // The same for the language of the intro.
+        if (localStorage.getItem("intro-lang") === "zh") {
+          document.documentElement.dataset.intro = "zh";
+        }
       } catch (e) {}
     </script>
     <title>Zhicong Chen — Computational Social Scientist</title>
@@ -442,6 +446,58 @@
       }
 
 
+      /* English / Chinese switch for the intro. Both versions share one
+         grid cell, so the page does not jump when they swap. */
+      .lang-switch {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+
+      .lang-switch button {
+        padding: 2px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+
+      .lang-switch button:hover {
+        color: var(--ink);
+      }
+
+      :root:not([data-intro="zh"]) .lang-switch [data-lang="en"],
+      :root[data-intro="zh"] .lang-switch [data-lang="zh"] {
+        border-color: var(--accent-tint);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .hero-stack {
+        display: grid;
+      }
+
+      .hero-lang {
+        min-width: 0;
+        grid-area: 1 / 1;
+      }
+
+      :root:not([data-intro="zh"]) .hero-zh,
+      :root[data-intro="zh"] .hero-en {
+        visibility: hidden;
+      }
+
+      .hero-zh {
+        font-family: "Quattrocento Sans", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        text-wrap: pretty;
+      }
+
       .hero-lede {
         margin-bottom: 12px;
         font-size: 1.125rem;
@@ -468,6 +524,11 @@
         text-decoration-color: var(--accent-tint);
         text-underline-offset: 0.22em;
         transition: color 150ms ease, text-decoration-color 150ms ease;
+      }
+
+      /* Chinese fonts draw the links' medium weight as bold. */
+      .hero-zh .hero-bio a {
+        font-weight: 400;
       }
 
       .hero-bio a:hover {
@@ -1489,6 +1550,16 @@
           text-align: center;
         }
 
+        .lang-switch {
+          justify-content: center;
+        }
+
+        /* One column: only the version on show takes up space. */
+        :root:not([data-intro="zh"]) .hero-zh,
+        :root[data-intro="zh"] .hero-en {
+          display: none;
+        }
+
         /* Centered header on narrow screens: photo, name, keywords. */
         .hero-main h1 {
           text-align: center;
@@ -1595,6 +1666,10 @@
           opacity: 1;
           transform: none;
         }
+
+        .lang-switch {
+          display: none;
+        }
       </style>
     </noscript>
   </head>
@@ -1637,6 +1712,12 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-main">
+            <div aria-label="Language of the introduction" class="lang-switch" role="group">
+              <button aria-pressed="true" data-lang="en" type="button">English</button>
+              <button aria-pressed="false" data-lang="zh" lang="zh-Hans" type="button">中文</button>
+            </div>
+            <div class="hero-stack">
+            <div class="hero-lang hero-en">
             <h1>Zhicong <b>Chen</b></h1>
             <!-- <ul class="hero-keywords" aria-label="Research keywords">
               <li>Emerging technologies</li>
@@ -1666,7 +1747,19 @@
                   rel="noreferrer"
                   target="_blank"
                   >National University of Singapore (NUS)</a
-                >. Before joining NUS, I served as an Assistant Professor at the School of Journalism and Communication, Nanjing University (2022–2025).
+                >. Before joining NUS, I served as an Assistant Professor at the School of Journalism and Communication, Nanjing University (2022–2025). In 2022, I earned my Ph.D. in Communication from
+                <a
+                  href="https://www.cityu.edu.hk/"
+                  rel="noreferrer"
+                  target="_blank"
+                  >City University of Hong Kong (CityUHK)</a
+                >, where I received interdisciplinary training at the
+                <a
+                  href="https://weblab.com.cityu.edu.hk/"
+                  rel="noreferrer"
+                  target="_blank"
+                  >Web Mining Lab</a
+                >.
               </p>
               <!-- <p>
                 I earned my Ph.D. in Communication from the
@@ -1695,6 +1788,20 @@
                   >Prof. Jonathan J. H. Zhu</a> (ICA Fellow, 2018) that has played a key role in establishing the field of computational communication research across the region since 2016.
               </p> -->
               <!-- <p>I also hold an M.A. in Communication from Nanjing University (2018) and a B.Eng. in Software Engineering from Nanjing University of Posts and Telecommunications (2016).</p> -->
+            </div>
+            </div>
+            <!-- Chinese version of the intro, shown by the switch above -->
+            <div class="hero-lang hero-zh" lang="zh-Hans">
+            <h1>Zhicong <b>Chen</b></h1>
+            <p class="hero-lede">
+              我运用计算方法研究<a href="research.html">新兴技术的扩散、使用与社会影响</a>，研究对象从匿名网络平台（俗称暗网）延伸到人工智能系统，希望为数字社会治理提供依据。
+            </p>
+            <div class="hero-bio">
+              <p>
+                我目前在<a href="https://www.nus.edu.sg/" rel="noreferrer" target="_blank">新加坡国立大学</a>（NUS）<a href="https://fass.nus.edu.sg/cnm/" rel="noreferrer" target="_blank">传播与新媒体系</a>（CNM）从事博士后研究。此前，我于2022至2025年任南京大学新闻传播学院助理研究员/助理教授。我于2022年获<a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">香港城市大学</a>（CityUHK）传播学博士学位，博士期间在<a href="https://weblab.com.cityu.edu.hk/" rel="noreferrer" target="_blank">互联网挖掘实验室</a>（Web Mining Lab）接受跨学科训练。
+              </p>
+            </div>
+            </div>
             </div>
             <ul class="hero-links">
               <li><a href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&st=krshp72y&e=3&dl=0" rel="noreferrer" target="_blank">CV</a></li>
@@ -2330,6 +2437,26 @@
       });
       systemDark.addEventListener("change", syncThemeUI);
       syncThemeUI();
+
+      // English / Chinese intro: the choice is kept for the next visit.
+      const langButtons = [...document.querySelectorAll(".lang-switch button")];
+      const syncIntroLang = () => {
+        const lang = root.dataset.intro || "en";
+        langButtons.forEach((button) =>
+          button.setAttribute("aria-pressed", String(button.dataset.lang === lang)),
+        );
+      };
+      langButtons.forEach((button) =>
+        button.addEventListener("click", () => {
+          if (button.dataset.lang === "zh") root.dataset.intro = "zh";
+          else delete root.dataset.intro;
+          syncIntroLang();
+          try {
+            localStorage.setItem("intro-lang", button.dataset.lang);
+          } catch (e) {}
+        }),
+      );
+      syncIntroLang();
 
       const revealObserver = new IntersectionObserver(
         (entries, observer) => {
