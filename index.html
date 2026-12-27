@@ -46,6 +46,15 @@
       href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
       rel="stylesheet"
     />
+    <!-- Sliced WOFF2 webfont for 全字庫正楷體 (TW-Kai) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/@xiao-xue-seng/tw-kai-aligned-punct@1.0.3/result.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@xiao-xue-seng/tw-kai-aligned@1.0.3/index.min.css"
+      rel="stylesheet"
+    />
     <style>
       /* ---------------------------------------------------------------
          Design tokens
@@ -493,9 +502,24 @@
       }
 
       .hero-zh {
-        font-family: "Quattrocento Sans", "PingFang SC", "Hiragino Sans GB",
-          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        font-family: "Quattrocento Sans", "TW-Kai-Aligned Punct",
+          "TW-Kai-Aligned", "TW-Kai", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", serif;
         text-wrap: pretty;
+      }
+
+      .hero-zh h1 {
+        font-family: "Quattrocento Sans", "TW-Kai-Aligned Punct",
+          "TW-Kai-Aligned", "TW-Kai", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", serif;
+      }
+
+      .hero-name-zh {
+        margin-left: 0.25em;
+        color: var(--muted);
+        font-size: 0.72em;
+        font-weight: 400;
+        letter-spacing: 0.04em;
       }
 
       .hero-lede {
@@ -1792,13 +1816,13 @@
             </div>
             <!-- Chinese version of the intro, shown by the switch above -->
             <div class="hero-lang hero-zh" lang="zh-Hans">
-            <h1>Zhicong <b>Chen</b></h1>
+            <h1>Zhicong <b>Chen</b> <span class="hero-name-zh">陈志聪</span></h1>
             <p class="hero-lede">
               我运用计算方法研究<a href="research.html">新兴技术的扩散、使用与社会影响</a>，研究对象从匿名网络平台（俗称暗网）延伸到人工智能系统，希望为数字社会治理提供依据。
             </p>
             <div class="hero-bio">
               <p>
-                我目前在<a href="https://www.nus.edu.sg/" rel="noreferrer" target="_blank">新加坡国立大学</a>（NUS）<a href="https://fass.nus.edu.sg/cnm/" rel="noreferrer" target="_blank">传播与新媒体系</a>（CNM）从事博士后研究。此前，我于2022至2025年任南京大学新闻传播学院助理研究员/助理教授。我于2022年获<a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">香港城市大学</a>（CityUHK）传播学博士学位，博士期间在<a href="https://weblab.com.cityu.edu.hk/" rel="noreferrer" target="_blank">互联网挖掘实验室</a>（Web Mining Lab）接受跨学科训练。
+                我目前在<a href="https://www.nus.edu.sg/" rel="noreferrer" target="_blank">新加坡国立大学</a>（NUS）<a href="https://fass.nus.edu.sg/cnm/" rel="noreferrer" target="_blank">传播与新媒体系</a>（CNM）从事博士后教研工作，此前曾任南京大学新闻传播学院助理研究员/助理教授。2022年获<a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">香港城市大学</a>（CityUHK）传播学博士学位，期间于<a href="https://weblab.com.cityu.edu.hk/" rel="noreferrer" target="_blank">互联网挖掘实验室</a>（Web Mining Lab）接受跨学科研究训练。
               </p>
             </div>
             </div>
