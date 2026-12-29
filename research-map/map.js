@@ -36,7 +36,7 @@
     // id: the theme column's id on the page; name: its short name on the map
     themes: [
       { id: "theme-a", name: "Emerging technologies and AI" },
-      { id: "theme-b", name: "Hidden spaces and platform harms" },
+      { id: "theme-b", name: "Hidden spaces and online safety" },
       { id: "theme-c", name: "Cultural change and legitimacy" },
     ],
 
