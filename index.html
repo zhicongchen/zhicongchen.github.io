@@ -9,8 +9,8 @@
       name="description"
     />
     <meta content="Zhicong Chen" name="author" />
-    <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" />
-    <meta content="#0e0e10" media="(prefers-color-scheme: dark)" name="theme-color" />
+    <meta content="#f7f9fc" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#0a1422" media="(prefers-color-scheme: dark)" name="theme-color" />
     <meta
       content="Zhicong Chen — Computational Social Scientist"
       property="og:title"
@@ -57,38 +57,50 @@
     />
     <style>
       /* ---------------------------------------------------------------
-         Design tokens
-         Swap the five values under "Palette" to re-theme the whole page.
+         Design tokens — NUS Blue & gradient ramp
+         Official NUS Blue: #003D7C (Pantone 294 C)
          --------------------------------------------------------------- */
       :root {
-        /* Palette — monochrome */
+        /* Gradient interpolation space (progressive enhancement) */
+        --in-oklab: ;
+        --in-oklch: ;
+
+        /* Palette — NUS Blue family */
         --paper: #ffffff;
         --surface: #ffffff;
-        --ink: #111111;
-        --accent: #111111;
+        --ink: #0c2038;
+        --accent: #003d7c;
+        --accent-mid: #1a5a9e;
+        --accent-light: #2e72b5;
+        --accent-deep: #00264f;
         --on-dark: #ffffff;
 
-        /* Derived from the palette.
-           With no hue, links are told apart by weight and underline;
-           hover fades them to grey. */
-        --ink-soft: #333333;
-        --muted: #666666;
-        --line: rgba(0, 0, 0, 0.13);
-        --sunken: #f5f5f5;
-        --accent-text: #111111;
-        --accent-dark: #555555;
-        --accent-tint: rgba(0, 0, 0, 0.3);
-        --accent-wash: transparent;
+        /* Derived tokens */
+        --ink-soft: #253c56;
+        --muted: #4e6279;
+        --line: rgba(0, 61, 124, 0.14);
+        --sunken: #f0f4f9;
+        --accent-text: #003d7c;
+        --accent-dark: #00264f;
+        --accent-tint: rgba(0, 61, 124, 0.34);
+        --accent-wash: #e4edf7;
         --accent-on-dark: #ffffff;
-        --shadow: 0 24px 70px rgba(0, 0, 0, 0.07);
+        --shadow: 0 24px 70px rgba(0, 38, 79, 0.1);
+
+        /* NUS Blue gradients */
+        --nus-gradient: linear-gradient(90deg var(--in-oklab), #00264f 0%, #003d7c 52%, #2468ab 100%);
+        --brand-gradient: linear-gradient(135deg var(--in-oklab), #00264f 0%, #003d7c 56%, #2468ab 100%);
+        --hero-bg: linear-gradient(135deg var(--in-oklab), #eaf1f9 0%, #f4f7fb 52%, #e6eef7 100%);
 
         /* Dark panels (strand headers, methods bar, contact, footer).
-           They stay dark in both themes. */
-        --panel: #111111;
+           They stay deep NUS Blue in both themes. */
+        --panel: #002d5c;
+        --panel-gradient: linear-gradient(135deg var(--in-oklab), #001f42 0%, #003d7c 58%, #0f569b 100%);
         --on-panel: #ffffff;
-        --on-panel-muted: rgba(255, 255, 255, 0.68);
-        --panel-line: rgba(255, 255, 255, 0.22);
-        --header-bg: rgba(255, 255, 255, 0.85);
+        --on-panel-muted: rgba(255, 255, 255, 0.82);
+        --panel-line: rgba(255, 255, 255, 0.24);
+        --header-bg: rgba(255, 255, 255, 0.86);
+        accent-color: var(--accent);
         color-scheme: light;
 
         /* Type */
@@ -98,54 +110,82 @@
         --max-width: 1040px;
       }
 
+      @supports (background: linear-gradient(in oklab, white, black)) {
+        :root {
+          --in-oklab: in oklab;
+          --in-oklch: in oklch;
+        }
+      }
+
       /* Dark theme: follows the system setting unless the visitor picks
          a theme with the switch (stored as data-theme on <html>). */
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --paper: #0e0e10;
-          --surface: #151518;
-          --ink: #ececec;
-          --accent: #ececec;
-          --on-dark: #111111;
-          --ink-soft: #cfcfcf;
-          --muted: #9b9b9b;
-          --line: rgba(255, 255, 255, 0.14);
-          --sunken: #1c1c20;
-          --accent-text: #f2f2f2;
-          --accent-dark: #b5b5b5;
-          --accent-tint: rgba(255, 255, 255, 0.3);
-          --accent-on-dark: #111111;
-          --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-          --panel: #1e1e22;
-          --on-panel: #f0f0f0;
-          --on-panel-muted: rgba(240, 240, 240, 0.68);
-          --panel-line: rgba(255, 255, 255, 0.16);
-          --header-bg: rgba(14, 14, 16, 0.85);
+          --paper: #0a1422;
+          --surface: #101e31;
+          --ink: #edf3fa;
+          --accent: #63a4e6;
+          --accent-mid: #3f85cc;
+          --accent-light: #8bc0f4;
+          --accent-deep: #003d7c;
+          --on-dark: #0a1422;
+          --ink-soft: #cdd9e7;
+          --muted: #92a9c4;
+          --line: rgba(122, 174, 228, 0.18);
+          --sunken: #0d1929;
+          --accent-text: #8bc0f4;
+          --accent-dark: #b7d9fa;
+          --accent-tint: rgba(127, 184, 240, 0.36);
+          --accent-wash: rgba(0, 61, 124, 0.38);
+          --accent-on-dark: #0a1422;
+          --shadow: 0 24px 70px rgba(0, 8, 20, 0.6);
+          --nus-gradient: linear-gradient(90deg var(--in-oklab), #003d7c 0%, #2a71b8 55%, #63a4e6 100%);
+          --brand-gradient: linear-gradient(135deg var(--in-oklab), #00274f 0%, #003d7c 55%, #2a71b8 100%);
+          --hero-bg: linear-gradient(135deg var(--in-oklab), #0c1a2e 0%, #0f233f 55%, #091627 100%);
+          --panel: #07101c;
+          --panel-gradient: linear-gradient(135deg var(--in-oklab), #060e19 0%, #00274f 58%, #003d7c 100%);
+          --on-panel: #f0f6fc;
+          --on-panel-muted: rgba(232, 242, 252, 0.8);
+          --panel-line: rgba(140, 192, 244, 0.22);
+          --header-bg: rgba(10, 20, 34, 0.86);
           color-scheme: dark;
         }
       }
 
       :root[data-theme="dark"] {
-        --paper: #0e0e10;
-        --surface: #151518;
-        --ink: #ececec;
-        --accent: #ececec;
-        --on-dark: #111111;
-        --ink-soft: #cfcfcf;
-        --muted: #9b9b9b;
-        --line: rgba(255, 255, 255, 0.14);
-        --sunken: #1c1c20;
-        --accent-text: #f2f2f2;
-        --accent-dark: #b5b5b5;
-        --accent-tint: rgba(255, 255, 255, 0.3);
-        --accent-on-dark: #111111;
-        --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-        --panel: #1e1e22;
-        --on-panel: #f0f0f0;
-        --on-panel-muted: rgba(240, 240, 240, 0.68);
-        --panel-line: rgba(255, 255, 255, 0.16);
-        --header-bg: rgba(14, 14, 16, 0.85);
+        --paper: #0a1422;
+        --surface: #101e31;
+        --ink: #edf3fa;
+        --accent: #63a4e6;
+        --accent-mid: #3f85cc;
+        --accent-light: #8bc0f4;
+        --accent-deep: #003d7c;
+        --on-dark: #0a1422;
+        --ink-soft: #cdd9e7;
+        --muted: #92a9c4;
+        --line: rgba(122, 174, 228, 0.18);
+        --sunken: #0d1929;
+        --accent-text: #8bc0f4;
+        --accent-dark: #b7d9fa;
+        --accent-tint: rgba(127, 184, 240, 0.36);
+        --accent-wash: rgba(0, 61, 124, 0.38);
+        --accent-on-dark: #0a1422;
+        --shadow: 0 24px 70px rgba(0, 8, 20, 0.6);
+        --nus-gradient: linear-gradient(90deg var(--in-oklab), #003d7c 0%, #2a71b8 55%, #63a4e6 100%);
+        --brand-gradient: linear-gradient(135deg var(--in-oklab), #00274f 0%, #003d7c 55%, #2a71b8 100%);
+        --hero-bg: linear-gradient(135deg var(--in-oklab), #0c1a2e 0%, #0f233f 55%, #091627 100%);
+        --panel: #07101c;
+        --panel-gradient: linear-gradient(135deg var(--in-oklab), #060e19 0%, #00274f 58%, #003d7c 100%);
+        --on-panel: #f0f6fc;
+        --on-panel-muted: rgba(232, 242, 252, 0.8);
+        --panel-line: rgba(140, 192, 244, 0.22);
+        --header-bg: rgba(10, 20, 34, 0.86);
         color-scheme: dark;
+      }
+
+      ::selection {
+        background: var(--accent-wash);
+        color: var(--ink);
       }
 
       /* ---------------------------------------------------------------
@@ -270,7 +310,7 @@
 
       .site-header.scrolled {
         border-color: var(--line);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 8px 30px rgba(0, 38, 79, 0.08);
       }
 
       .nav {
@@ -297,10 +337,13 @@
         width: 26px;
         height: 26px;
         place-items: center;
-        border: 1px solid var(--ink);
+        border: 1px solid transparent;
         border-radius: 50%;
+        background: var(--brand-gradient);
+        color: #ffffff;
         font-family: var(--mono);
         font-size: 0.62rem;
+        font-weight: 700;
       }
 
       .nav-links {
@@ -330,11 +373,11 @@
 
       .nav-links a:hover,
       .nav-links a.active {
-        color: var(--ink);
+        color: var(--accent-text);
       }
 
       .nav-links a.active {
-        border-top-color: var(--ink);
+        border-top-color: var(--accent);
       }
 
       .nav-end {
@@ -358,11 +401,12 @@
       }
 
       .theme-toggle:hover {
-        border-color: var(--ink);
+        border-color: var(--accent);
+        color: var(--accent-text);
       }
 
       .theme-toggle:focus-visible {
-        outline: 2px solid var(--ink);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
 
@@ -410,6 +454,7 @@
       .hero {
         padding: 48px 0;
         background: var(--sunken);
+        background-image: var(--hero-bg);
       }
 
       .hero-grid {
@@ -481,9 +526,9 @@
 
       :root:not([data-intro="zh"]) .lang-switch [data-lang="en"],
       :root[data-intro="zh"] .lang-switch [data-lang="zh"] {
-        border-color: var(--accent-tint);
+        border-color: var(--accent);
         background: var(--surface);
-        color: var(--ink);
+        color: var(--accent-text);
         font-weight: 700;
       }
 
@@ -541,8 +586,9 @@
         margin: 0;
       }
 
+      .hero-lede a,
       .hero-bio a {
-        color: var(--ink);
+        color: var(--accent-text);
         font-weight: 500;
         text-decoration: underline;
         text-decoration-color: var(--accent-tint);
@@ -551,13 +597,15 @@
       }
 
       /* Chinese fonts draw the links' medium weight as bold. */
+      .hero-zh .hero-lede a,
       .hero-zh .hero-bio a {
         font-weight: 400;
       }
 
+      .hero-lede a:hover,
       .hero-bio a:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink);
+        color: var(--accent-dark);
+        text-decoration-color: currentColor;
       }
 
       /* Profile links: one quiet line of text, separated by slashes. */
@@ -577,11 +625,12 @@
       }
 
       .hero-links a {
-        color: var(--ink);
+        color: var(--accent-text);
         text-decoration-color: var(--accent-tint);
       }
 
       .hero-links a:hover {
+        color: var(--accent-dark);
         text-decoration-color: currentColor;
       }
 
@@ -636,8 +685,11 @@
         overflow: hidden;
         width: 220px;
         aspect-ratio: 1 / 1;
+        padding: 3px;
         border-radius: 50%;
         background: var(--sunken);
+        background-image: var(--nus-gradient);
+        box-shadow: 0 14px 36px rgba(0, 38, 79, 0.16);
       }
 
       .portrait img {
@@ -645,7 +697,7 @@
         height: 100%;
         border-radius: 50%;
         object-fit: cover;
-        filter: saturate(0.78) contrast(1.03);
+        filter: saturate(0.92) contrast(1.02);
       }
 
       .portrait-identity {
@@ -782,10 +834,12 @@
 
       .section-heading h2::after {
         display: block;
-        width: 36px;
-        height: 2px;
+        width: 44px;
+        height: 2.5px;
         margin: 10px auto 6px;
-        background: var(--ink);
+        border-radius: 999px;
+        background: var(--accent);
+        background-image: var(--nus-gradient);
         content: "";
       }
 
@@ -821,15 +875,17 @@
 
       .section-link a,
       .section-intro a {
+        color: var(--accent-text);
         text-decoration: underline;
         text-decoration-color: var(--accent-tint);
         text-underline-offset: 0.22em;
-        transition: text-decoration-color 150ms ease;
+        transition: color 150ms ease, text-decoration-color 150ms ease;
       }
 
       .section-link a:hover,
       .section-intro a:hover {
-        text-decoration-color: var(--ink);
+        color: var(--accent-dark);
+        text-decoration-color: currentColor;
       }
 
       .section-intro + .section-intro {
@@ -976,7 +1032,7 @@
         gap: 10px;
         margin: 0;
         padding-bottom: 12px;
-        border-bottom: 1px solid var(--ink);
+        border-bottom: 1.5px solid var(--accent);
         color: var(--accent-text);
         font-family: var(--mono);
         font-size: 0.76rem;
@@ -1239,9 +1295,9 @@
       }
 
       .status-review {
-        /* Same grey as the methods block. */
-        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
-        color: var(--ink);
+        background: var(--accent-wash);
+        border-color: var(--accent);
+        color: var(--accent-text);
       }
 
       .status-revision {
@@ -1330,8 +1386,8 @@
         justify-self: center;
         width: 60px;
         height: auto;
-        color: var(--muted);
-        stroke-width: 1;
+        color: var(--accent-mid);
+        stroke-width: 1.15;
       }
 
       .course-topline {
@@ -1361,6 +1417,16 @@
         margin: 0;
         color: var(--muted);
         font-size: 0.95rem;
+      }
+
+      .teaching-card p a {
+        color: var(--accent-text);
+        text-decoration-color: var(--accent-tint);
+      }
+
+      .teaching-card p a:hover {
+        color: var(--accent-dark);
+        text-decoration-color: currentColor;
       }
 
       /* ---------------------------------------------------------------
@@ -1412,6 +1478,7 @@
         padding: 44px 0;
         border-top: 1px solid var(--line);
         background: var(--panel);
+        background-image: var(--panel-gradient);
         color: var(--on-panel);
         text-align: center;
       }
@@ -1450,9 +1517,10 @@
 
       footer {
         padding: 28px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid var(--panel-line);
         background: var(--panel);
-        color: rgba(255, 255, 255, 0.58);
+        background-image: var(--panel-gradient);
+        color: var(--on-panel-muted);
         font-family: var(--mono);
         font-size: 0.7rem;
       }
@@ -1499,6 +1567,20 @@
         }
       }
 
+      @media (forced-colors: active) {
+        .brand-mark {
+          border-color: CanvasText;
+        }
+
+        .section-heading h2::after {
+          background: CanvasText;
+        }
+
+        .portrait {
+          outline: 2px solid CanvasText;
+        }
+      }
+
       /* ---------------------------------------------------------------
          Responsive
          --------------------------------------------------------------- */
@@ -1537,7 +1619,7 @@
         }
 
         .nav-links a.active {
-          border-left-color: var(--ink);
+          border-left-color: var(--accent);
         }
 
         .hero-grid,
@@ -1702,7 +1784,7 @@
     <header class="site-header" id="site-header">
       <nav aria-label="Main navigation" class="nav container">
         <a aria-label="Zhicong Chen, home" class="brand" href="#top">
-          <span class="brand-mark">ZC</span>
+          <span class="brand-mark">Z</span>
           <span>Zhicong Chen, Ph.D.</span>
         </a>
         <div class="nav-end">
@@ -1751,7 +1833,7 @@
               <li>Political communication</li>
             </ul> -->
             <p class="hero-lede">
-              I use computational methods to study the <a href="research.html">diffusion, use, and societal impacts of emerging technologies</a>, from anonymity networks to artificial intelligence, to inform online safety and digital governance.
+              I use computational methods to study the <a href="research.html">Diffusion, Use, and Societal Impacts of Emerging Technologies (The DUSIET Project)</a>, from anonymity networks to artificial intelligence, to inform their governance.
             </p>
             <div class="hero-bio">
               <!-- <p>
@@ -1771,7 +1853,20 @@
                   rel="noreferrer"
                   target="_blank"
                   >National University of Singapore (NUS)</a
-                >. Before joining NUS, I served as an Assistant Professor at the School of Journalism and Communication, Nanjing University (2022–2025). In 2022, I earned my Ph.D. in Communication from
+                >. Before joining NUS, I served as an Assistant Professor at the
+                <a
+                  href="https://xc.nju.edu.cn/"
+                  rel="noreferrer"
+                  target="_blank"
+                  >School of Journalism and Communication</a
+                >,
+                <a
+                  href="https://www.nju.edu.cn/en/"
+                  rel="noreferrer"
+                  target="_blank"
+                  >Nanjing University (NJU)</a
+                >
+                (2022–2025). In 2022, I earned my Ph.D. in Communication from
                 <a
                   href="https://www.cityu.edu.hk/"
                   rel="noreferrer"
@@ -1822,7 +1917,7 @@
             </p>
             <div class="hero-bio">
               <p>
-                我目前在<a href="https://www.nus.edu.sg/" rel="noreferrer" target="_blank">新加坡国立大学</a>（NUS）<a href="https://fass.nus.edu.sg/cnm/" rel="noreferrer" target="_blank">传播与新媒体系</a>（CNM）从事博士后教研工作，此前曾任南京大学新闻传播学院助理研究员/助理教授。2022年获<a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">香港城市大学</a>（CityUHK）传播学博士学位，期间于<a href="https://weblab.com.cityu.edu.hk/" rel="noreferrer" target="_blank">互联网挖掘实验室</a>（Web Mining Lab）接受跨学科研究训练。
+                我目前在<a href="https://www.nus.edu.sg/" rel="noreferrer" target="_blank">新加坡国立大学</a>（NUS）<a href="https://fass.nus.edu.sg/cnm/" rel="noreferrer" target="_blank">传播与新媒体系</a>（CNM）从事博士后教研工作，此前曾任<a href="https://www.nju.edu.cn/" rel="noreferrer" target="_blank">南京大学</a><a href="https://jc.nju.edu.cn/" rel="noreferrer" target="_blank">新闻传播学院</a>助理研究员/助理教授。2022年获<a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">香港城市大学</a>（CityUHK）传播学博士学位，期间于<a href="https://weblab.com.cityu.edu.hk/" rel="noreferrer" target="_blank">互联网挖掘实验室</a>（Web Mining Lab）接受跨学科研究训练。
               </p>
             </div>
             </div>
@@ -2183,6 +2278,7 @@
                 graphics, interactive communication, and the critical
                 evaluation of data-driven claims.
               </p>
+              <p><a href="https://zhicongchen.github.io/information-visualization/" rel="noreferrer" target="_blank">Website ↗</a></p>
             </article>
             <article class="teaching-card reveal">
               <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="2 2 20 20"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8.5 12.5h7M8.5 16.5h5"/></svg>
@@ -2195,6 +2291,7 @@
                 preprocessing, representation, supervised and unsupervised
                 methods, and substantive interpretation.
               </p>
+              <p><a href="https://zhicongchen.github.io/text-as-data/" rel="noreferrer" target="_blank">Website ↗</a></p>
             </article>              
             <article class="teaching-card reveal">
               <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="2 2 20 20"><path d="M17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v13a2 2 0 0 0 2 2h14M6.5 8h7M6.5 12h7M6.5 16h4"/></svg>
@@ -2207,6 +2304,7 @@
                 narrative design for evidence-based journalism and public
                 communication.
               </p>
+              <p><a href="https://zhicongchen.github.io/data-journalism/" rel="noreferrer" target="_blank">Website ↗</a></p>
             </article>
             <article class="teaching-card reveal">
               <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="2 2 20 20"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/></svg>
@@ -2219,6 +2317,7 @@
                 collection, text processing, automation, and reproducible
                 research workflows.
               </p>
+              <p><a href="https://zhicongchen.github.io/introduction-to-python/" rel="noreferrer" target="_blank">Website ↗</a></p>
             </article>
             <article class="teaching-card reveal">
               <svg aria-hidden="true" class="course-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="2 2 20 20"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 8.5v7l6-3.5z"/></svg>
@@ -2443,9 +2542,9 @@
           .querySelectorAll('meta[name="theme-color"]')
           .forEach((meta) => {
             if (root.dataset.theme) {
-              meta.content = theme === "dark" ? "#0e0e10" : "#ffffff";
+              meta.content = theme === "dark" ? "#0a1422" : "#f7f9fc";
             } else {
-              meta.content = meta.media.includes("dark") ? "#0e0e10" : "#ffffff";
+              meta.content = meta.media.includes("dark") ? "#0a1422" : "#f7f9fc";
             }
           });
       };

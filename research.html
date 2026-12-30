@@ -9,8 +9,8 @@
       name="description"
     />
     <meta content="Zhicong Chen" name="author" />
-    <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" />
-    <meta content="#0e0e10" media="(prefers-color-scheme: dark)" name="theme-color" />
+    <meta content="#f7f9fc" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#0a1422" media="(prefers-color-scheme: dark)" name="theme-color" />
     <meta content="The DUSIET Project" property="og:title" />
     <meta
       content="Diffusion, use, and societal impacts of emerging technologies: from anonymity networks to artificial intelligence."
@@ -37,29 +37,49 @@
     />
     <style>
       /* ---------------------------------------------------------------
-         Design tokens — identical to zhicongchen.github.io/index.html
+         Design tokens — NUS Blue & gradient ramp
+         Identical to zhicongchen.github.io/index.html
+         Official NUS Blue: #003D7C (Pantone 294 C)
          --------------------------------------------------------------- */
       :root {
+        /* Gradient interpolation space (progressive enhancement) */
+        --in-oklab: ;
+        --in-oklch: ;
+
+        /* Palette — NUS Blue family */
         --paper: #ffffff;
         --surface: #ffffff;
-        --ink: #111111;
-        --accent: #111111;
+        --ink: #0c2038;
+        --accent: #003d7c;
+        --accent-mid: #1a5a9e;
+        --accent-light: #2e72b5;
+        --accent-deep: #00264f;
         --on-dark: #ffffff;
 
-        --ink-soft: #333333;
-        --muted: #666666;
-        --line: rgba(0, 0, 0, 0.13);
-        --sunken: #f5f5f5;
-        --accent-text: #111111;
-        --accent-dark: #555555;
-        --accent-tint: rgba(0, 0, 0, 0.3);
-        --shadow: 0 24px 70px rgba(0, 0, 0, 0.07);
+        /* Derived tokens */
+        --ink-soft: #253c56;
+        --muted: #4e6279;
+        --line: rgba(0, 61, 124, 0.14);
+        --sunken: #f0f4f9;
+        --accent-text: #003d7c;
+        --accent-dark: #00264f;
+        --accent-tint: rgba(0, 61, 124, 0.34);
+        --accent-wash: #e4edf7;
+        --shadow: 0 24px 70px rgba(0, 38, 79, 0.1);
 
-        --panel: #111111;
+        /* NUS Blue gradients */
+        --nus-gradient: linear-gradient(90deg var(--in-oklab), #00264f 0%, #003d7c 52%, #2468ab 100%);
+        --brand-gradient: linear-gradient(135deg var(--in-oklab), #00264f 0%, #003d7c 56%, #2468ab 100%);
+        --hero-bg: linear-gradient(135deg var(--in-oklab), #eaf1f9 0%, #f4f7fb 52%, #e6eef7 100%);
+
+        /* Dark panels (contact, footer). They stay deep NUS Blue in both themes. */
+        --panel: #002d5c;
+        --panel-gradient: linear-gradient(135deg var(--in-oklab), #001f42 0%, #003d7c 58%, #0f569b 100%);
         --on-panel: #ffffff;
-        --on-panel-muted: rgba(255, 255, 255, 0.68);
-        --panel-line: rgba(255, 255, 255, 0.22);
-        --header-bg: rgba(255, 255, 255, 0.85);
+        --on-panel-muted: rgba(255, 255, 255, 0.82);
+        --panel-line: rgba(255, 255, 255, 0.24);
+        --header-bg: rgba(255, 255, 255, 0.86);
+        accent-color: var(--accent);
         color-scheme: light;
 
         --sans: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
@@ -68,50 +88,78 @@
         --max-width: 1040px;
       }
 
+      @supports (background: linear-gradient(in oklab, white, black)) {
+        :root {
+          --in-oklab: in oklab;
+          --in-oklch: in oklch;
+        }
+      }
+
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --paper: #0e0e10;
-          --surface: #151518;
-          --ink: #ececec;
-          --accent: #ececec;
-          --on-dark: #111111;
-          --ink-soft: #cfcfcf;
-          --muted: #9b9b9b;
-          --line: rgba(255, 255, 255, 0.14);
-          --sunken: #1c1c20;
-          --accent-text: #f2f2f2;
-          --accent-dark: #b5b5b5;
-          --accent-tint: rgba(255, 255, 255, 0.3);
-          --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-          --panel: #1e1e22;
-          --on-panel: #f0f0f0;
-          --on-panel-muted: rgba(240, 240, 240, 0.68);
-          --panel-line: rgba(255, 255, 255, 0.16);
-          --header-bg: rgba(14, 14, 16, 0.85);
+          --paper: #0a1422;
+          --surface: #101e31;
+          --ink: #edf3fa;
+          --accent: #63a4e6;
+          --accent-mid: #3f85cc;
+          --accent-light: #8bc0f4;
+          --accent-deep: #003d7c;
+          --on-dark: #0a1422;
+          --ink-soft: #cdd9e7;
+          --muted: #92a9c4;
+          --line: rgba(122, 174, 228, 0.18);
+          --sunken: #0d1929;
+          --accent-text: #8bc0f4;
+          --accent-dark: #b7d9fa;
+          --accent-tint: rgba(127, 184, 240, 0.36);
+          --accent-wash: rgba(0, 61, 124, 0.38);
+          --shadow: 0 24px 70px rgba(0, 8, 20, 0.6);
+          --nus-gradient: linear-gradient(90deg var(--in-oklab), #003d7c 0%, #2a71b8 55%, #63a4e6 100%);
+          --brand-gradient: linear-gradient(135deg var(--in-oklab), #00274f 0%, #003d7c 55%, #2a71b8 100%);
+          --hero-bg: linear-gradient(135deg var(--in-oklab), #0c1a2e 0%, #0f233f 55%, #091627 100%);
+          --panel: #07101c;
+          --panel-gradient: linear-gradient(135deg var(--in-oklab), #060e19 0%, #00274f 58%, #003d7c 100%);
+          --on-panel: #f0f6fc;
+          --on-panel-muted: rgba(232, 242, 252, 0.8);
+          --panel-line: rgba(140, 192, 244, 0.22);
+          --header-bg: rgba(10, 20, 34, 0.86);
           color-scheme: dark;
         }
       }
 
       :root[data-theme="dark"] {
-        --paper: #0e0e10;
-        --surface: #151518;
-        --ink: #ececec;
-        --accent: #ececec;
-        --on-dark: #111111;
-        --ink-soft: #cfcfcf;
-        --muted: #9b9b9b;
-        --line: rgba(255, 255, 255, 0.14);
-        --sunken: #1c1c20;
-        --accent-text: #f2f2f2;
-        --accent-dark: #b5b5b5;
-        --accent-tint: rgba(255, 255, 255, 0.3);
-        --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-        --panel: #1e1e22;
-        --on-panel: #f0f0f0;
-        --on-panel-muted: rgba(240, 240, 240, 0.68);
-        --panel-line: rgba(255, 255, 255, 0.16);
-        --header-bg: rgba(14, 14, 16, 0.85);
+        --paper: #0a1422;
+        --surface: #101e31;
+        --ink: #edf3fa;
+        --accent: #63a4e6;
+        --accent-mid: #3f85cc;
+        --accent-light: #8bc0f4;
+        --accent-deep: #003d7c;
+        --on-dark: #0a1422;
+        --ink-soft: #cdd9e7;
+        --muted: #92a9c4;
+        --line: rgba(122, 174, 228, 0.18);
+        --sunken: #0d1929;
+        --accent-text: #8bc0f4;
+        --accent-dark: #b7d9fa;
+        --accent-tint: rgba(127, 184, 240, 0.36);
+        --accent-wash: rgba(0, 61, 124, 0.38);
+        --shadow: 0 24px 70px rgba(0, 8, 20, 0.6);
+        --nus-gradient: linear-gradient(90deg var(--in-oklab), #003d7c 0%, #2a71b8 55%, #63a4e6 100%);
+        --brand-gradient: linear-gradient(135deg var(--in-oklab), #00274f 0%, #003d7c 55%, #2a71b8 100%);
+        --hero-bg: linear-gradient(135deg var(--in-oklab), #0c1a2e 0%, #0f233f 55%, #091627 100%);
+        --panel: #07101c;
+        --panel-gradient: linear-gradient(135deg var(--in-oklab), #060e19 0%, #00274f 58%, #003d7c 100%);
+        --on-panel: #f0f6fc;
+        --on-panel-muted: rgba(232, 242, 252, 0.8);
+        --panel-line: rgba(140, 192, 244, 0.22);
+        --header-bg: rgba(10, 20, 34, 0.86);
         color-scheme: dark;
+      }
+
+      ::selection {
+        background: var(--accent-wash);
+        color: var(--ink);
       }
 
       /* ---------------------------------------------------------------
@@ -223,7 +271,7 @@
 
       .site-header.scrolled {
         border-color: var(--line);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 8px 30px rgba(0, 38, 79, 0.08);
       }
 
       .nav {
@@ -249,10 +297,13 @@
         width: 26px;
         height: 26px;
         place-items: center;
-        border: 1px solid var(--ink);
+        border: 1px solid transparent;
         border-radius: 50%;
+        background: var(--brand-gradient);
+        color: #ffffff;
         font-family: var(--mono);
         font-size: 0.62rem;
+        font-weight: 700;
       }
 
       .nav-links {
@@ -281,11 +332,11 @@
 
       .nav-links a:hover,
       .nav-links a.active {
-        color: var(--ink);
+        color: var(--accent-text);
       }
 
       .nav-links a.active {
-        border-top-color: var(--ink);
+        border-top-color: var(--accent);
       }
 
       .nav-end {
@@ -309,11 +360,12 @@
       }
 
       .theme-toggle:hover {
-        border-color: var(--ink);
+        border-color: var(--accent);
+        color: var(--accent-text);
       }
 
       .theme-toggle:focus-visible {
-        outline: 2px solid var(--ink);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
 
@@ -381,11 +433,14 @@
       }
 
       .button.primary {
-        background: var(--ink);
+        border-color: var(--accent);
+        background: var(--accent);
         color: var(--on-dark);
       }
 
       .button.primary:hover {
+        border-color: var(--accent-dark);
+        background: var(--accent-dark);
         color: var(--on-dark);
       }
 
@@ -404,6 +459,7 @@
         height: 0.72em;
         border: 1.5px solid currentColor;
         border-radius: 50%;
+        color: var(--accent);
         vertical-align: -0.04em;
       }
 
@@ -421,6 +477,7 @@
       .hero {
         padding: 48px 0;
         background: var(--sunken);
+        background-image: var(--hero-bg);
       }
 
       .hero-grid {
@@ -482,8 +539,14 @@
       }
 
       .hero-pi a {
-        color: var(--ink);
+        color: var(--accent-text);
         font-weight: 600;
+        text-decoration-color: var(--accent-tint);
+      }
+
+      .hero-pi a:hover {
+        color: var(--accent-dark);
+        text-decoration-color: currentColor;
       }
 
       .hero-actions {
@@ -496,7 +559,7 @@
         width: 100%;
         max-width: 500px;
         justify-self: end;
-        color: var(--ink);
+        color: var(--accent);
       }
 
       .lifecycle svg {
@@ -580,10 +643,12 @@
 
       .section-heading h2::after {
         display: block;
-        width: 36px;
-        height: 2px;
+        width: 44px;
+        height: 2.5px;
         margin: 10px auto 6px;
-        background: var(--ink);
+        border-radius: 999px;
+        background: var(--accent);
+        background-image: var(--nus-gradient);
         content: "";
       }
 
@@ -712,14 +777,15 @@
         display: flex;
         flex-direction: column;
         padding: 0 0 16px;
-        border-bottom: 1px solid var(--ink);
+        border-bottom: 1.5px solid var(--accent);
       }
 
       .theme-kicker {
         margin-bottom: 4px;
-        color: var(--muted);
+        color: var(--accent-text);
         font-family: var(--mono);
         font-size: 0.875rem;
+        font-weight: 700;
       }
 
       .theme-col-head h3 {
@@ -771,7 +837,7 @@
       .series {
         margin: 20px 0 4px;
         padding-left: 14px;
-        border-left: 2px solid var(--ink);
+        border-left: 2px solid var(--accent);
       }
 
       .series-label {
@@ -850,8 +916,9 @@
       }
 
       .status-published {
-        background: var(--ink);
-        color: var(--surface);
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-dark);
       }
 
       .wip-title a {
@@ -864,13 +931,14 @@
       }
 
       .wip-authors strong {
-        color: var(--ink);
-        font-weight: 600;
+        color: var(--accent-text);
+        font-weight: 700;
       }
 
       .status-review {
-        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
-        color: var(--ink);
+        border-color: var(--accent);
+        background: var(--accent-wash);
+        color: var(--accent-text);
       }
 
       .status-revision {
@@ -910,11 +978,12 @@
       }
 
       .wip-toggle:hover {
-        border-color: var(--ink);
+        border-color: var(--accent);
+        color: var(--accent-text);
       }
 
       .wip-toggle:focus-visible {
-        outline: 2px solid var(--ink);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
 
@@ -1037,6 +1106,7 @@
         padding: 44px 0;
         border-top: 1px solid var(--line);
         background: var(--panel);
+        background-image: var(--panel-gradient);
         color: var(--on-panel);
         text-align: center;
       }
@@ -1081,9 +1151,10 @@
 
       footer {
         padding: 28px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid var(--panel-line);
         background: var(--panel);
-        color: rgba(255, 255, 255, 0.58);
+        background-image: var(--panel-gradient);
+        color: var(--on-panel-muted);
         font-family: var(--mono);
         font-size: 0.7rem;
       }
@@ -1125,6 +1196,16 @@
         .reveal {
           opacity: 1;
           transform: none;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .brand-mark {
+          border-color: CanvasText;
+        }
+
+        .section-heading h2::after {
+          background: CanvasText;
         }
       }
 
@@ -1183,7 +1264,7 @@
         }
 
         .nav-links a.active {
-          border-left-color: var(--ink);
+          border-left-color: var(--accent);
         }
 
         .hero-grid {
@@ -1324,9 +1405,9 @@
             </div>
 
             <figure class="lifecycle" aria-labelledby="lc-caption">
-              <svg viewBox="-18 48 476 242" role="img" aria-labelledby="lc-title lc-desc">
+              <svg viewBox="-18 48 476 248" role="img" aria-labelledby="lc-title lc-desc">
                 <title id="lc-title">The DUSIET lifecycle</title>
-                <desc id="lc-desc">Three stages in sequence, diffusion, use, and societal impacts, with a loop from impacts back to diffusion labelled governance.</desc>
+                <desc id="lc-desc">Three stages in sequence, diffusion, use, and societal impacts, with a governance rail below pointing up to all three stages.</desc>
                 <defs>
                   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                     <path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1349,10 +1430,12 @@
                 <text class="lc-q" x="220" y="180" text-anchor="middle"><tspan x="220">What do people</tspan><tspan x="220" dy="16">do with it, and how?</tspan></text>
                 <text class="lc-label" x="370" y="160" text-anchor="middle">Societal impacts</text>
                 <text class="lc-q" x="370" y="180" text-anchor="middle"><tspan x="370">What change does it</tspan><tspan x="370" dy="16">bring to societies?</tspan></text>
-                <!-- governance loop -->
-                <path d="M370 212 C370 266, 300 272, 220 272 C140 272, 70 266, 70 216" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
-                <rect x="160" y="261" width="120" height="22" fill="var(--sunken)"/>
-                <text class="lc-loop" x="220" y="276" text-anchor="middle">Governance</text>
+                <!-- governance rail across all three stages -->
+                <line x1="70" y1="256" x2="370" y2="256" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <path d="M70 256 L70 214" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+                <path d="M220 256 L220 214" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+                <path d="M370 256 L370 214" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+                <text class="lc-loop" x="220" y="280" text-anchor="middle">Governance</text>
               </svg>
               <figcaption id="lc-caption" hidden>DUSIET lifecycle diagram</figcaption>
             </figure>
@@ -1382,7 +1465,8 @@
                 does the same, studying adoption, everyday use, or social harm in
                 isolation. But these are stages of one process. Who adopts a technology
                 shapes how it is used; how it is used decides what it does to society;
-                and what it does provokes governance that, in turn, reshapes who adopts it next.
+                and what it does provokes governance that, in turn, reshapes who
+                adopts it, how it is used, and its outcomes.
               </p>
               <p class="section-intro">
                 DUSIET is my name for studying that process whole. It connects
@@ -1430,7 +1514,7 @@
           <div class="section-heading reveal">
             <div>
               <h2>Themes</h2>
-              <!-- <p class="section-lead">Three themes, one lifecycle.</p> -->
+              <p class="section-lead">Three themes, one lifecycle.</p>
               <!-- <p class="section-intro">
                 The work runs in three themes. Together they follow emerging technologies
                 through the DUSIET lifecycle, from diffusion and use to societal
@@ -1456,17 +1540,22 @@
               <div class="theme-col-body">
                 <section class="series" aria-label="Flagship series: AI agents">
                   <p class="series-label">Flagship series · AI agents</p>
-                  <p class="series-intro">Three studies of AI agents that stand in for people: as policy personas, as personas for scam-inoculation experiments, and as bot-like accounts in an election.</p>
+                  <p class="series-intro">Four studies of AI agents that stand in for people: as personas for policy simulation, scam-inoculation experiments, and testing online scam scripts, and as bot-like accounts in an election.</p>
                   <ol class="project-list">
-                    <li>
-                      <div class="wip-status"><span class="status-chip status-revision">Under Revision</span></div>
-                      <p class="wip-title">Policy Persona Bank (PPB): Human-Grounded and Expert-in-the-Loop Simulation Using LLMs</p>
-                      <p class="wip-authors">Zhuang K., Wang Y., <strong>Chen Z.</strong>, Perrault S., and Zhang W.</p>
-                    </li>
                     <li>
                       <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
                       <p class="wip-title">ScamDrill: A platform for online scam-inoculation experiments with corpus-grounded LLM personas</p>
                       <!-- <p class="wip-authors">with Pang N. and Chong X.</p> -->
+                    </li>
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
+                      <p class="wip-title">Silicon victims: Testing online scam scripts on LLM personas of Singapore and Hong Kong</p>
+                      <!-- <p class="wip-authors">with Pang N. and Chong X.</p> -->
+                    </li>
+                    <li>
+                      <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
+                      <p class="wip-title">Policy Persona Bank (PPB): Human-Grounded and Expert-in-the-Loop Simulation Using LLMs</p>
+                      <p class="wip-authors">Zhuang K., Wang Y., <strong>Chen Z.</strong>, Perrault S., and Zhang W.</p>
                     </li>
                     <li>
                       <div class="wip-status"><span class="status-chip status-prep">Ongoing</span></div>
@@ -1490,11 +1579,6 @@
                     <div class="wip-status"><span class="status-chip status-revision">Under revision</span></div>
                     <p class="wip-title">Technological accessibility and techno-nationalism: How online discourse shapes barriers and acceptance of large language models in China</p>
                     <p class="wip-authors">Wang H., Zhou T., Shi X., Xu Z., and <strong>Chen Z.*</strong></p>
-                  </li>
-                  <li>
-                    <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
-                    <p class="wip-title">Silicon victims: Testing online scam scripts on LLM personas of Singapore and Hong Kong</p>
-                    <!-- <p class="wip-authors">with Pang N. and Chong X.</p> -->
                   </li>
                   <li>
                     <div class="wip-status"><span class="status-chip status-review">Under review</span></div>
@@ -1748,11 +1832,11 @@
             <div>
               <h2>Methods</h2>
               <p class="section-lead">A computational toolkit matched to each stage.</p>
-              <p class="section-intro">
+              <!-- <p class="section-intro">
                 Each stage leaves different traces, so each calls for different tools.
                 The common thread is large-scale digital and archival data read through
                 communication theory.
-              </p>
+              </p> -->
             </div>
           </div>
           <div class="method-grid reveal">
@@ -1796,10 +1880,10 @@
             <div>
               <h2>Next</h2>
               <p class="section-lead">Where DUSIET goes next.</p>
-              <p class="section-intro">
+              <!-- <p class="section-intro">
                 Three directions for the coming years, one for each theme, each
                 growing out of projects already under way.
-              </p>
+              </p> -->
             </div>
           </div>
           <ol class="agenda-list">
@@ -1812,14 +1896,12 @@
               </p>
             </li>
             <li class="reveal">
-              <div><a class="agenda-theme" href="#theme-b">Theme B · Hidden spaces and governance</a><h3>Hidden spaces, online safety, and governance in the age of AI</h3></div>
+              <div><a class="agenda-theme" href="#theme-b">Theme B · Hidden spaces and governance</a><h3>Hidden spaces, online safety, and AI governance</h3></div>
               <p>
-                Follow what happens when AI meets anonymity and moderation: who still
-                reaches blocked AI through circumvention tools such as Tor, how AI
-                reshapes online safety—from scams and deception in anonymous markets
-                to mainstream platforms—and what governance actually does once harm is
-                detected, including where moderation displaces activity and who ends
-                up enforcing the rules.
+                Follow what happens when AI meets anonymity and moderation: who
+                reaches blocked AI through tools such as Tor, how AI reshapes
+                scams and online safety across hidden and mainstream platforms,
+                and where governance displaces harm and shifts enforcement.
               </p>
             </li>
             <li class="reveal">
@@ -1840,16 +1922,14 @@
         <div class="container reveal">
           <!-- <div class="section-kicker">Collaborate</div> -->
           <h2>Working on an emerging technology and its consequences?</h2>
-          <p>
-            I welcome conversations about collaboration, data, and comparative work
-            on AI, platforms, and governance. Drafts of work in progress are available on request.
-          </p>
+          <p>Let's connect!</p>
           <div class="contact-links">
             <a class="button" href="https://zhicongchen.github.io/">Main site</a>
             <a class="button" href="https://www.dropbox.com/scl/fi/s63mrcumgu68ra76elx9n/CV.pdf?rlkey=6z9ww24xerh9b7n9nski4uumb&amp;st=krshp72y&amp;e=3&amp;dl=0" rel="noreferrer" target="_blank">CV ↗</a>
             <a class="button" href="https://scholar.google.com/citations?user=mt_TyjoAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Google Scholar ↗</a>
             <a class="button" href="https://github.com/zhicongchen" rel="noreferrer" target="_blank">GitHub ↗</a>
             <a class="button" href="https://www.linkedin.com/in/jssyczc" rel="noreferrer" target="_blank">LinkedIn ↗</a>
+            <a class="button" href="https://x.com/jssyczc" rel="noreferrer" target="_blank">X ↗</a>
           </div>
         </div>
       </section>
@@ -1953,9 +2033,9 @@
         themeToggle.title = `Switch to ${next} theme`;
         document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
           if (root.dataset.theme) {
-            meta.content = theme === "dark" ? "#0e0e10" : "#ffffff";
+            meta.content = theme === "dark" ? "#0a1422" : "#f7f9fc";
           } else {
-            meta.content = meta.media.includes("dark") ? "#0e0e10" : "#ffffff";
+            meta.content = meta.media.includes("dark") ? "#0a1422" : "#f7f9fc";
           }
         });
       };
