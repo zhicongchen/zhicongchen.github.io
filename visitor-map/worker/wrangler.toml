@@ -1,0 +1,16 @@
+# The visitor counter behind visitor-map/map.js. Deploy from this folder with: npx wrangler deploy
+name = "visitor-map"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Only visits to pages on this site are counted.
+SITE = "https://zhicongchen.github.io"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

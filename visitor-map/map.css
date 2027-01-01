@@ -1,0 +1,20 @@
+/* Styles for the visitor map (map.js). Colors are the site's own tokens (:root in index.html), so the map
+   follows the light and dark themes. */
+.vmap-wrap { position: relative; max-width: 860px; margin: 0 auto; }
+.vmap-svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.vmap-land { fill: var(--accent-wash); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.vmap-dot { fill: var(--accent); fill-opacity: .62; stroke: var(--paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: fill-opacity .15s; }
+.vmap-dot.vmap-hot { fill-opacity: 1; }
+.vmap-tip { position: absolute; z-index: 2; transform: translate(-50%, -100%); padding: 6px 10px; border: 1px solid var(--line);
+  background: var(--surface); box-shadow: var(--shadow); color: var(--muted); font-size: 14px; line-height: 1.35; text-align: center;
+  white-space: nowrap; pointer-events: none; }
+.vmap-tip[hidden] { display: none; }
+.vmap-tip strong { display: block; color: var(--ink); }
+.vmap-list { max-width: 860px; margin: 14px auto 0; font-size: 15px; }
+.vmap-list summary { width: fit-content; margin: 0 auto; color: var(--accent-text); cursor: pointer; }
+.vmap-list ul { margin: 12px 0 0; padding: 0; columns: 220px 3; column-gap: 36px; list-style: none; }
+.vmap-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.vmap-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.vmap-note { margin: 14px 0 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+@media (forced-colors: active) { .vmap-dot { fill: Highlight; } .vmap-land { fill: Canvas; stroke: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .vmap-dot { transition: none; } }

@@ -40,6 +40,7 @@
     </script>
     <title>Zhicong Chen — Computational Social Scientist</title>
     <link href="research-map/map.css" rel="stylesheet" />
+    <link href="visitor-map/map.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -2431,6 +2432,21 @@
             </article>
           </div>
         </div>
+      </section>
+      <!-- Shown by visitor-map/map.js once the visitor counter answers. data-visitor-map is the counter's
+           address, printed by "npx wrangler deploy" in visitor-map/worker -->
+      <section class="section" id="visitors" hidden>
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2>Visitors</h2>
+              <p class="section-intro" data-visitor-summary></p>
+            </div>
+          </div>
+          <div data-visitor-map="https://visitor-map.visitor-map-on-github.workers.dev/"></div>
+          <p class="vmap-note">Larger dots mean more visits. Each browser is counted once a day, by country or region only. IP addresses are not stored.</p>
+        </div>
+        <script defer src="visitor-map/map.js"></script>
       </section>
       <!-- Contact block: hidden, the same links are in the intro
       <section class="contact-panel" id="contact">
