@@ -12,8 +12,11 @@
 .vmap-tip strong { display: block; color: var(--ink); }
 .vmap-list { max-width: 860px; margin: 14px auto 0; font-size: 15px; }
 .vmap-list summary { width: fit-content; margin: 0 auto; color: var(--accent-text); cursor: pointer; }
-.vmap-list ul { margin: 12px 0 0; padding: 0; columns: 220px 3; column-gap: 36px; list-style: none; }
-.vmap-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.vmap-list > ul { margin: 12px 0 0; padding: 0; columns: 220px 3; column-gap: 36px; list-style: none; }
+.vmap-group { padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.vmap-row { display: flex; justify-content: space-between; gap: 12px; }
+.vmap-sub { margin: 2px 0 2px 12px; padding: 0; list-style: none; color: var(--muted); font-size: 0.9em; }
+.vmap-sub li { padding: 1px 0; }
 .vmap-n { color: var(--muted); font-variant-numeric: tabular-nums; }
 .vmap-note { margin: 14px 0 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
 @media (forced-colors: active) { .vmap-dot { fill: Highlight; } .vmap-land { fill: Canvas; stroke: CanvasText; } }
